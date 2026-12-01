@@ -29,9 +29,33 @@ OUTGOING_PHONE_PRETTY = "+1 (585) 438-0111"
 OUTGOING_PHONE_RAW = "+15854380111"
 
 MANAGERS = [
-    {"id": "anna",    "nameEn": "Anna",    "nameRu": "Анна"},
-    {"id": "ainura",  "nameEn": "Ainura",  "nameRu": "Айнура"},
-    {"id": "natalia", "nameEn": "Natalia", "nameRu": "Наталья"},
+    {
+        "id": "anna",
+        "nameEn": "Anna",
+        "nameRu": "Анна",
+        "tzIana": "Europe/Madrid",
+        "tzFlag": "🇪🇸",
+        "tzLabelRu": "По Испании (Мадрид)",
+        "tzLabelEn": "Spain Time (Madrid)",
+    },
+    {
+        "id": "ainura",
+        "nameEn": "Ainura",
+        "nameRu": "Айнура",
+        "tzIana": "Asia/Bishkek",
+        "tzFlag": "🇰🇬",
+        "tzLabelRu": "По Кыргызстану (Бишкек)",
+        "tzLabelEn": "Kyrgyzstan Time (Bishkek)",
+    },
+    {
+        "id": "natalia",
+        "nameEn": "Natalia",
+        "nameRu": "Наталья",
+        "tzIana": "Europe/Moscow",
+        "tzFlag": "🇷🇺",
+        "tzLabelRu": "По Москве (MSK)",
+        "tzLabelEn": "Moscow Time (MSK)",
+    },
 ]
 
 
@@ -320,15 +344,60 @@ def render_dialer_html(mgr: dict, leads: list) -> str:
     .tz-box {{
       background: #0b111e;
       border: 1px solid #263348;
-      border-radius: 11px;
-      padding: 10px 12px;
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }}
+    .tz-head {{
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      gap: 6px 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #1e293b;
+    }}
+    .tz-windows-grid {{
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
-      font-size: 12px;
-      margin-bottom: 12px;
+    }}
+    @media (max-width: 520px) {{
+      .tz-windows-grid {{ grid-template-columns: minmax(0, 1fr); }}
+    }}
+    .tz-win-card {{
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 9px;
+      padding: 8px 10px;
+      min-width: 0;
+    }}
+    .tz-win-card.primary {{
+      background: rgba(245, 158, 11, 0.08);
+      border-color: rgba(245, 158, 11, 0.36);
+    }}
+    .tz-win-label {{
+      font-size: 11px;
+      font-weight: 700;
+      color: #94a3b8;
+      margin-bottom: 3px;
+    }}
+    .tz-win-card.primary .tz-win-label {{ color: #fcd34d; }}
+    .tz-win-main {{
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 900;
+      color: #ffffff;
+    }}
+    .tz-win-alt {{
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: #cbd5e1;
+      margin-top: 2px;
     }}
 
     /* PRIMARY ZADARMA COPY BUTTON */
@@ -746,8 +815,28 @@ def render_dialer_html(mgr: dict, leads: list) -> str:
           </div>
 
           <div id="tzBox" class="tz-box">
-            <div><strong id="tzStatus">🟢 Хорошее окно для звонка</strong></div>
-            <div><span id="lblLocalTime">Местное время:</span> <strong id="cLocalTime" style="color:#fcd34d;">--:--</strong> · <span style="color:#94a3b8;">9:00–11:30 AM &amp; 4:30–6:30 PM</span></div>
+            <div class="tz-head">
+              <div><strong id="tzStatus">🟢 Хорошее окно для звонка</strong></div>
+              <div>
+                <span id="lblLocalTime">Сейчас у компании:</span>
+                <strong id="cLocalTime" style="color:#fcd34d;">--:--</strong>
+                <span style="color:#64748b;"> · </span>
+                <span id="lblMgrNow">У вас:</span>
+                <strong id="mgrLocalTime" style="color:#7dd3fc;">--:--</strong>
+              </div>
+            </div>
+            <div class="tz-windows-grid">
+              <div class="tz-win-card primary">
+                <div id="lblMgrWin" class="tz-win-label">Рекомендованное окно</div>
+                <div id="mgrWinMorning" class="tz-win-main">--:-- – --:--</div>
+                <div id="mgrWinEvening" class="tz-win-alt">или --:-- – --:--</div>
+              </div>
+              <div class="tz-win-card">
+                <div id="lblUsWin" class="tz-win-label">🇺🇸 По времени США (ET)</div>
+                <div id="usWinMorning" class="tz-win-main">9:00 AM – 11:30 AM</div>
+                <div id="usWinEvening" class="tz-win-alt">&amp; 4:30 PM – 6:30 PM</div>
+              </div>
+            </div>
           </div>
 
           <!-- PRIMARY ACTION: 1-CLICK COPY NUMBER FOR ZADARMA -->
@@ -993,25 +1082,60 @@ def render_dialer_html(mgr: dict, leads: list) -> str:
       renderAll();
     }}
 
-    function getCallingWindow(iana) {{
+    function getTzOffsetMinutes(date, timeZone) {{
+      const parts = new Intl.DateTimeFormat("en-US", {{
+        timeZone,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hourCycle: "h23",
+      }}).formatToParts(date);
+      const map = {{}};
+      for (const p of parts) map[p.type] = Number(p.value);
+      const asUtc = Date.UTC(map.year, map.month - 1, map.day, map.hour, map.minute, map.second);
+      return Math.round((asUtc - date.getTime()) / 60000);
+    }}
+
+    function fmt24(totalMinutes) {{
+      const m = ((totalMinutes % 1440) + 1440) % 1440;
+      const hh = String(Math.floor(m / 60)).padStart(2, "0");
+      const mm = String(m % 60).padStart(2, "0");
+      return `${{hh}}:${{mm}}`;
+    }}
+
+    function getCallingWindow(leadIana) {{
       try {{
         const now = new Date();
         const timeStr = new Intl.DateTimeFormat("en-US", {{
-          timeZone: iana, hour: "numeric", minute: "2-digit", hour12: true
+          timeZone: leadIana, hour: "numeric", minute: "2-digit", hour12: true
+        }}).format(now);
+        const mgrTimeStr = new Intl.DateTimeFormat("en-GB", {{
+          timeZone: MANAGER.tzIana, hour: "2-digit", minute: "2-digit", hour12: false
         }}).format(now);
         const hr = Number(new Intl.DateTimeFormat("en-US", {{
-          timeZone: iana, hour: "numeric", hour12: false
+          timeZone: leadIana, hour: "numeric", hourCycle: "h23"
         }}).format(now));
         const min = Number(new Intl.DateTimeFormat("en-US", {{
-          timeZone: iana, minute: "numeric"
+          timeZone: leadIana, minute: "numeric"
         }}).format(now));
         const dec = hr + min / 60;
         let state = "red";
         if ((dec >= 8.5 && dec <= 12) || (dec >= 16 && dec <= 19)) state = "green";
         else if (dec > 12 && dec < 16) state = "yellow";
-        return {{ timeStr, state }};
+
+        // Exact DST-aware difference between candidate's timezone and lead's US timezone
+        const diffMin = getTzOffsetMinutes(now, MANAGER.tzIana) - getTzOffsetMinutes(now, leadIana);
+        // US prime windows: 9:00–11:30 AM (540..690) and 4:30–6:30 PM (990..1110)
+        const mgrMorning = `${{fmt24(540 + diffMin)}} – ${{fmt24(690 + diffMin)}}`;
+        const mgrEvening = `${{fmt24(990 + diffMin)}} – ${{fmt24(1110 + diffMin)}}`;
+        const crossesMidnight = (990 + diffMin) >= 1440 || (1110 + diffMin) >= 1440;
+
+        return {{ timeStr, mgrTimeStr, state, mgrMorning, mgrEvening, crossesMidnight }};
       }} catch {{
-        return {{ timeStr: "--:--", state: "yellow" }};
+        return {{ timeStr: "--:--", mgrTimeStr: "--:--", state: "yellow", mgrMorning: "--:--", mgrEvening: "--:--", crossesMidnight: false }};
       }}
     }}
 
@@ -1308,7 +1432,8 @@ ${{OUTGOING_PRETTY}}`,
       document.getElementById("mgrDisplayName").textContent = "👩‍💼 " + (isEn ? MANAGER.nameEn : MANAGER.nameRu);
       document.getElementById("lblOutbound").textContent = isEn ? "Our Zadarma Number:" : "Исходящий Zadarma:";
       document.getElementById("lblHistoryBtn").textContent = isEn ? "Log" : "Журнал";
-      document.getElementById("lblLocalTime").textContent = isEn ? "Lead Local Time:" : "Местное время:";
+      document.getElementById("lblLocalTime").textContent = isEn ? "Company US Time:" : "Сейчас в США:";
+      document.getElementById("lblMgrNow").textContent = isEn ? "Your Time:" : "У вас:";
       document.getElementById("lblCopyZadarma").textContent = isEn ? "📋 Copy Number for Zadarma" : "📋 Скопировать номер для Zadarma";
       document.getElementById("lblOpenEn").textContent = isEn ? "Live Site EN (zonus.co)" : "Витрина EN (zonus.co)";
       document.getElementById("lblOpenRu").textContent = isEn ? "RU Version" : "Версия RU";
@@ -1382,6 +1507,15 @@ ${{OUTGOING_PRETTY}}`,
 
       const cw = getCallingWindow(lead.tzIana);
       document.getElementById("cLocalTime").textContent = cw.timeStr + " (" + lead.timezone + ")";
+      document.getElementById("mgrLocalTime").textContent = cw.mgrTimeStr;
+      document.getElementById("lblMgrWin").textContent = `${{MANAGER.tzFlag}} ${{isEn ? "Best Call Window — " + MANAGER.tzLabelEn : "Рекомендовано — " + MANAGER.tzLabelRu}}`;
+      document.getElementById("mgrWinMorning").textContent = cw.mgrMorning;
+      document.getElementById("mgrWinEvening").textContent = (isEn ? "or " : "или ") + cw.mgrEvening;
+      document.getElementById("lblUsWin").textContent = isEn
+        ? `🇺🇸 Alternative — US Local (${{lead.timezone}})`
+        : `🇺🇸 Альтернатива — время США (${{lead.timezone}})`;
+      document.getElementById("usWinMorning").textContent = "9:00 AM – 11:30 AM";
+      document.getElementById("usWinEvening").textContent = (isEn ? "or " : "или ") + "4:30 PM – 6:30 PM";
       const tzStatus = document.getElementById("tzStatus");
       if (cw.state === "green") {{
         tzStatus.textContent = isEn ? "🟢 Prime Calling Window" : "🟢 Отличное время для звонка";
@@ -1575,6 +1709,7 @@ ${{OUTGOING_PRETTY}}`,
       if (lead) {{
         const cw = getCallingWindow(lead.tzIana);
         document.getElementById("cLocalTime").textContent = cw.timeStr + " (" + lead.timezone + ")";
+        document.getElementById("mgrLocalTime").textContent = cw.mgrTimeStr;
       }}
     }}, 30000);
 
