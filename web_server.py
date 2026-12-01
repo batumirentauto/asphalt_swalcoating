@@ -6,12 +6,16 @@ and on-demand Excel (.xlsx) / JSON (.json) downloads backed by PostgreSQL (or SQ
 
 import asyncio
 import html
+import json
 import os
+import re
 import sys
 from collections import deque
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any, Deque, Dict, List, Optional
 
+import aiohttp
 from aiohttp import web
 from loguru import logger
 
@@ -20,6 +24,45 @@ from db import get_db_backend_name, get_db_stats, get_qualified_companies, init_
 from exporter import build_excel_bytes, build_json_bytes
 from locations import generate_search_targets
 from main import run_scraper
+
+ROOT_DIR = Path(__file__).resolve().parent
+SITE_DATA_DIR = ROOT_DIR / "site_data"
+SITE_PAGES_DIR = SITE_DATA_DIR / "pages"
+SITE_ASSETS_DIR = SITE_DATA_DIR / "assets"
+SITE_PHOTOS_DIR = SITE_DATA_DIR / "photos"
+SITE_DIALERS_DIR = SITE_DATA_DIR / "dialers"
+CALL_LOG_PATH = ROOT_DIR / "data" / "asphalt_call_log.json"
+RADAR_LOG_PATH = ROOT_DIR / "data" / "asphalt_radar_log.json"
+
+TELEGRAM_TARGETS = [
+    {
+        "token": os.getenv("TELEGRAM_BOT_TOKEN") or "8915615220:AAHstRA8VGD1lP0O-Oyg9SLt7hee9FRGLNI",
+        "chat_id": os.getenv("TELEGRAM_ADMIN_CHAT_ID") or "5811905642",
+    },
+    {
+        "token": "9160117417:AAHEbjH0025ymMJEYWOQpAc3L5iIXioaMeU",
+        "chat_id": "8182918344",
+    },
+]
+
+OUTCOME_LABELS = {
+    "AGREED_SMS": "🟢 СОГЛАСИЛИСЬ НА SMS",
+    "REQUESTED_EMAIL": "📧 ПОПРОСИЛИ НА EMAIL",
+    "CALLBACK": "📞 ПОПРОСИЛИ ПЕРЕЗВОНИТЬ",
+    "GATEKEEPER": "📋 СЕКРЕТАРЬ (НЕ ДАЛ КОНТАКТ)",
+    "VOICEMAIL": "🎙️ АВТООТВЕТЧИК",
+    "NO_ANSWER": "📵 НЕ ДОЗВОНИЛСЯ",
+    "DECLINED": "❌ ОТКАЗ",
+}
+
+MANAGER_LABELS = {
+    "anna": "Анна (Asphalt • 50 лидов)",
+    "ainura": "Айнура (Asphalt • 50 лидов)",
+    "natalia": "Наталья (Asphalt • 50 лидов)",
+}
+
+SAFE_SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9\-]{0,80}$")
+SAFE_FILE_RE = re.compile(r"^[a-zA-Z0-9._\-]{1,120}$")
 
 # Ring buffer for recent logs displayed on the dashboard
 LOG_BUFFER: Deque[str] = deque(maxlen=150)
@@ -448,14 +491,268 @@ async def handle_dashboard(request: web.Request) -> web.Response:
     return web.Response(text=page, content_type="text/html")
 
 
+def _read_call_log() -> Dict[str, Any]:
+    try:
+        if CALL_LOG_PATH.exists():
+            return json.loads(CALL_LOG_PATH.read_text(encoding="utf-8"))
+    except Exception as exc:
+        logger.warning(f"Failed reading call log: {exc}")
+    return {"calls": {}, "managerStats": {}}
+
+
+def _write_call_log(data: Dict[str, Any]) -> None:
+    try:
+        CALL_LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
+        CALL_LOG_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception as exc:
+        logger.warning(f"Failed writing call log: {exc}")
+
+
+async def _send_telegram_message(text: str) -> List[Dict[str, Any]]:
+    results = []
+    async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=10)) as session:
+        for t in TELEGRAM_TARGETS:
+            token = (t.get("token") or "").strip()
+            chat_id = (t.get("chat_id") or "").strip()
+            if not token or not chat_id:
+                continue
+            try:
+                url = f"https://api.telegram.org/bot{token}/sendMessage"
+                async with session.post(
+                    url,
+                    json={"chat_id": chat_id, "text": text, "parse_mode": "HTML", "disable_web_page_preview": True},
+                ) as resp:
+                    body = await resp.json(content_type=None)
+                    results.append({"chat_id": chat_id, "status": resp.status, "ok": bool(body.get("ok"))})
+            except Exception as exc:
+                logger.error(f"Telegram dispatch error ({chat_id}): {exc}")
+                results.append({"chat_id": chat_id, "status": 0, "ok": False, "error": str(exc)})
+    return results
+
+
+async def handle_api_calls_get(request: web.Request) -> web.Response:
+    data = _read_call_log()
+    mgr = (request.query.get("manager") or "").strip().lower()
+    if mgr:
+        filtered = {k: v for k, v in data.get("calls", {}).items() if (v.get("manager") or "").lower() == mgr}
+        return web.json_response({"calls": filtered, "managerStats": data.get("managerStats", {}).get(mgr, {})})
+    return web.json_response(data)
+
+
+async def handle_api_calls_post(request: web.Request) -> web.Response:
+    try:
+        body = await request.json()
+    except Exception:
+        return web.json_response({"ok": False, "error": "Invalid JSON"}, status=400)
+
+    phone_key = str(body.get("phoneE164") or body.get("phone") or "").strip()
+    status = str(body.get("status") or "").strip()
+    if not phone_key or not status:
+        return web.json_response({"ok": False, "error": "phone and status are required"}, status=400)
+
+    manager = str(body.get("manager") or "unassigned").strip().lower()
+    company = str(body.get("company") or "—").strip()
+    owner = str(body.get("owner") or "").strip()
+    city = str(body.get("city") or "").strip()
+    state = str(body.get("state") or "").strip()
+    tz = str(body.get("timezone") or "").strip()
+    slug = str(body.get("slug") or "").strip()
+    zonus_url = str(body.get("zonusUrl") or (f"https://zonus.co/{slug}" if slug else "")).strip()
+    note = str(body.get("note") or "").strip()
+    outgoing = str(body.get("outgoingNumber") or "+1 (585) 438-0111").strip()
+    is_test = bool(body.get("isTest", False))
+
+    data = _read_call_log()
+    calls = data.setdefault("calls", {})
+    if not is_test:
+        calls[phone_key] = {
+            "manager": manager,
+            "company": company,
+            "owner": owner,
+            "phone": str(body.get("phone") or phone_key),
+            "phoneE164": phone_key,
+            "city": city,
+            "state": state,
+            "slug": slug,
+            "status": status,
+            "note": note,
+            "updatedAt": datetime.now(timezone.utc).isoformat(),
+        }
+
+    # Recompute stats per manager
+    mgr_stats: Dict[str, Dict[str, int]] = {}
+    for rec in calls.values():
+        m = (rec.get("manager") or "unassigned").lower()
+        st = rec.get("status") or ""
+        s = mgr_stats.setdefault(m, {
+            "total": 0, "AGREED_SMS": 0, "REQUESTED_EMAIL": 0, "CALLBACK": 0,
+            "GATEKEEPER": 0, "VOICEMAIL": 0, "NO_ANSWER": 0, "DECLINED": 0,
+        })
+        s["total"] += 1
+        if st in s:
+            s[st] += 1
+    data["managerStats"] = mgr_stats
+    data["lastUpdated"] = datetime.now(timezone.utc).isoformat()
+    if not is_test:
+        _write_call_log(data)
+
+    ms = mgr_stats.get(manager, {
+        "total": 0, "AGREED_SMS": 0, "REQUESTED_EMAIL": 0, "CALLBACK": 0,
+        "GATEKEEPER": 0, "VOICEMAIL": 0, "NO_ANSWER": 0, "DECLINED": 0,
+    })
+
+    mgr_label = MANAGER_LABELS.get(manager, manager)
+    status_label = OUTCOME_LABELS.get(status, status)
+    loc_str = f"{city}, {state}" if city and state else (city or state or "—")
+    prefix = "🧪 <b>[ТЕСТ СВЯЗКИ]</b> " if is_test else "📞 "
+
+    tg_text = (
+        f"{prefix}<b>Результат звонка: {html.escape(mgr_label)}</b>\n\n"
+        f"🏢 <b>Компания:</b> {html.escape(company)}\n"
+        + (f"👤 <b>Контакт:</b> {html.escape(owner)}\n" if owner else "")
+        + f"📱 <b>Телефон клиента:</b> <code>{html.escape(str(body.get('phone') or phone_key))}</code>\n"
+        f"☎️ <b>Наш исходящий:</b> <code>{html.escape(outgoing)}</code>\n"
+        f"📍 <b>Локация:</b> {html.escape(loc_str)}" + (f" ({html.escape(tz)})" if tz else "") + "\n"
+        f"🎯 <b>Итог:</b> <b>{html.escape(status_label)}</b>\n"
+        + (f"📝 <b>Заметка:</b> <i>{html.escape(note)}</i>\n" if note else "")
+        + (f"🔗 <b>Витрина:</b> {html.escape(zonus_url)}\n" if zonus_url else "")
+        + f"\n📊 <b>Сводка ({html.escape(mgr_label)} — {ms['total']}/50):</b>\n"
+        f"• 🟢 Согласились на SMS: <b>{ms['AGREED_SMS']}</b>\n"
+        f"• 📧 Попросили на Email: <b>{ms['REQUESTED_EMAIL']}</b>\n"
+        f"• 📞 Перезвонить: <b>{ms['CALLBACK']}</b>\n"
+        f"• 📋 Секретарь (не дал контакт): <b>{ms['GATEKEEPER']}</b>\n"
+        f"• 🎙️ Автоответчик: <b>{ms['VOICEMAIL']}</b>\n"
+        f"• 📵 Не дозвонился: <b>{ms['NO_ANSWER']}</b>\n"
+        f"• ❌ Отказ: <b>{ms['DECLINED']}</b>"
+    )
+
+    tg_results = await _send_telegram_message(tg_text)
+    delivered = any(r.get("ok") for r in tg_results)
+    return web.json_response({
+        "ok": True,
+        "telegramDelivered": delivered,
+        "telegramResults": tg_results,
+        "managerStats": ms,
+    })
+
+
+async def handle_api_radar_post(request: web.Request) -> web.Response:
+    try:
+        body = await request.json()
+    except Exception:
+        return web.json_response({"ok": False}, status=400)
+
+    slug = str(body.get("slug") or "").strip()
+    ua = request.headers.get("User-Agent", "")
+    # Ignore automated QA / bots / localhost checks
+    host = request.headers.get("Host", "")
+    if not slug or "Headless" in ua or "Playwright" in ua or "bot" in ua.lower() or "127.0.0.1" in host or "localhost" in host:
+        return web.json_response({"ok": True, "skipped": True})
+
+    event = {
+        "slug": slug,
+        "screen": str(body.get("screen") or ""),
+        "referrer": str(body.get("referrer") or ""),
+        "ua": ua[:160],
+        "ts": datetime.now(timezone.utc).isoformat(),
+    }
+    try:
+        RADAR_LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
+        existing = json.loads(RADAR_LOG_PATH.read_text(encoding="utf-8")) if RADAR_LOG_PATH.exists() else []
+        existing.append(event)
+        RADAR_LOG_PATH.write_text(json.dumps(existing[-500:], ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception:
+        pass
+
+    device = "📱 Mobile" if any(k in ua for k in ("iPhone", "Android", "Mobile")) else "💻 Desktop"
+    tg_text = (
+        f"👀 <b>Visitor Radar (Asphalt): открыли витрину!</b>\n\n"
+        f"🔗 <b>Страница:</b> https://zonus.co/{html.escape(slug)}\n"
+        f"📟 <b>Устройство:</b> {device} ({html.escape(event['screen'])})"
+    )
+    asyncio.create_task(_send_telegram_message(tg_text))
+    return web.json_response({"ok": True})
+
+
+async def handle_showcase_root(request: web.Request) -> web.Response:
+    index_file = SITE_PAGES_DIR / "index.html"
+    if index_file.is_file():
+        return web.FileResponse(index_file, headers={"Cache-Control": "public, max-age=300"})
+    return await handle_dashboard(request)
+
+
+async def handle_asset_file(request: web.Request) -> web.Response:
+    fname = request.match_info.get("filename", "")
+    if not SAFE_FILE_RE.match(fname):
+        raise web.HTTPNotFound()
+    target = SITE_ASSETS_DIR / fname
+    if not target.is_file():
+        raise web.HTTPNotFound()
+    return web.FileResponse(target, headers={"Cache-Control": "public, max-age=86400"})
+
+
+async def handle_photo_file(request: web.Request) -> web.Response:
+    slug = request.match_info.get("slug", "")
+    fname = request.match_info.get("filename", "")
+    if not SAFE_SLUG_RE.match(slug) or not SAFE_FILE_RE.match(fname):
+        raise web.HTTPNotFound()
+    target = SITE_PHOTOS_DIR / slug / fname
+    if not target.is_file():
+        raise web.HTTPNotFound()
+    return web.FileResponse(target, headers={"Cache-Control": "public, max-age=604800"})
+
+
+async def handle_dialer_index(request: web.Request) -> web.Response:
+    target = SITE_DIALERS_DIR / "index.html"
+    if not target.is_file():
+        raise web.HTTPNotFound()
+    return web.FileResponse(target, headers={"Cache-Control": "no-cache"})
+
+
+async def handle_dialer_manager(request: web.Request) -> web.Response:
+    mgr = (request.match_info.get("manager") or "").strip().lower()
+    if mgr not in ("anna", "ainura", "natalia"):
+        raise web.HTTPNotFound()
+    target = SITE_DIALERS_DIR / f"{mgr}.html"
+    if not target.is_file():
+        raise web.HTTPNotFound()
+    return web.FileResponse(target, headers={"Cache-Control": "no-cache"})
+
+
+async def handle_contractor_page(request: web.Request) -> web.Response:
+    slug = (request.match_info.get("slug") or "").strip().lower()
+    if slug in ("anna", "ainura", "natalia"):
+        target = SITE_DIALERS_DIR / f"{slug}.html"
+        if target.is_file():
+            return web.FileResponse(target, headers={"Cache-Control": "no-cache"})
+    if not SAFE_SLUG_RE.match(slug):
+        raise web.HTTPNotFound()
+    target = SITE_PAGES_DIR / slug / "index.html"
+    if not target.is_file():
+        raise web.HTTPNotFound()
+    return web.FileResponse(target, headers={"Cache-Control": "public, max-age=600"})
+
+
+async def handle_contractor_ru_page(request: web.Request) -> web.Response:
+    slug = (request.match_info.get("slug") or "").strip().lower()
+    if not SAFE_SLUG_RE.match(slug):
+        raise web.HTTPNotFound()
+    target = SITE_PAGES_DIR / slug / "ru" / "index.html"
+    if not target.is_file():
+        raise web.HTTPNotFound()
+    return web.FileResponse(target, headers={"Cache-Control": "public, max-age=600"})
+
+
 async def on_startup(app: web.Application):
     await asyncio.to_thread(init_db)
     runner: ScraperRunner = app["runner"]
-    if _env_bool("AUTO_START", True):
+    # Default AUTO_START to False when serving showcase pages so Railway stays fast & lightweight
+    default_auto = not (SITE_PAGES_DIR / "index.html").is_file()
+    if _env_bool("AUTO_START", default_auto):
         logger.info("AUTO_START enabled — launching background scraper task...")
         runner.start()
     else:
-        logger.info("AUTO_START disabled — waiting for manual POST /api/start.")
+        logger.info("AUTO_START disabled — serving 150 Asphalt showcase pages & dialers.")
 
 
 async def on_cleanup(app: web.Application):
@@ -471,13 +768,36 @@ def create_app() -> web.Application:
     app.on_startup.append(on_startup)
     app.on_cleanup.append(on_cleanup)
 
-    app.router.add_get("/", handle_dashboard)
+    # Core health & scraper admin routes
     app.router.add_get("/health", handle_health)
+    app.router.add_get("/scraper", handle_dashboard)
     app.router.add_get("/api/status", handle_api_status)
     app.router.add_get("/download/excel", handle_download_excel)
     app.router.add_get("/download/json", handle_download_json)
     app.router.add_post("/api/start", handle_start)
     app.router.add_post("/api/stop", handle_stop)
+
+    # Dialer & Visitor Radar APIs (Telegram wired)
+    app.router.add_get("/api/calls", handle_api_calls_get)
+    app.router.add_post("/api/calls", handle_api_calls_post)
+    app.router.add_post("/api/radar", handle_api_radar_post)
+
+    # Static assets & review photos
+    app.router.add_get("/assets/{filename}", handle_asset_file)
+    app.router.add_get("/photos/{slug}/{filename}", handle_photo_file)
+
+    # Dialers (Anna, Ainura, Natalia)
+    app.router.add_get("/call", handle_dialer_index)
+    app.router.add_get("/call/", handle_dialer_index)
+    app.router.add_get("/call/{manager}", handle_dialer_manager)
+    app.router.add_get("/call/{manager}/", handle_dialer_manager)
+
+    # Showcase directory + 150 EN & 150 RU contractor pages
+    app.router.add_get("/", handle_showcase_root)
+    app.router.add_get("/{slug}/ru", handle_contractor_ru_page)
+    app.router.add_get("/{slug}/ru/", handle_contractor_ru_page)
+    app.router.add_get("/{slug}", handle_contractor_page)
+    app.router.add_get("/{slug}/", handle_contractor_page)
     return app
 
 

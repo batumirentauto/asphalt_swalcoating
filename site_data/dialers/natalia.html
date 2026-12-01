@@ -1,0 +1,1541 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zonus Dialer — Наталья (50 Asphalt Leads)</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { overflow-x: clip; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: #090d16;
+      color: #e2e8f0;
+      line-height: 1.5;
+      overflow-x: clip;
+      padding-bottom: 40px;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+    h1, h2, h3 { margin: 0; text-wrap: balance; }
+    p { text-wrap: pretty; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(12, 18, 30, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #1e293b;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+    .mgr-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #0f172a;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .dot-live {
+      width: 8px; height: 8px; border-radius: 999px; background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+    }
+    .outbound-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      color: #a7f3d0;
+    }
+    .outbound-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 800;
+      color: #ffffff;
+      font-size: 13px;
+    }
+    .mini-copy-btn {
+      background: #065f46;
+      border: 1px solid #10b981;
+      color: #ecfdf5;
+      border-radius: 7px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      min-inline-size: 24px;
+      min-block-size: 24px;
+    }
+    .mini-copy-btn:hover { background: #047857; }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .lang-toggle {
+      display: inline-flex;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 9px;
+      padding: 2px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: #94a3b8;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: #f59e0b;
+      color: #090d16;
+    }
+    .btn-ghost {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { background: #334155; }
+
+    /* Progress bar strip */
+    .progress-strip {
+      margin-top: 14px;
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .prog-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+    }
+    .prog-track {
+      width: 140px;
+      height: 8px;
+      background: #090d16;
+      border-radius: 999px;
+      border: 1px solid #1f2937;
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f59e0b, #22c55e);
+      transition: width 0.25s;
+    }
+    .lead-select {
+      background: #090d16;
+      border: 1px solid #334155;
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 12px;
+      max-width: 240px;
+    }
+    .stats-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .sp { padding: 4px 8px; border-radius: 7px; border: 1px solid #263348; background: #0b111e; }
+    .sp-green { color: #6ee7b7; border-color: rgba(16,185,129,0.4); }
+    .sp-blue { color: #7dd3fc; border-color: rgba(56,189,248,0.4); }
+    .sp-amber { color: #fcd34d; border-color: rgba(245,158,11,0.4); }
+
+    /* STRICT TABOO ALERT BANNER */
+    .taboo-banner {
+      margin-top: 12px;
+      background: linear-gradient(90deg, rgba(153, 27, 27, 0.34), rgba(127, 29, 29, 0.18));
+      border: 1px solid rgba(248, 113, 113, 0.55);
+      border-radius: 14px;
+      padding: 11px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      font-size: 12.5px;
+    }
+    .taboo-main {
+      color: #fecaca;
+      font-weight: 800;
+    }
+    .taboo-main code {
+      background: rgba(239, 68, 68, 0.25);
+      color: #ffffff;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .taboo-alt {
+      color: #cbd5e1;
+      font-size: 12px;
+    }
+
+    /* MAIN 2-COLUMN WORKSPACE */
+    .grid-main {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    @media (min-width: 980px) {
+      .grid-main { grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr); }
+    }
+    .col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+    .panel {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 16px;
+      padding: 16px;
+      min-width: 0;
+    }
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+    }
+    .badge-tz { background: rgba(56,189,248,0.14); color: #7dd3fc; border-color: rgba(56,189,248,0.35); }
+    .badge-rating { background: rgba(245,158,11,0.14); color: #fcd34d; border-color: rgba(245,158,11,0.35); }
+    .badge-owner { background: rgba(16,185,129,0.14); color: #6ee7b7; border-color: rgba(16,185,129,0.35); }
+    .badge-web { background: rgba(251,113,133,0.14); color: #fda4af; border-color: rgba(251,113,133,0.35); }
+
+    .company-name {
+      font-size: clamp(1.2rem, 2vw, 1.55rem);
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-bottom: 6px;
+      overflow-wrap: anywhere;
+    }
+    .company-meta {
+      font-size: 12.5px;
+      color: #94a3b8;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+    .tz-box {
+      background: #0b111e;
+      border: 1px solid #263348;
+      border-radius: 11px;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    /* PRIMARY ZADARMA COPY BUTTON */
+    .copy-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .btn-zadarma-copy {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, #22c55e, #10b981);
+      color: #052e16;
+      border: 0;
+      border-radius: 13px;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.28);
+      transition: transform 0.12s, filter 0.12s;
+    }
+    .btn-zadarma-copy:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-zadarma-copy:active { transform: scale(0.99); }
+    .btn-zadarma-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 15px;
+      font-weight: 900;
+      background: rgba(5, 46, 22, 0.16);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .copy-status-bubble {
+      font-size: 12px;
+      font-weight: 700;
+      color: #6ee7b7;
+      min-height: 18px;
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+    .copy-status-bubble.visible { opacity: 1; }
+
+    .quick-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .qlink {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #172033;
+      border: 1px solid #2b3a54;
+      color: #e2e8f0;
+      cursor: pointer;
+    }
+    .qlink:hover { background: #22304a; }
+    .qlink-accent {
+      background: rgba(245, 158, 11, 0.15);
+      border-color: rgba(245, 158, 11, 0.42);
+      color: #fcd34d;
+    }
+
+    .lead-intel {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #1e293b;
+      font-size: 12px;
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .quote-chip {
+      background: #0b111e;
+      border-left: 3px solid #f59e0b;
+      padding: 8px 10px;
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+      color: #cbd5e1;
+      font-size: 12px;
+    }
+
+    /* SCRIPT TABS */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      background: #0b111e;
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid #1e293b;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 560px) { .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 8px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tab-btn.active {
+      background: #f59e0b;
+      color: #090d16;
+    }
+    .script-block {
+      background: #0b111e;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .script-block:last-child { margin-bottom: 0; }
+    .script-block-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #fcd34d;
+    }
+    .script-en {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      color: #f8fafc;
+      white-space: pre-line;
+      line-height: 1.55;
+    }
+    .script-ru {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #263348;
+      font-size: 12.5px;
+      color: #94a3b8;
+      white-space: pre-line;
+    }
+    .secrets-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 520px) { .secrets-grid { grid-template-columns: minmax(0, 1fr); } }
+    .secret-item {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      color: #fde68a;
+    }
+
+    /* OUTCOME BUTTONS (7 REQUIRED STATUSES -> TELEGRAM) */
+    .outcome-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+      margin-bottom: 10px;
+    }
+    .outcomes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 440px) { .outcomes-grid { grid-template-columns: minmax(0, 1fr); } }
+    .outcome-btn {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: #0b111e;
+      border: 1px solid #263348;
+      color: #e2e8f0;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    }
+    .outcome-btn:hover { border-color: #475569; background: #131d31; }
+    .outcome-btn.selected { border-width: 2px; transform: scale(1.01); }
+    .outcome-btn[data-status="AGREED_SMS"].selected      { background: rgba(16,185,129,0.22); border-color: #10b981; color: #fff; }
+    .outcome-btn[data-status="REQUESTED_EMAIL"].selected { background: rgba(56,189,248,0.22); border-color: #38bdf8; color: #fff; }
+    .outcome-btn[data-status="CALLBACK"].selected        { background: rgba(245,158,11,0.22); border-color: #f59e0b; color: #fff; }
+    .outcome-btn[data-status="GATEKEEPER"].selected      { background: rgba(168,85,247,0.22); border-color: #a855f7; color: #fff; }
+    .outcome-btn[data-status="VOICEMAIL"].selected       { background: rgba(251,146,60,0.22); border-color: #fb923c; color: #fff; }
+    .outcome-btn[data-status="NO_ANSWER"].selected       { background: rgba(100,116,139,0.28); border-color: #94a3b8; color: #fff; }
+    .outcome-btn[data-status="DECLINED"].selected        { background: rgba(239,68,68,0.22); border-color: #ef4444; color: #fff; }
+    .outcome-btn.span-full { grid-column: 1 / -1; }
+    .ob-emoji { font-size: 18px; flex-shrink: 0; }
+    .ob-label { font-size: 12.5px; font-weight: 800; line-height: 1.25; }
+    .ob-sub { font-size: 11px; color: #94a3b8; }
+
+    .note-input {
+      width: 100%;
+      margin-top: 10px;
+      background: #0b111e;
+      border: 1px solid #334155;
+      color: #ffffff;
+      border-radius: 11px;
+      padding: 11px 12px;
+      font-size: 13px;
+    }
+    .note-input:focus { outline: none; border-color: #f59e0b; }
+
+    .btn-save {
+      width: 100%;
+      margin-top: 10px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 0;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      background: #f59e0b;
+      color: #090d16;
+      transition: filter 0.15s;
+    }
+    .btn-save:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-save:disabled { background: #1e293b; color: #64748b; cursor: not-allowed; }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: #94a3b8;
+    }
+    .nav-btn {
+      background: #172033;
+      border: 1px solid #2b3a54;
+      color: #e2e8f0;
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .tg-status-msg {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      min-height: 18px;
+      color: #6ee7b7;
+    }
+
+    /* Objections accordion */
+    .obj-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #263348;
+      background: #0b111e;
+      color: #f8fafc;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .obj-btn.open { border-color: #f59e0b; color: #fcd34d; }
+    .obj-body {
+      background: #0d1526;
+      border: 1px solid #263348;
+      border-radius: 10px;
+      padding: 11px 12px;
+      margin: -2px 0 10px;
+      font-size: 12.5px;
+    }
+
+    /* Native <dialog> History Modal */
+    dialog.hist-dialog {
+      padding: 0;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      background: #111827;
+      color: #f8fafc;
+      width: min(94vw, 600px);
+      max-height: 86vh;
+      overflow: auto;
+    }
+    dialog.hist-dialog:modal { overscroll-behavior: contain; }
+    dialog.hist-dialog::backdrop {
+      background: rgba(2, 6, 23, 0.8);
+      backdrop-filter: blur(4px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+    .hist-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 16px; border-bottom: 1px solid #1e293b;
+    }
+    .hist-list { padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .hist-item {
+      background: #0b111e; border: 1px solid #1f2937; border-radius: 10px;
+      padding: 10px 12px; display: flex; justify-content: space-between; gap: 10px; font-size: 12px;
+      cursor: pointer;
+    }
+    .hist-item:hover { border-color: #475569; }
+
+    /* Hidden span used as commandfor clipboard source */
+    .sr-copy-src {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-row">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div class="mgr-pill">
+          <span class="dot-live"></span>
+          <span id="mgrDisplayName">👩‍💼 Наталья</span>
+          <span style="color:#fcd34d;font-size:11.5px;">(50)</span>
+        </div>
+
+        <div class="outbound-pill">
+          <span id="lblOutbound">Исходящий Zadarma:</span>
+          <span id="outboundPhoneValue" class="outbound-num">+1 (585) 438-0111</span>
+          <button type="button" class="mini-copy-btn" command="--copy" commandfor="outboundPhoneRaw" aria-label="Copy outgoing phone number">Copy</button>
+          <span class="copy-status-bubble" role="status" style="min-height:auto;"></span>
+          <span id="outboundPhoneRaw" class="sr-copy-src">+15854380111</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button id="openHistoryBtn" type="button" class="btn-ghost">📜 <span id="lblHistoryBtn">Журнал</span> (<span id="histCount">0</span>)</button>
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-lang="RU">RU</button>
+          <button type="button" class="lang-btn" data-lang="EN">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- PROGRESS & LIVE COUNTERS -->
+    <div class="progress-strip">
+      <div class="prog-left">
+        <strong id="progressText">Лид 1 из 50</strong>
+        <div class="prog-track"><div id="progressBar" class="prog-fill" style="width:2%"></div></div>
+        <select id="leadQuickSelect" class="lead-select" aria-label="Jump to lead"></select>
+      </div>
+      <div class="stats-pills">
+        <span class="sp sp-green">🟢 SMS: <b id="stSms">0</b></span>
+        <span class="sp sp-blue">📧 Email: <b id="stEmail">0</b></span>
+        <span class="sp sp-amber">📞 Callback: <b id="stCb">0</b></span>
+        <span class="sp">📋 Sec: <b id="stGk">0</b></span>
+        <span class="sp">🎙️ VM: <b id="stVm">0</b></span>
+        <span class="sp">📵 NoAns: <b id="stNa">0</b></span>
+        <span class="sp">❌ Dec: <b id="stDec">0</b></span>
+      </div>
+    </div>
+
+    <!-- STRICT TABOO REMINDER (EXPLICITLY REQUESTED BY USER) -->
+    <div class="taboo-banner" role="note">
+      <div class="taboo-main" id="tabooMainText">
+        🚫 ЗАПРЕЩЕНО говорить: <code>Who I’m talking with?</code> / <code>Who am I talking to?</code> / <code>quick call</code> / <code>Awesome!</code>
+      </div>
+      <div class="taboo-alt" id="tabooAltText">
+        ✅ Вместо этого: «Hi! Is [Owner / the owner] around, or is he out on a job site right now?» · На «Is this a solicitation?» НИКОГДА не отвечать «Yes»!
+      </div>
+    </div>
+
+    <div class="grid-main">
+      <!-- LEFT COLUMN: CLIENT CONTACTS + SCRIPTS -->
+      <div class="col">
+        <section class="panel">
+          <div class="card-badges">
+            <span id="bTz" class="badge badge-tz">ET</span>
+            <span id="bState" class="badge">FL</span>
+            <span id="bRating" class="badge badge-rating">★ 5.0 (20)</span>
+            <span id="bOwner" class="badge badge-owner" style="display:none;">👤 Owner</span>
+            <span id="bWeb" class="badge badge-web">Broken site</span>
+          </div>
+
+          <h1 id="cName" class="company-name">Company Name</h1>
+          <div class="company-meta">
+            <div>📍 <span id="cAddr">Address</span></div>
+            <div>🛠 <span id="cServices">Services</span></div>
+          </div>
+
+          <div id="tzBox" class="tz-box">
+            <div><strong id="tzStatus">🟢 Хорошее окно для звонка</strong></div>
+            <div><span id="lblLocalTime">Местное время:</span> <strong id="cLocalTime" style="color:#fcd34d;">--:--</strong> · <span style="color:#94a3b8;">9:00–11:30 AM &amp; 4:30–6:30 PM</span></div>
+          </div>
+
+          <!-- PRIMARY ACTION: 1-CLICK COPY NUMBER FOR ZADARMA -->
+          <div class="copy-wrap">
+            <span id="clientPhoneRaw" class="sr-copy-src">+10000000000</span>
+            <button id="btnCopyZadarma" type="button" class="btn-zadarma-copy" command="--copy" commandfor="clientPhoneRaw">
+              <span id="lblCopyZadarma">📋 Скопировать номер для Zadarma</span>
+              <span id="cPhonePretty" class="btn-zadarma-num">+1 (000) 000-0000</span>
+            </button>
+            <span class="copy-status-bubble" role="status"></span>
+          </div>
+
+          <div class="quick-links-row">
+            <a id="linkZonusEn" href="#" target="_blank" rel="noopener noreferrer" class="qlink qlink-accent">🌐 <span id="lblOpenEn">Витрина EN (zonus.co)</span> ↗</a>
+            <a id="linkZonusRu" href="#" target="_blank" rel="noopener noreferrer" class="qlink">🇷🇺 <span id="lblOpenRu">Версия RU</span> ↗</a>
+            <a id="linkMaps" href="#" target="_blank" rel="noopener noreferrer" class="qlink">📍 Google Maps ↗</a>
+            <span id="zonusLinkSrc" class="sr-copy-src"></span>
+            <button type="button" class="qlink" command="--copy" commandfor="zonusLinkSrc">🔗 <span id="lblCopyLink">Копировать ссылку</span></button>
+            <span class="copy-status-bubble" role="status" style="align-self:center;"></span>
+          </div>
+
+          <div id="leadIntel" class="lead-intel">
+            <div class="quote-chip" id="cTopQuote"></div>
+          </div>
+        </section>
+
+        <!-- SCRIPTS PANEL -->
+        <section class="panel">
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="CALL1" id="tabCall1">⚡ Call #1</button>
+            <button type="button" class="tab-btn" data-tab="SMS" id="tabSms">💬 SMS / Email</button>
+            <button type="button" class="tab-btn" data-tab="CALL2" id="tabCall2">🎯 Call #2 ($2.5k)</button>
+            <button type="button" class="tab-btn" data-tab="OBJ" id="tabObj">🛡️ Objections (7)</button>
+          </div>
+          <div id="tabBody"></div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: 7 OUTCOME BUTTONS -> TELEGRAM + NAVIGATION -->
+      <div class="col">
+        <section class="panel" style="position:sticky;top:76px;">
+          <div class="outcome-title" id="lblOutcomeHead">Зафиксировать итог звонка (уходит в Telegram)</div>
+
+          <div class="outcomes-grid" id="outcomesGrid">
+            <button type="button" class="outcome-btn" data-status="AGREED_SMS">
+              <span class="ob-emoji">🟢</span>
+              <div>
+                <div class="ob-label" data-ru="Согласились на SMS" data-en="Agreed to SMS">Согласились на SMS</div>
+                <div class="ob-sub" data-ru="Дали сотовый, ждём 9:30" data-en="Cell confirmed, 9:30 callback">Дали сотовый, ждём 9:30</div>
+              </div>
+            </button>
+
+            <button type="button" class="outcome-btn" data-status="REQUESTED_EMAIL">
+              <span class="ob-emoji">📧</span>
+              <div>
+                <div class="ob-label" data-ru="Попросили на Email" data-en="Requested Email">Попросили на Email</div>
+                <div class="ob-sub" data-ru="Записать почту в заметку" data-en="Write email in note below">Записать почту в заметку</div>
+              </div>
+            </button>
+
+            <button type="button" class="outcome-btn" data-status="CALLBACK">
+              <span class="ob-emoji">📞</span>
+              <div>
+                <div class="ob-label" data-ru="Попросили перезвонить" data-en="Callback Requested">Попросили перезвонить</div>
+                <div class="ob-sub" data-ru="На объекте / за рулём" data-en="On job site / driving">На объекте / за рулём</div>
+              </div>
+            </button>
+
+            <button type="button" class="outcome-btn" data-status="GATEKEEPER">
+              <span class="ob-emoji">📋</span>
+              <div>
+                <div class="ob-label" data-ru="Секретарь (не дал контакт)" data-en="Gatekeeper (No Contact)">Секретарь (не дал контакт)</div>
+                <div class="ob-sub" data-ru="Ответил офис / не соединил" data-en="Front desk blocked direct cell">Ответил офис / не соединил</div>
+              </div>
+            </button>
+
+            <button type="button" class="outcome-btn" data-status="VOICEMAIL">
+              <span class="ob-emoji">🎙️</span>
+              <div>
+                <div class="ob-label" data-ru="Автоответчик" data-en="Voicemail">Автоответчик</div>
+                <div class="ob-sub" data-ru="Оставили 15-сек сообщение" data-en="Left 15-sec voicemail">Оставили 15-сек сообщение</div>
+              </div>
+            </button>
+
+            <button type="button" class="outcome-btn" data-status="NO_ANSWER">
+              <span class="ob-emoji">📵</span>
+              <div>
+                <div class="ob-label" data-ru="Не дозвонился" data-en="No Answer">Не дозвонился</div>
+                <div class="ob-sub" data-ru="Гудки / занято / сброс" data-en="No pickup / busy line">Гудки / занято / сброс</div>
+              </div>
+            </button>
+
+            <button type="button" class="outcome-btn span-full" data-status="DECLINED">
+              <span class="ob-emoji">❌</span>
+              <div>
+                <div class="ob-label" data-ru="Отказ" data-en="Declined">Отказ</div>
+                <div class="ob-sub" data-ru="Не интересно / неактуально / неверный номер" data-en="Not interested / closed / wrong number">Не интересно / неактуально / неверный номер</div>
+              </div>
+            </button>
+          </div>
+
+          <input id="noteInput" class="note-input" type="text" placeholder="Заметка: прямой сотовый, email, имя владельца, время перезвона...">
+
+          <button id="btnSaveOutcome" type="button" class="btn-save" disabled>
+            💾 Сохранить итог в Telegram и далее →
+          </button>
+
+          <div id="tgStatusMsg" class="tg-status-msg" role="status"></div>
+
+          <div class="nav-row">
+            <button id="btnPrev" type="button" class="nav-btn">← Назад</button>
+            <span id="navCounter">1 / 50</span>
+            <button id="btnNext" type="button" class="nav-btn">Пропустить →</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Native <dialog closedby="any"> History Modal -->
+  <dialog id="historyDialog" class="hist-dialog" closedby="any" aria-labelledby="histDialogTitle">
+    <div class="hist-head">
+      <h1 id="histDialogTitle" style="font-size:15px;font-weight:800;">📜 Журнал звонков</h1>
+      <form method="dialog">
+        <button type="submit" class="btn-ghost">✕</button>
+      </form>
+    </div>
+    <div id="histList" class="hist-list"></div>
+  </dialog>
+
+  <script>
+    const MANAGER = {"id": "natalia", "nameEn": "Natalia", "nameRu": "Наталья"};
+    const LEADS = [{"num": 1, "slug": "h-wells-paving-and-sealcoating", "company": "H Wells Paving & Sealcoating", "owner": "", "phone": "+1 (302) 857-9243", "phoneE164": "+13028579243", "city": "Newark", "state": "DE", "address": "Newark, DE", "rating": 4.6, "reviewCount": 34, "mapsUrl": "https://www.google.com/maps/place/H+Wells+Paving+%26+Sealcoating/data=!4m7!3m6!1s0x89c706b9dfe06177:0x7d9f03c186c685ec!8m2!3d39.6709904!4d-75.5693284!16s%2Fg%2F11b66j298z!19sChIJd2Hg37kGx4kR7IXGhsEDn30?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "https://www.hwellspavingandsealcoating.com/", "websiteStatus": "broken", "websiteIssueEn": "Current website link fails to open", "websiteIssueRu": "Текущий сайт не открывается", "timezone": "ET", "tzIana": "America/New_York", "tzOffset": "UTC-5", "zonusUrl": "https://zonus.co/h-wells-paving-and-sealcoating", "zonusRuUrl": "https://zonus.co/h-wells-paving-and-sealcoating/ru", "servicesEn": ["Asphalt Sealcoating", "Asphalt Driveway Paving & Resurfacing", "Hot Crack Cleaning & Sealing", "Commercial & HOA Parking Lot Work"], "servicesRu": ["Силкоатинг (защитная герметизация асфальта)", "Асфальтирование и обновление подъездных путей", "Очистка и герметизация трещин", "Обслуживание коммерческих и жилых парковок"], "topReviewAuthor": "Peggy Bundek", "topReviewText": "We just had our driveway done and am extremely satisfied with the price and the quality of work done. The workers are very professional and courteous. They also clean up afterwards and make sure we are extremely satisfie…"}, {"num": 2, "slug": "jnj-asphalt-paving", "company": "JNJ Asphalt Paving", "owner": "Jeff", "phone": "+1 (888) 663-7779", "phoneE164": "+18886637779", "city": "Middletown", "state": "DE", "address": "Middletown, DE", "rating": 5.0, "reviewCount": 40, "mapsUrl": "https://www.google.com/maps/place/JNJ+Asphalt+Paving/data=!4m7!3m6!1s0x89c6b198baddd925:0x370d7bcdbd5599be!8m2!3d39.562381!4d-75.725178!16s%2Fg%2F11h0b6qh93!19sChIJJdndupixxokRvplVvc17DTc?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "https://www.jnjasphalt.com/", "websiteStatus": "broken", "websiteIssueEn": "Current website link fails to open", "websiteIssueRu": "Текущий сайт не открывается", "timezone": "ET", "tzIana": "America/New_York", "tzOffset": "UTC-5", "zonusUrl": "https://zonus.co/jnj-asphalt-paving", "zonusRuUrl": "https://zonus.co/jnj-asphalt-paving/ru", "servicesEn": ["Asphalt Sealcoating", "Asphalt Driveway Paving & Resurfacing", "Commercial & HOA Parking Lot Work", "Asphalt Patching & Pothole Repair"], "servicesRu": ["Силкоатинг (защитная герметизация асфальта)", "Асфальтирование и обновление подъездных путей", "Обслуживание коммерческих и жилых парковок", "Ямочный ремонт и восстановление участков"], "topReviewAuthor": "0712751", "topReviewText": "Jeff and his team JNJ Asphalt Paving, Lewisville, PA just finished our driveway and did a beautiful job. He was very knowledgeable, started the job the next day and we were pleased with the work. We needed a repaving and…"}, {"num": 3, "slug": "prime-paver-sealing", "company": "Prime Paver Sealing", "owner": "Austin", "phone": "+1 (239) 250-5993", "phoneE164": "+12392505993", "city": "Naples", "state": "FL", "address": "Naples, FL", "rating": 4.9, "reviewCount": 49, "mapsUrl": "https://www.google.com/maps/place/Prime+Paver+Sealing/data=!4m7!3m6!1s0x88db1b2176b72915:0xf10ae625e75aa3a1!8m2!3d26.292351!4d-81.7803285!16s%2Fg%2F11nmdjswml!19sChIJFSm3diEb24gRoaNa5yXmCvE?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "", "websiteStatus": "no_website", "websiteIssueEn": "No website listed on Google Maps", "websiteIssueRu": "Нет сайта в Google Maps", "timezone": "ET", "tzIana": "America/New_York", "tzOffset": "UTC-5", "zonusUrl": "https://zonus.co/prime-paver-sealing", "zonusRuUrl": "https://zonus.co/prime-paver-sealing/ru", "servicesEn": ["Asphalt Sealcoating"], "servicesRu": ["Силкоатинг (защитная герметизация асфальта)"], "topReviewAuthor": "Melinda Nielson", "topReviewText": "I can’t say enough good things about Austin and Prime Paver Sealing. Austin worked with us on the scheduled date as we were in and out of town and in between guests, which was so appreciated. Our driveway, walkway and la…"}, {"num": 4, "slug": "pks-paving", "company": "PKS Paving", "owner": "Brady", "phone": "+1 (678) 736-8332", "phoneE164": "+16787368332", "city": "Atlanta", "state": "GA", "address": "2288 Sweetwater Industrial Boulevard, Lithia Springs, GA 30122, United States", "rating": 4.8, "reviewCount": 53, "mapsUrl": "https://www.google.com/maps/place/PKS+Paving/data=!4m7!3m6!1s0x88f521601760a5cf:0xe2e6b9cd3b1683af!8m2!3d33.7718781!4d-84.6498262!16s%2Fg%2F11g6nj369w!19sChIJz6VgF2Ah9YgRr4MWO8255uI?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "https://pkspaving.com/?utm_source=GMB&utm_medium=local", "websiteStatus": "broken", "websiteIssueEn": "Current website link fails to open", "websiteIssueRu": "Текущий сайт не открывается", "timezone": "ET", "tzIana": "America/New_York", "tzOffset": "UTC-5", "zonusUrl": "https://zonus.co/pks-paving", "zonusRuUrl": "https://zonus.co/pks-paving/ru", "servicesEn": ["Commercial & HOA Parking Lot Work", "Asphalt Patching & Pothole Repair", "Parking Lot Line Striping & Markings"], "servicesRu": ["Обслуживание коммерческих и жилых парковок", "Ямочный ремонт и восстановление участков", "Разметка парковок и дорожные знаки"], "topReviewAuthor": "Kristopher Chavez", "topReviewText": "I’m very satisfied with the work PKS Paving & Concrete Construction completed for us on our commercial project in Covington. We hired them for a partial asphalt parking lot installation/asphalt repair, and this was not a…"}, {"num": 5, "slug": "nick-s-sealcoating-and-paving", "company": "Nick's sealcoating and Paving", "owner": "", "phone": "+1 (513) 462-5748", "phoneE164": "+15134625748", "city": "Covington", "state": "KY", "address": "5633 Glenway Ave, Cincinnati, OH 45238, United States", "rating": 5.0, "reviewCount": 20, "mapsUrl": "https://www.google.com/maps/place/Nick%27s+sealcoating+and+Paving/data=!4m7!3m6!1s0x8841cbf3853409e3:0x94710ea4e34dc79!8m2!3d39.1334336!4d-84.6113774!16s%2Fg%2F11y4y2zzh8!19sChIJ4wk0hfPLQYgRedw0TuoQRwk?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "", "websiteStatus": "no_website", "websiteIssueEn": "No website listed on Google Maps", "websiteIssueRu": "Нет сайта в Google Maps", "timezone": "ET", "tzIana": "America/New_York", "tzOffset": "UTC-5", "zonusUrl": "https://zonus.co/nick-s-sealcoating-and-paving", "zonusRuUrl": "https://zonus.co/nick-s-sealcoating-and-paving/ru", "servicesEn": ["Asphalt Sealcoating", "Asphalt Driveway Paving & Resurfacing", "Commercial & HOA Parking Lot Work"], "servicesRu": ["Силкоатинг (защитная герметизация асфальта)", "Асфальтирование и обновление подъездных путей", "Обслуживание коммерческих и жилых парковок"], "topReviewAuthor": "Megan Karl", "topReviewText": "My driveway looks great. I'm very happy they were in my neighborhood"}, {"num": 6, "slug": "whitehouse-seal-coating", "company": "Whitehouse seal coating", "owner": "Brian", "phone": "+1 (859) 325-5716", "phoneE164": "+18593255716", "city": "Lexington", "state": "KY", "address": "561 W Office St, Harrodsburg, KY 40330, United States", "rating": 4.8, "reviewCount": 18, "mapsUrl": "https://www.google.com/maps/place/Whitehouse+seal+coating/data=!4m7!3m6!1s0x88428588698609d3:0x6e31dd45616ce8a3!8m2!3d37.7614405!4d-84.8544011!16s%2Fg%2F11fkj7hrzz!19sChIJ0wmGaYiFQogRo-hsYUXdMW4?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "http://whitehousesealcoating.com/?utm_source=gmb&utm_medium=referral", "websiteStatus": "broken", "websiteIssueEn": "Current website link fails to open", "websiteIssueRu": "Текущий сайт не открывается", "timezone": "ET", "tzIana": "America/New_York", "tzOffset": "UTC-5", "zonusUrl": "https://zonus.co/whitehouse-seal-coating", "zonusRuUrl": "https://zonus.co/whitehouse-seal-coating/ru", "servicesEn": ["Asphalt Sealcoating", "Hot Crack Cleaning & Sealing", "Commercial & HOA Parking Lot Work", "Asphalt Patching & Pothole Repair"], "servicesRu": ["Силкоатинг (защитная герметизация асфальта)", "Очистка и герметизация трещин", "Обслуживание коммерческих и жилых парковок", "Ямочный ремонт и восстановление участков"], "topReviewAuthor": "Sonya Van Buskirk", "topReviewText": "Brian and his crew just finished sealing my driveway and repairing the cracks. They were here in 2022 and did a great job that time as well. Brian was excellent at communicating with me over the phone and through text me…"}, {"num": 7, "slug": "new-look-paving-sealcoating-and-landscaping", "company": "New Look Paving, Sealcoating & Landscaping", "owner": "Bob", "phone": "+1 (774) 239-7693", "phoneE164": "+17742397693", "city": "Worcester", "state": "MA", "address": "1 Kelley Sq, Worcester, MA 01610, United States", "rating": 4.9, "reviewCount": 128, "mapsUrl": "https://www.google.com/maps/place/New+Look+Paving,+Sealcoating+%26+Landscaping/data=!4m7!3m6!1s0x89e40755b91fda79:0x1135d1b08b166cac!8m2!3d42.2548169!4d-71.7972178!16s%2Fg%2F11txzxkk7_!19sChIJedofuVUH5IkRrGwWi7DRNRE?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "http://pavingnewlook.wixsite.com/new-look-paving", "websiteStatus": "aggregator", "websiteIssueEn": "Listed on directory instead of own site", "websiteIssueRu": "Только каталог вместо своего сайта", "timezone": "ET", "tzIana": "America/New_York", "tzOffset": "UTC-5", "zonusUrl": "https://zonus.co/new-look-paving-sealcoating-and-landscaping", "zonusRuUrl": "https://zonus.co/new-look-paving-sealcoating-and-landscaping/ru", "servicesEn": ["Asphalt Sealcoating", "Asphalt Driveway Paving & Resurfacing", "Commercial & HOA Parking Lot Work"], "servicesRu": ["Силкоатинг (защитная герметизация асфальта)", "Асфальтирование и обновление подъездных путей", "Обслуживание коммерческих и жилых парковок"], "topReviewAuthor": "Andrea Bonoldi", "topReviewText": "We just had our old driveway repaved by New Look. We worked with Bob and his sons and found them to be a nice experienced family business. A fair price and all went smoothly as scheduled. We were given a 4 year Warranty,…"}, {"num": 8, "slug": "us-asphalt", "company": "US Asphalt", "owner": "", "phone": "+1 (833) 672-2323", "phoneE164": "+18336722323", "city": "Cambridge", "state": "MA", "address": "1 King Phillip Pl, Foxborough, MA 02035, United States", "rating": 5.0, "reviewCount": 58, "mapsUrl": "https://www.google.com/maps/place/US+Asphalt/data=!4m7!3m6!1s0x89e463a68f250265:0xc9eeda0f69ff7337!8m2!3d42.0282846!4d-71.269238!16s%2Fg%2F11w1jfmmsp!19sChIJZQIlj6Zj5IkRN3P_aQ_a7sk?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "http://www.usasphalt.com/", "websiteStatus": "broken", "websiteIssueEn": "Current website link fails to open", "websiteIssueRu": "Текущий сайт не открывается", "timezone": "ET", "tzIana": "America/New_York", "tzOffset": "UTC-5", "zonusUrl": "https://zonus.co/us-asphalt", "zonusRuUrl": "https://zonus.co/us-asphalt/ru", "servicesEn": ["Asphalt Driveway Paving & Resurfacing", "Commercial & HOA Parking Lot Work", "Parking Lot Line Striping & Markings", "Grading, Slope & Base Preparation"], "servicesRu": ["Асфальтирование и обновление подъездных путей", "Обслуживание коммерческих и жилых парковок", "Разметка парковок и дорожные знаки", "Планировка уклонов, дренаж и подготовка основания"], "topReviewAuthor": "Steven ciano", "topReviewText": "Al and his crew excavated my pre existing driveway and laid down a new one for me. The entire process was pretty easy, Al came over and quoted me the best price “I got 3 quotes” and walked me through the process. A few w…"}, {"num": 9, "slug": "us-asphalt-cambridge", "company": "US Asphalt", "owner": "", "phone": "+1 (855) 246-8867", "phoneE164": "+18552468867", "city": "Cambridge", "state": "MA", "address": "8 Kelsey Rd, Natick, MA 01760, United States", "rating": 5.0, "reviewCount": 17, "mapsUrl": "https://www.google.com/maps/place/US+Asphalt/data=!4m7!3m6!1s0x89e38797e57e9055:0x758315ac0d3227d5!8m2!3d42.2872683!4d-71.3785969!16s%2Fg%2F11lcsvmzlc!19sChIJVZB-5ZeH44kR1ScyDawVg3U?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "https://usasphalt.com/", "websiteStatus": "broken", "websiteIssueEn": "Current website link fails to open", "websiteIssueRu": "Текущий сайт не открывается", "timezone": "ET", "tzIana": "America/New_York", "tzOffset": "UTC-5", "zonusUrl": "https://zonus.co/us-asphalt-cambridge", "zonusRuUrl": "https://zonus.co/us-asphalt-cambridge/ru", "servicesEn": ["Asphalt Driveway Paving & Resurfacing", "Commercial & HOA Parking Lot Work", "Asphalt Patching & Pothole Repair"], "servicesRu": ["Асфальтирование и обновление подъездных путей", "Обслуживание коммерческих и жилых парковок", "Ямочный ремонт и восстановление участков"], "topReviewAuthor": "Jason Haskell", "topReviewText": "We were seeking to repair our neighborhood's potholed private alleyway. As a result, we had about fifty interested neighbors with fifty different questions, and Al from US Asphalt answered them all. He took the time, wal…"}, {"num": 10, "slug": "george-branton-paving", "company": "George Branton Paving", "owner": "", "phone": "+1 (410) 294-8620", "phoneE164": "+14102948620", "city": "Baltimore", "state": "MD", "address": "10045 Baltimore National Pike, Ellicott City, MD 21042, United States", "rating": 4.9, "reviewCount": 59, "mapsUrl": "https://www.google.com/maps/place/George+Branton+Paving/data=!4m7!3m6!1s0x89c821d3e718ac69:0x173e27d71f7861a9!8m2!3d39.277698!4d-76.8593693!16s%2Fg%2F11c55rbc_0!19sChIJaawY59MhyIkRqWF4H9cnPhc?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "https://brantonpaving.com/", "websiteStatus": "broken", "websiteIssueEn": "Current website link fails to open", "websiteIssueRu": "Текущий сайт не открывается", "timezone": "ET", "tzIana": "America/New_York", "tzOffset": "UTC-5", "zonusUrl": "https://zonus.co/george-branton-paving", "zonusRuUrl": "https://zonus.co/george-branton-paving/ru", "servicesEn": ["Asphalt Sealcoating", "Asphalt Driveway Paving & Resurfacing", "Commercial & HOA Parking Lot Work"], "servicesRu": ["Силкоатинг (защитная герметизация асфальта)", "Асфальтирование и обновление подъездных путей", "Обслуживание коммерческих и жилых парковок"], "topReviewAuthor": "Geoff Gessner", "topReviewText": "George and his team were in the neighborhood working around the corner. As these things often happen with quality vendors word gets around and next thing you know they are working a few more houses in the neighborhood. G…"}, {"num": 11, "slug": "got-paving", "company": "Got Paving", "owner": "Aaron", "phone": "+1 (443) 234-9163", "phoneE164": "+14432349163", "city": "Baltimore", "state": "MD", "address": "7801 Cherrybrook Ct, Severn, MD 21144, United States", "rating": 4.7, "reviewCount": 89, "mapsUrl": "https://www.google.com/maps/place/Got+Paving/data=!4m7!3m6!1s0x89b7e481d4483f7b:0x34a7230ac46174d8!8m2!3d39.1325296!4d-76.6842805!16s%2Fg%2F1tx8v303!19sChIJez9I1IHkt4kR2HRhxAojpzQ?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "http://gotpavingcompany.com/?utm_source=google&utm_medium=organic&utm_campaign=GBP", "websiteStatus": "broken", "websiteIssueEn": "Current website link fails to open", "websiteIssueRu": "Текущий сайт не открывается", "timezone": "ET", "tzIana": "America/New_York", "tzOffset": "UTC-5", "zonusUrl": "https://zonus.co/got-paving", "zonusRuUrl": "https://zonus.co/got-paving/ru", "servicesEn": ["Asphalt Driveway Paving & Resurfacing", "Commercial & HOA Parking Lot Work"], "servicesRu": ["Асфальтирование и обновление подъездных путей", "Обслуживание коммерческих и жилых парковок"], "topReviewAuthor": "Drew E", "topReviewText": "Got Paving did a fantastic job for us. Aaron and his son, Alex, were great to work with. They came out and gave us a quote the day of, scheduled for installation a short time later and knocked it out in a day. Aaron had …"}, {"num": 12, "slug": "j-stanley-asphalt", "company": "J Stanley Asphalt", "owner": "Mike", "phone": "+1 (301) 540-5572", "phoneE164": "+13015405572", "city": "Frederick", "state": "MD", "address": "Frederick, MD", "rating": 5.0, "reviewCount": 94, "mapsUrl": "https://www.google.com/maps/place/J+Stanley+Asphalt/data=!4m7!3m6!1s0x7d54f32340dfe47:0x22bee74e1cd7969e!8m2!3d39.1439225!4d-77.2080926!16s%2Fg%2F11z22chh_d!19sChIJR_4NNDJP1QcRnpbXHE7nviI?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "https://jstanleyasphalt.com/", "websiteStatus": "broken", "websiteIssueEn": "Current website link fails to open", "websiteIssueRu": "Текущий сайт не открывается", "timezone": "ET", "tzIana": "America/New_York", "tzOffset": "UTC-5", "zonusUrl": "https://zonus.co/j-stanley-asphalt", "zonusRuUrl": "https://zonus.co/j-stanley-asphalt/ru", "servicesEn": ["Asphalt Driveway Paving & Resurfacing"], "servicesRu": ["Асфальтирование и обновление подъездных путей"], "topReviewAuthor": "Sabra", "topReviewText": "J Stanley Asphalt did a fantastic job on our driveway culvert! Mike and the crew are professional, hardworking, and paid great attention to detail. Everything turned out beautifully! We couldn't be happier with the resul…"}, {"num": 13, "slug": "pristine-pavement-and-construction-services-llc", "company": "Pristine Pavement & Construction Services, LLC", "owner": "Andrew", "phone": "+1 (240) 316-2878", "phoneE164": "+12403162878", "city": "Germantown", "state": "MD", "address": "Germantown, MD", "rating": 4.9, "reviewCount": 154, "mapsUrl": "https://www.google.com/maps/place/Pristine+Pavement+%26+Construction+Services,+LLC/data=!4m7!3m6!1s0x2a738af4076464a9:0xd20ed462c28e9179!8m2!3d39.283129!4d-77.425354!16s%2Fg%2F11kjm7xrqs!19sChIJqWRkB_SKcyoReZGOwmLUDtI?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "https://pristinepavement.com/", "websiteStatus": "broken", "websiteIssueEn": "Current website link fails to open", "websiteIssueRu": "Текущий сайт не открывается", "timezone": "ET", "tzIana": "America/New_York", "tzOffset": "UTC-5", "zonusUrl": "https://zonus.co/pristine-pavement-and-construction-services-llc", "zonusRuUrl": "https://zonus.co/pristine-pavement-and-construction-services-llc/ru", "servicesEn": ["Asphalt Sealcoating", "Asphalt Driveway Paving & Resurfacing", "Commercial & HOA Parking Lot Work", "Asphalt Patching & Pothole Repair"], "servicesRu": ["Силкоатинг (защитная герметизация асфальта)", "Асфальтирование и обновление подъездных путей", "Обслуживание коммерческих и жилых парковок", "Ямочный ремонт и восстановление участков"], "topReviewAuthor": "Robert Brissie", "topReviewText": "After checking several companies, we finally [correctly] had Andrew come out to take a look at our space. We went from knowing we wanted a basic driveway to getting a beautiful 2 car pad, plus concrete apron, plus decora…"}, {"num": 14, "slug": "lower-peninsula-sealcoating-and-striping-llc", "company": "Lower Peninsula Sealcoating and Striping, LLC", "owner": "Andrew", "phone": "+1 (248) 909-3361", "phoneE164": "+12489093361", "city": "Detroit", "state": "MI", "address": "9266 Hillcrest Dr, Village of Clarkston, MI 48348, United States", "rating": 5.0, "reviewCount": 40, "mapsUrl": "https://www.google.com/maps/place/Lower+Peninsula+Sealcoating+and+Striping,+LLC/data=!4m7!3m6!1s0x8824bdc6f935f001:0xa5c18b382417e03b!8m2!3d42.7499717!4d-83.4713777!16s%2Fg%2F11hqq88fjc!19sChIJAfA1-ca9JIgRO-AXJDiLwaU?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "https://www.lowerpeninsulaservices.com/", "websiteStatus": "broken", "websiteIssueEn": "Current website link fails to open", "websiteIssueRu": "Текущий сайт не открывается", "timezone": "ET", "tzIana": "America/New_York", "tzOffset": "UTC-5", "zonusUrl": "https://zonus.co/lower-peninsula-sealcoating-and-striping-llc", "zonusRuUrl": "https://zonus.co/lower-peninsula-sealcoating-and-striping-llc/ru", "servicesEn": ["Asphalt Sealcoating", "Hot Crack Cleaning & Sealing", "Commercial & HOA Parking Lot Work", "Asphalt Patching & Pothole Repair"], "servicesRu": ["Силкоатинг (защитная герметизация асфальта)", "Очистка и герметизация трещин", "Обслуживание коммерческих и жилых парковок", "Ямочный ремонт и восстановление участков"], "topReviewAuthor": "Brian Hoisington", "topReviewText": "Andrew and his crew did an amazing job seal coating my driveway. Very good attention to detail, on time, great communication, friendly and cordial yet professional. A very reasonable price with quality materials. So nice…"}, {"num": 15, "slug": "parker-s-asphalt-and-sealcoating", "company": "Parker’s Asphalt & Sealcoating", "owner": "", "phone": "+1 (616) 902-8598", "phoneE164": "+16169028598", "city": "Lansing", "state": "MI", "address": "933 Hunt St, Lyons, MI 48851, United States", "rating": 4.9, "reviewCount": 32, "mapsUrl": "https://www.google.com/maps/place/Parker%E2%80%99s+Asphalt+%26+Sealcoating/data=!4m7!3m6!1s0x882283333f4dbdf5:0xe5da8efab8ed75b0!8m2!3d42.9828732!4d-84.9393146!16s%2Fg%2F11jn45g7lv!19sChIJ9b1NPzODIogRsHXtuPqO2uU?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "https://www.facebook.com/parkersasphaltsealcoatingllc?mibextid=ZbWKwL", "websiteStatus": "facebook", "websiteIssueEn": "Uses Facebook page instead of website", "websiteIssueRu": "Только Facebook вместо сайта", "timezone": "ET", "tzIana": "America/New_York", "tzOffset": "UTC-5", "zonusUrl": "https://zonus.co/parker-s-asphalt-and-sealcoating", "zonusRuUrl": "https://zonus.co/parker-s-asphalt-and-sealcoating/ru", "servicesEn": ["Asphalt Sealcoating", "Asphalt Driveway Paving & Resurfacing", "Commercial & HOA Parking Lot Work", "Asphalt Patching & Pothole Repair"], "servicesRu": ["Силкоатинг (защитная герметизация асфальта)", "Асфальтирование и обновление подъездных путей", "Обслуживание коммерческих и жилых парковок", "Ямочный ремонт и восстановление участков"], "topReviewAuthor": "David Dockham", "topReviewText": "Parker's Asphalt did an awesome job on my business parking lot! They were amazingly quick to get the job done after the quote was presented and accepted. Pricing was in the middle of the range and very professional perso…"}, {"num": 16, "slug": "affordable-asphalt", "company": "Affordable Asphalt", "owner": "Stephen", "phone": "+1 (800) 906-8657", "phoneE164": "+18009068657", "city": "Manchester", "state": "NH", "address": "23A Mammoth Rd, Hooksett, NH 03106, United States", "rating": 4.6, "reviewCount": 70, "mapsUrl": "https://www.google.com/maps/place/Affordable+Asphalt/data=!4m7!3m6!1s0x89e24f7dfd69f9d1:0x9a2056cd74f870ed!8m2!3d43.020428!4d-71.4358214!16s%2Fg%2F11dxb0rg2f!19sChIJ0flp_X1P4okR7XD4dM1WIJo?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "http://www.affordableasphaltne.com/", "websiteStatus": "broken", "websiteIssueEn": "Current website link fails to open", "websiteIssueRu": "Текущий сайт не открывается", "timezone": "ET", "tzIana": "America/New_York", "tzOffset": "UTC-5", "zonusUrl": "https://zonus.co/affordable-asphalt", "zonusRuUrl": "https://zonus.co/affordable-asphalt/ru", "servicesEn": ["Asphalt Sealcoating", "Asphalt Driveway Paving & Resurfacing", "Hot Crack Cleaning & Sealing", "Grading, Slope & Base Preparation"], "servicesRu": ["Силкоатинг (защитная герметизация асфальта)", "Асфальтирование и обновление подъездных путей", "Очистка и герметизация трещин", "Планировка уклонов, дренаж и подготовка основания"], "topReviewAuthor": "Joe Cortese", "topReviewText": "We've had numerous asphalt companies work for us over time. Affordable Asphalt is by far the finest company I have ever dealt with. Outstanding professionalism, highly skilled bent over backwards to far exceed our expect…"}, {"num": 17, "slug": "harrison-s-paving-llc", "company": "Harrison's Paving LLC", "owner": "", "phone": "+1 (603) 512-8601", "phoneE164": "+16035128601", "city": "Concord", "state": "NH", "address": "Concord, NH", "rating": 4.9, "reviewCount": 71, "mapsUrl": "https://www.google.com/maps/place/Harrison%27s+Paving+LLC/data=!4m7!3m6!1s0x89e21312d4c4d1f1:0xa18ea980713964f4!8m2!3d43.3102545!4d-71.6630785!16s%2Fg%2F11f400s661!19sChIJ8dHE1BIT4okR9GQ5cYCpjqE?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "", "websiteStatus": "no_website", "websiteIssueEn": "No website listed on Google Maps", "websiteIssueRu": "Нет сайта в Google Maps", "timezone": "ET", "tzIana": "America/New_York", "tzOffset": "UTC-5", "zonusUrl": "https://zonus.co/harrison-s-paving-llc", "zonusRuUrl": "https://zonus.co/harrison-s-paving-llc/ru", "servicesEn": ["Asphalt Driveway Paving & Resurfacing"], "servicesRu": ["Асфальтирование и обновление подъездных путей"], "topReviewAuthor": "Btrain", "topReviewText": "Good afternoon.\nToday a great team from Harrison's Paving arrived to replace and extend my driveway. Like initially, Rick was on point when he contact me the 1st time and quoted me a descent price for the project. They a…"}, {"num": 18, "slug": "rey-s-paving", "company": "Rey's Paving", "owner": "", "phone": "+1 (603) 361-7202", "phoneE164": "+16033617202", "city": "Manchester", "state": "NH", "address": "544 Wentworth St, Manchester, NH 03102, United States", "rating": 5.0, "reviewCount": 102, "mapsUrl": "https://www.google.com/maps/place/Rey%27s+Paving/data=!4m7!3m6!1s0x4066b28c3db79365:0xbfffbb98899a240a!8m2!3d42.9664313!4d-71.4783943!16s%2Fg%2F11y3mnbrnq!19sChIJZZO3PYyyZkARCiSaiZi7_78?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "https://reyspavingnh.com/", "websiteStatus": "broken", "websiteIssueEn": "Current website link fails to open", "websiteIssueRu": "Текущий сайт не открывается", "timezone": "ET", "tzIana": "America/New_York", "tzOffset": "UTC-5", "zonusUrl": "https://zonus.co/rey-s-paving", "zonusRuUrl": "https://zonus.co/rey-s-paving/ru", "servicesEn": ["Asphalt Driveway Paving & Resurfacing", "Commercial & HOA Parking Lot Work", "Asphalt Patching & Pothole Repair"], "servicesRu": ["Асфальтирование и обновление подъездных путей", "Обслуживание коммерческих и жилых парковок", "Ямочный ремонт и восстановление участков"], "topReviewAuthor": "Galina Cisneros", "topReviewText": "Highly recommend Ray for any paving needs! I used him for the city's 50/50 sidewalk program, and he made the entire process incredibly seamless. Out of three contractors I reached out to, Ray was the only one who followe…"}, {"num": 19, "slug": "asphalt-specialist-llc", "company": "Asphalt Specialist LLC", "owner": "Chester", "phone": "+1 (609) 579-2275", "phoneE164": "+16095792275", "city": "Cherry Hill", "state": "NJ", "address": "Bibbs Rd, Voorhees Township, NJ 08043, United States", "rating": 4.9, "reviewCount": 31, "mapsUrl": "https://www.google.com/maps/place/Asphalt+Specialist+LLC/data=!4m7!3m6!1s0x48cf2b5ec9c8d0eb:0xeb317f093c980a5d!8m2!3d39.8503721!4d-74.9889589!16s%2Fg%2F11j_667dwy!19sChIJ69DIyV4rz0gRXQqYPAl_Mes?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "", "websiteStatus": "no_website", "websiteIssueEn": "No website listed on Google Maps", "websiteIssueRu": "Нет сайта в Google Maps", "timezone": "ET", "tzIana": "America/New_York", "tzOffset": "UTC-5", "zonusUrl": "https://zonus.co/asphalt-specialist-llc", "zonusRuUrl": "https://zonus.co/asphalt-specialist-llc/ru", "servicesEn": ["Asphalt Driveway Paving & Resurfacing"], "servicesRu": ["Асфальтирование и обновление подъездных путей"], "topReviewAuthor": "ryan derer", "topReviewText": "These guys were awesome. Gave me a great quote the same day I called them. When I decided on them for the job they were out within a couple days! Finish quickly even with some crappy weather that strolled through. Would …"}, {"num": 20, "slug": "exit-7-sealcoating", "company": "Exit 7 Sealcoating", "owner": "Tom", "phone": "+1 (609) 424-3609", "phoneE164": "+16094243609", "city": "Jersey City", "state": "NJ", "address": "Jersey City, NJ", "rating": 4.8, "reviewCount": 25, "mapsUrl": "https://www.google.com/maps/place/Exit+7+Sealcoating/data=!4m7!3m6!1s0x89c15bde5baa82e3:0x7b3d3102ed6f4f7a!8m2!3d40.116743!4d-74.6844589!16s%2Fg%2F11hdpc5h0c!19sChIJ44KqW95bwYkRek9v7QIxPXs?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "https://exit7sealcoating.com/", "websiteStatus": "broken", "websiteIssueEn": "Current website link fails to open", "websiteIssueRu": "Текущий сайт не открывается", "timezone": "ET", "tzIana": "America/New_York", "tzOffset": "UTC-5", "zonusUrl": "https://zonus.co/exit-7-sealcoating", "zonusRuUrl": "https://zonus.co/exit-7-sealcoating/ru", "servicesEn": ["Asphalt Sealcoating"], "servicesRu": ["Силкоатинг (защитная герметизация асфальта)"], "topReviewAuthor": "Kenneth Giovanelli", "topReviewText": "Exit 7 seal coating was recommended for power washing my house and concrete patio and driveway and brick sidewalk, I called Tom and he came out the next day, I explained what I was looking for, he said no problem we can …"}, {"num": 21, "slug": "strictly-sealcoating", "company": "Strictly Sealcoating", "owner": "", "phone": "+1 (973) 876-7605", "phoneE164": "+19738767605", "city": "Newark", "state": "NJ", "address": "Newark, NJ", "rating": 5.0, "reviewCount": 137, "mapsUrl": "https://www.google.com/maps/place/Strictly+Sealcoating/data=!4m7!3m6!1s0x89c30133de6c10c7:0x563ef7264ebf2b25!8m2!3d40.897583!4d-74.3917234!16s%2Fg%2F11f6187drw!19sChIJxxBs3jMBw4kRJSu_Tib3PlY?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "http://www.strictlysealcoatingnj.com/", "websiteStatus": "broken", "websiteIssueEn": "Current website link fails to open", "websiteIssueRu": "Текущий сайт не открывается", "timezone": "ET", "tzIana": "America/New_York", "tzOffset": "UTC-5", "zonusUrl": "https://zonus.co/strictly-sealcoating", "zonusRuUrl": "https://zonus.co/strictly-sealcoating/ru", "servicesEn": ["Asphalt Sealcoating", "Hot Crack Cleaning & Sealing", "Asphalt Patching & Pothole Repair"], "servicesRu": ["Силкоатинг (защитная герметизация асфальта)", "Очистка и герметизация трещин", "Ямочный ремонт и восстановление участков"], "topReviewAuthor": "Michael Valdez", "topReviewText": "Strictly Sealcoating sealed my drive way and I am extremely satisfied with their completed job. My drive way is glistening it looks perfect especially when the sun is glaring on it. Rachael was easy to speak with and the…"}, {"num": 22, "slug": "all-pro-paving-and-masonry", "company": "All Pro Paving and Masonry", "owner": "John", "phone": "+1 (631) 833-0384", "phoneE164": "+16318330384", "city": "Long Island", "state": "NY", "address": "Long Island, NY", "rating": 4.9, "reviewCount": 69, "mapsUrl": "https://www.google.com/maps/place/All+Pro+Paving+and+Masonry/data=!4m7!3m6!1s0x6d47d17492e2cf97:0xbd3adbf5cc9b6884!8m2!3d40.8521095!4d-72.9490754!16s%2Fg%2F11tfcyglr4!19sChIJl8_iknTRR20RhGibzPXbOr0?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "https://allpropavinglongisland.com/", "websiteStatus": "broken", "websiteIssueEn": "Current website link fails to open", "websiteIssueRu": "Текущий сайт не открывается", "timezone": "ET", "tzIana": "America/New_York", "tzOffset": "UTC-5", "zonusUrl": "https://zonus.co/all-pro-paving-and-masonry", "zonusRuUrl": "https://zonus.co/all-pro-paving-and-masonry/ru", "servicesEn": ["Asphalt Driveway Paving & Resurfacing", "Hot Crack Cleaning & Sealing", "Commercial & HOA Parking Lot Work", "Asphalt Patching & Pothole Repair"], "servicesRu": ["Асфальтирование и обновление подъездных путей", "Очистка и герметизация трещин", "Обслуживание коммерческих и жилых парковок", "Ямочный ремонт и восстановление участков"], "topReviewAuthor": "Joseph Barile", "topReviewText": "I have very good understanding of what is involved with masonry work having a brother-in-law who was a masonry business owner. I hired All Pro Masonry based on John's confidence and years of experience in the business. I…"}, {"num": 23, "slug": "asphalt-and-sealcoating-solutions", "company": "Asphalt and Sealcoating Solutions", "owner": "Patrick", "phone": "+1 (518) 225-2979", "phoneE164": "+15182252979", "city": "Albany", "state": "NY", "address": "Old Hickory Dr, Albany, NY 12204, United States", "rating": 5.0, "reviewCount": 47, "mapsUrl": "https://www.google.com/maps/place/Asphalt+and+Sealcoating+Solutions/data=!4m7!3m6!1s0x89de0b86855ab471:0xc491985b5f76ce0c!8m2!3d42.6757214!4d-73.7503494!16s%2Fg%2F11njqn3h7_!19sChIJcbRahYYL3okRDM52X1uYkcQ?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "", "websiteStatus": "no_website", "websiteIssueEn": "No website listed on Google Maps", "websiteIssueRu": "Нет сайта в Google Maps", "timezone": "ET", "tzIana": "America/New_York", "tzOffset": "UTC-5", "zonusUrl": "https://zonus.co/asphalt-and-sealcoating-solutions", "zonusRuUrl": "https://zonus.co/asphalt-and-sealcoating-solutions/ru", "servicesEn": ["Asphalt Sealcoating", "Asphalt Driveway Paving & Resurfacing", "Commercial & HOA Parking Lot Work", "Asphalt Patching & Pothole Repair"], "servicesRu": ["Силкоатинг (защитная герметизация асфальта)", "Асфальтирование и обновление подъездных путей", "Обслуживание коммерческих и жилых парковок", "Ямочный ремонт и восстановление участков"], "topReviewAuthor": "Uh-huh", "topReviewText": "Called a couple of days ahead to confirm as I requested. Came this morning ontime. Did a good job cleaning the driveway and patching a few holes. Picture is from a couple hours after sealcoating was done. I would hire th…"}, {"num": 24, "slug": "will-s-asphalt-seal", "company": "Will's Asphalt Seal", "owner": "", "phone": "+1 (419) 902-6520", "phoneE164": "+14199026520", "city": "Toledo", "state": "OH", "address": "3208 Glenn St, Toledo, OH 43613, United States", "rating": 4.9, "reviewCount": 162, "mapsUrl": "https://www.google.com/maps/place/Will%27s+Asphalt+Seal/data=!4m7!3m6!1s0x883b87b4fedd2ae9:0xa68bcf26f0ad1138!8m2!3d41.7241727!4d-83.6217083!16s%2Fg%2F11h3l5wrzp!19sChIJ6Srd_rSHO4gROBGt8CbPi6Y?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "https://sites.google.com/view/willseal419-com/home", "websiteStatus": "aggregator", "websiteIssueEn": "Listed on directory instead of own site", "websiteIssueRu": "Только каталог вместо своего сайта", "timezone": "ET", "tzIana": "America/New_York", "tzOffset": "UTC-5", "zonusUrl": "https://zonus.co/will-s-asphalt-seal", "zonusRuUrl": "https://zonus.co/will-s-asphalt-seal/ru", "servicesEn": ["Asphalt Sealcoating", "Asphalt Driveway Paving & Resurfacing"], "servicesRu": ["Силкоатинг (защитная герметизация асфальта)", "Асфальтирование и обновление подъездных путей"], "topReviewAuthor": "Tisha Lee", "topReviewText": "Will Asphalt Seal did an awesome job! They were professional, diligent, and paid attention to the details. The price was very reasonable, and you can tell they take pride in their work. I honestly couldn’t believe how mu…"}, {"num": 25, "slug": "5-star-sealcoating-pa", "company": "5 Star Sealcoating PA", "owner": "Bruce", "phone": "+1 (215) 868-0428", "phoneE164": "+12158680428", "city": "Philadelphia", "state": "PA", "address": "2216 Moreland Rd, Abington, PA 19001, United States", "rating": 4.8, "reviewCount": 71, "mapsUrl": "https://www.google.com/maps/place/5+Star+Sealcoating+PA/data=!4m7!3m6!1s0x89c6b0316a4f6b47:0xd5ecce1dd44d0138!8m2!3d40.1398795!4d-75.1148913!16s%2Fg%2F11g7_fd_yc!19sChIJR2tPajGwxokROAFN1B3O7NU?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "", "websiteStatus": "no_website", "websiteIssueEn": "No website listed on Google Maps", "websiteIssueRu": "Нет сайта в Google Maps", "timezone": "ET", "tzIana": "America/New_York", "tzOffset": "UTC-5", "zonusUrl": "https://zonus.co/5-star-sealcoating-pa", "zonusRuUrl": "https://zonus.co/5-star-sealcoating-pa/ru", "servicesEn": ["Asphalt Sealcoating", "Hot Crack Cleaning & Sealing", "Commercial & HOA Parking Lot Work", "Asphalt Patching & Pothole Repair"], "servicesRu": ["Силкоатинг (защитная герметизация асфальта)", "Очистка и герметизация трещин", "Обслуживание коммерческих и жилых парковок", "Ямочный ремонт и восстановление участков"], "topReviewAuthor": "Dr. Eric Floyd", "topReviewText": "Bruce came to my home and provided a very fair assessment of needs. He provided a great proposal which was cost effective compared to other companies in the area.\n5 Star provided seal coating on my driveway. They were so…"}, {"num": 26, "slug": "black-rock-and-sons-paving", "company": "Black Rock And Sons Paving", "owner": "Rick", "phone": "+1 (570) 253-1234", "phoneE164": "+15702531234", "city": "Scranton", "state": "PA", "address": "Scranton, PA", "rating": 5.0, "reviewCount": 139, "mapsUrl": "https://www.google.com/maps/place/Black+Rock+And+Sons+Paving/data=!4m7!3m6!1s0x89c4b3b2f669440d:0x73873f68917034ac!8m2!3d41.575254!4d-75.252829!16s%2Fg%2F11h5vfx1fy!19sChIJDURp9rKzxIkRrDRwkWg_h3M?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "http://blackrockandsonpaving.com/", "websiteStatus": "broken", "websiteIssueEn": "Current website link fails to open", "websiteIssueRu": "Текущий сайт не открывается", "timezone": "ET", "tzIana": "America/New_York", "tzOffset": "UTC-5", "zonusUrl": "https://zonus.co/black-rock-and-sons-paving", "zonusRuUrl": "https://zonus.co/black-rock-and-sons-paving/ru", "servicesEn": ["Asphalt Driveway Paving & Resurfacing", "Grading, Slope & Base Preparation"], "servicesRu": ["Асфальтирование и обновление подъездных путей", "Планировка уклонов, дренаж и подготовка основания"], "topReviewAuthor": "June Winnicki", "topReviewText": "My Mother in Law JUST had her driveway done!\nAMAZING WORK!!! She is beyond thrilled & happy. Wonderful to work with, extremely professional. She had over 10 quotes from other companies. For the work that had to be done t…"}, {"num": 27, "slug": "fast-seal-sealcoating", "company": "Fast Seal Sealcoating", "owner": "Paul", "phone": "+1 (607) 759-9201", "phoneE164": "+16077599201", "city": "Scranton", "state": "PA", "address": "106 E Valley St, Endicott, NY 13760, United States", "rating": 4.9, "reviewCount": 61, "mapsUrl": "https://www.google.com/maps/place/Fast+Seal+Sealcoating/data=!4m7!3m6!1s0x89daee4e5e9ce73f:0x49c7d104cf1ef525!8m2!3d42.0917799!4d-76.0644445!16s%2Fg%2F11fyx8sdpv!19sChIJP-ecXk7u2okRJfUezwTRx0k?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "https://www.facebook.com/fastsealsealcoating", "websiteStatus": "facebook", "websiteIssueEn": "Uses Facebook page instead of website", "websiteIssueRu": "Только Facebook вместо сайта", "timezone": "ET", "tzIana": "America/New_York", "tzOffset": "UTC-5", "zonusUrl": "https://zonus.co/fast-seal-sealcoating", "zonusRuUrl": "https://zonus.co/fast-seal-sealcoating/ru", "servicesEn": ["Asphalt Sealcoating", "Hot Crack Cleaning & Sealing", "Commercial & HOA Parking Lot Work"], "servicesRu": ["Силкоатинг (защитная герметизация асфальта)", "Очистка и герметизация трещин", "Обслуживание коммерческих и жилых парковок"], "topReviewAuthor": "Tiffany Peden", "topReviewText": "I called on a Sunday, expecting to leave a voicemail and get called back in a few days. Instead, Paul called me back - on a SUNDAY! - and came over later that day to check out my driveway, give me a reasonable estimate, …"}, {"num": 28, "slug": "kellys-paving-and-concrete", "company": "Kellys Paving & Concrete", "owner": "", "phone": "+1 (215) 390-0048", "phoneE164": "+12153900048", "city": "Philadelphia", "state": "PA", "address": "500 Office Ctr Dr, Fort Washington, PA 19034, United States", "rating": 4.9, "reviewCount": 144, "mapsUrl": "https://www.google.com/maps/place/Kellys+Paving+%26+Concrete/data=!4m7!3m6!1s0x89c6babe3ce55555:0x3695c7f64e4b93f4!8m2!3d40.1419303!4d-75.1737359!16s%2Fg%2F11ggn7pr8s!19sChIJVVXlPL66xokR9JNLTvbHlTY?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "https://kellyspavingpa.com/?utm_source=google&utm_medium=organic&utm_campaign=seolocale", "websiteStatus": "broken", "websiteIssueEn": "Current website link fails to open", "websiteIssueRu": "Текущий сайт не открывается", "timezone": "ET", "tzIana": "America/New_York", "tzOffset": "UTC-5", "zonusUrl": "https://zonus.co/kellys-paving-and-concrete", "zonusRuUrl": "https://zonus.co/kellys-paving-and-concrete/ru", "servicesEn": ["Asphalt Sealcoating", "Asphalt Driveway Paving & Resurfacing", "Hot Crack Cleaning & Sealing", "Commercial & HOA Parking Lot Work"], "servicesRu": ["Силкоатинг (защитная герметизация асфальта)", "Асфальтирование и обновление подъездных путей", "Очистка и герметизация трещин", "Обслуживание коммерческих и жилых парковок"], "topReviewAuthor": "Rodger Perry", "topReviewText": "We wanted to repave our 25-year-old driveway. Instead of just asphalt, I wanted some stonework to add a little panache. After calling a few other paving companies - who either didn't do stonework AND asphalt projects - o…"}, {"num": 29, "slug": "mountain-top-asphalt-paving-and-sealcoating-inc", "company": "Mountain Top Asphalt Paving & Sealcoating,INC", "owner": "", "phone": "+1 (570) 868-8375", "phoneE164": "+15708688375", "city": "Scranton", "state": "PA", "address": "Scranton, PA", "rating": 4.8, "reviewCount": 21, "mapsUrl": "https://www.google.com/maps/place/Mountain+Top+Asphalt+Paving+%26+Sealcoating,INC/data=!4m7!3m6!1s0x4edcfc1bc5007f91:0x112dfdca5760c4a!8m2!3d41.073447!4d-76.108392!16s%2Fg%2F11yx7wypfp!19sChIJkX8AxRv83E4RSgx2pdzfEgE?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "https://www.facebook.com/share/17dvqrJea6/?mibextid=wwXIfr", "websiteStatus": "facebook", "websiteIssueEn": "Uses Facebook page instead of website", "websiteIssueRu": "Только Facebook вместо сайта", "timezone": "ET", "tzIana": "America/New_York", "tzOffset": "UTC-5", "zonusUrl": "https://zonus.co/mountain-top-asphalt-paving-and-sealcoating-inc", "zonusRuUrl": "https://zonus.co/mountain-top-asphalt-paving-and-sealcoating-inc/ru", "servicesEn": ["Asphalt Sealcoating", "Asphalt Driveway Paving & Resurfacing", "Commercial & HOA Parking Lot Work"], "servicesRu": ["Силкоатинг (защитная герметизация асфальта)", "Асфальтирование и обновление подъездных путей", "Обслуживание коммерческих и жилых парковок"], "topReviewAuthor": "Frank Edwards", "topReviewText": "First off let me state how wonderful my blacktop drive-way looks! I’m extremely pleased not only was the quality of their work amazing but also the customer service was great the owner explained the options and once I ma…"}, {"num": 30, "slug": "caprio-s-seal-coating", "company": "Caprio's Seal Coating", "owner": "", "phone": "+1 (401) 545-9407", "phoneE164": "+14015459407", "city": "Providence", "state": "RI", "address": "Providence, RI", "rating": 4.9, "reviewCount": 172, "mapsUrl": "https://www.google.com/maps/place/Caprio%27s+Seal+Coating/data=!4m7!3m6!1s0x89e445fedc34d08f:0xb88d22dc38f473a1!8m2!3d41.9188605!4d-71.793318!16s%2Fg%2F11g0gm3wx3!19sChIJj9A03P5F5IkRoXP0ONwijbg?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "", "websiteStatus": "no_website", "websiteIssueEn": "No website listed on Google Maps", "websiteIssueRu": "Нет сайта в Google Maps", "timezone": "ET", "tzIana": "America/New_York", "tzOffset": "UTC-5", "zonusUrl": "https://zonus.co/caprio-s-seal-coating", "zonusRuUrl": "https://zonus.co/caprio-s-seal-coating/ru", "servicesEn": ["Asphalt Sealcoating", "Hot Crack Cleaning & Sealing", "Commercial & HOA Parking Lot Work", "Asphalt Patching & Pothole Repair"], "servicesRu": ["Силкоатинг (защитная герметизация асфальта)", "Очистка и герметизация трещин", "Обслуживание коммерческих и жилых парковок", "Ямочный ремонт и восстановление участков"], "topReviewAuthor": "Honest Reviewer", "topReviewText": "Wow. We had several cracks in our driveway after the harsh winter and after previous work that had been done on the driveway left cut-in areas that needed to be filled. Caprio's Seal Coating did a phenomenal job and Anth…"}, {"num": 31, "slug": "quality-paving", "company": "Quality Paving", "owner": "Ryan", "phone": "+1 (401) 390-7133", "phoneE164": "+14013907133", "city": "Providence", "state": "RI", "address": "35 Fisher St, North Providence, RI 02911, United States", "rating": 5.0, "reviewCount": 142, "mapsUrl": "https://www.google.com/maps/place/Quality+Paving/data=!4m7!3m6!1s0x89e45b095dce79bd:0xb6ca1a7df9a729cd!8m2!3d41.8565235!4d-71.4624886!16s%2Fg%2F11gxxfxqb8!19sChIJvXnOXQlb5IkRzSmn-X0ayrY?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "", "websiteStatus": "no_website", "websiteIssueEn": "No website listed on Google Maps", "websiteIssueRu": "Нет сайта в Google Maps", "timezone": "ET", "tzIana": "America/New_York", "tzOffset": "UTC-5", "zonusUrl": "https://zonus.co/quality-paving", "zonusRuUrl": "https://zonus.co/quality-paving/ru", "servicesEn": ["Asphalt Sealcoating", "Asphalt Driveway Paving & Resurfacing", "Hot Crack Cleaning & Sealing", "Asphalt Patching & Pothole Repair"], "servicesRu": ["Силкоатинг (защитная герметизация асфальта)", "Асфальтирование и обновление подъездных путей", "Очистка и герметизация трещин", "Ямочный ремонт и восстановление участков"], "topReviewAuthor": "Jason Dillon", "topReviewText": "I highly recommend Quality Paving. They did an excellent job repaving my circular driveway and resolving the water pooling problem by improving the slope and adding underground drainage from the gutter. They were profess…"}, {"num": 32, "slug": "lewis-sealcoating-llc", "company": "Lewis Sealcoating LLC", "owner": "", "phone": "+1 (804) 503-2666", "phoneE164": "+18045032666", "city": "Richmond", "state": "VA", "address": "Richmond, VA", "rating": 5.0, "reviewCount": 25, "mapsUrl": "https://www.google.com/maps/place/Lewis+Sealcoating+LLC/data=!4m7!3m6!1s0x22aa119f4289b82b:0x859a53450a1b126a!8m2!3d37.780028!4d-77.614018!16s%2Fg%2F11t_yh6nw2!19sChIJK7iJQp8RqiIRahIbCkVTmoU?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "https://lewissealcoatingllc.wixsite.com/lewissealcoating", "websiteStatus": "aggregator", "websiteIssueEn": "Listed on directory instead of own site", "websiteIssueRu": "Только каталог вместо своего сайта", "timezone": "ET", "tzIana": "America/New_York", "tzOffset": "UTC-5", "zonusUrl": "https://zonus.co/lewis-sealcoating-llc", "zonusRuUrl": "https://zonus.co/lewis-sealcoating-llc/ru", "servicesEn": ["Asphalt Sealcoating", "Commercial & HOA Parking Lot Work"], "servicesRu": ["Силкоатинг (защитная герметизация асфальта)", "Обслуживание коммерческих и жилых парковок"], "topReviewAuthor": "Michelle Clements", "topReviewText": "I couldn’t be happier with the seal coating job that was completed on my driveway. From the initial estimate to the final cleanup, the team was professional, knowledgeable, and attentive to detail. Warren took the time t…"}, {"num": 33, "slug": "richard-e-asphalt-paving", "company": "Richard E. Asphalt Paving", "owner": "", "phone": "+1 (540) 300-4680", "phoneE164": "+15403004680", "city": "Roanoke", "state": "VA", "address": "3451 Brandon Ave SW Ste 23, Roanoke, VA 24018, United States", "rating": 4.9, "reviewCount": 35, "mapsUrl": "https://www.google.com/maps/place/Richard+E.+Asphalt+Paving/data=!4m7!3m6!1s0x884d0dce50a409d5:0x70805213f99c7ca2!8m2!3d37.2644062!4d-80.0041603!16s%2Fg%2F11m5yfnzgh!19sChIJ1QmkUM4NTYgRonyc-RNSgHA?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "https://richardeasphaltpaving.com/", "websiteStatus": "broken", "websiteIssueEn": "Current website link fails to open", "websiteIssueRu": "Текущий сайт не открывается", "timezone": "ET", "tzIana": "America/New_York", "tzOffset": "UTC-5", "zonusUrl": "https://zonus.co/richard-e-asphalt-paving", "zonusRuUrl": "https://zonus.co/richard-e-asphalt-paving/ru", "servicesEn": ["Asphalt Sealcoating", "Asphalt Driveway Paving & Resurfacing"], "servicesRu": ["Силкоатинг (защитная герметизация асфальта)", "Асфальтирование и обновление подъездных путей"], "topReviewAuthor": "Me", "topReviewText": "Joe worked with me last year to get a job done after another company kept giving me run around. Very quick to reply with questions and getting the job done for a great price. After nearly a year passed it's held up great…"}, {"num": 34, "slug": "t-and-c-asphalt-paving", "company": "T&C Asphalt Paving", "owner": "", "phone": "+1 (256) 614-9537", "phoneE164": "+12566149537", "city": "Huntsville", "state": "AL", "address": "30302 Fort Hampton St, Ardmore, TN 38449, United States", "rating": 4.8, "reviewCount": 25, "mapsUrl": "https://www.google.com/maps/place/T%26C+Asphalt+Paving/data=!4m7!3m6!1s0x886259e04fd583d1:0xf096f915445c9117!8m2!3d34.9963852!4d-86.8401413!16s%2Fg%2F11h9xcpcp0!19sChIJ0YPVT-BZYogRF5FcRBX5lvA?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "", "websiteStatus": "no_website", "websiteIssueEn": "No website listed on Google Maps", "websiteIssueRu": "Нет сайта в Google Maps", "timezone": "CT", "tzIana": "America/Chicago", "tzOffset": "UTC-6", "zonusUrl": "https://zonus.co/t-and-c-asphalt-paving", "zonusRuUrl": "https://zonus.co/t-and-c-asphalt-paving/ru", "servicesEn": ["Asphalt Driveway Paving & Resurfacing"], "servicesRu": ["Асфальтирование и обновление подъездных путей"], "topReviewAuthor": "Janie Thomas", "topReviewText": "Well they finally came back and fixed the driveway looks very nice\nDon’t know how to get these pictures off\nBut it looks really nice this time\nThank you so much"}, {"num": 35, "slug": "flawless-finishing-sealcoating", "company": "Flawless Finishing Sealcoating", "owner": "James", "phone": "+1 (815) 558-6955", "phoneE164": "+18155586955", "city": "Rockford", "state": "IL", "address": "144 Gilbert Terrace, Machesney Park, IL 61115, United States", "rating": 5.0, "reviewCount": 38, "mapsUrl": "https://www.google.com/maps/place/Flawless+Finishing+Sealcoating/data=!4m7!3m6!1s0xa14112bf7b4ed217:0xa16e70fd5e5043d7!8m2!3d42.3434091!4d-89.0649084!16s%2Fg%2F11nnvk3cjd!19sChIJF9JOe78SQaER10NQXv1wbqE?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "", "websiteStatus": "no_website", "websiteIssueEn": "No website listed on Google Maps", "websiteIssueRu": "Нет сайта в Google Maps", "timezone": "CT", "tzIana": "America/Chicago", "tzOffset": "UTC-6", "zonusUrl": "https://zonus.co/flawless-finishing-sealcoating", "zonusRuUrl": "https://zonus.co/flawless-finishing-sealcoating/ru", "servicesEn": ["Asphalt Sealcoating", "Hot Crack Cleaning & Sealing"], "servicesRu": ["Силкоатинг (защитная герметизация асфальта)", "Очистка и герметизация трещин"], "topReviewAuthor": "joe breeden", "topReviewText": "I couldn’t be more impressed with the job James and his crew did on my driveway. Every crack was filled and didn’t matter on the size either. No other company has done what he did to my driveway. Great price and customer…"}, {"num": 36, "slug": "s-and-j-seal-coating-and-snow-plowing-inc", "company": "S&J Seal Coating & Snow Plowing inc", "owner": "", "phone": "+1 (815) 742-0791", "phoneE164": "+18157420791", "city": "Rockford", "state": "IL", "address": "3210 Williams Ave, Rockford, IL 61101, United States", "rating": 4.7, "reviewCount": 144, "mapsUrl": "https://www.google.com/maps/place/S%26J+Seal+Coating+%26+Snow+Plowing+inc/data=!4m7!3m6!1s0x8808bdb32d4566bb:0x9efba1e6d7be704d!8m2!3d42.3007777!4d-89.1084705!16s%2Fg%2F11gb3n3r1j!19sChIJu2ZFLbO9CIgRTXC-1-ah-54?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "http://www.sjsealcoat.com/", "websiteStatus": "broken", "websiteIssueEn": "Current website link fails to open", "websiteIssueRu": "Текущий сайт не открывается", "timezone": "CT", "tzIana": "America/Chicago", "tzOffset": "UTC-6", "zonusUrl": "https://zonus.co/s-and-j-seal-coating-and-snow-plowing-inc", "zonusRuUrl": "https://zonus.co/s-and-j-seal-coating-and-snow-plowing-inc/ru", "servicesEn": ["Asphalt Sealcoating", "Hot Crack Cleaning & Sealing"], "servicesRu": ["Силкоатинг (защитная герметизация асфальта)", "Очистка и герметизация трещин"], "topReviewAuthor": "Jackie Shaw", "topReviewText": "The receptionist right off the bat was very friendly and got back to me right away on everything that was going on. The crew came and did the work when I was at work and came home to such a nicer driveway. I’m no expert …"}, {"num": 37, "slug": "ryguy-asphalt", "company": "RyGuy Asphalt", "owner": "Ryan", "phone": "+1 (952) 412-1639", "phoneE164": "+19524121639", "city": "Bloomington", "state": "MN", "address": "218 Jennifer Ln, Jordan, MN 55352, United States", "rating": 5.0, "reviewCount": 34, "mapsUrl": "https://www.google.com/maps/place/RyGuy+Asphalt/data=!4m7!3m6!1s0x87f60c5f50f00001:0xa65c942d4b57f5ff!8m2!3d44.6807863!4d-93.6374886!16s%2Fg%2F11f4z55xxr!19sChIJAQDwUF8M9ocR__VXSy2UXKY?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "http://ryguyasphaltrepairsealcoating.com/", "websiteStatus": "broken", "websiteIssueEn": "Current website link fails to open", "websiteIssueRu": "Текущий сайт не открывается", "timezone": "CT", "tzIana": "America/Chicago", "tzOffset": "UTC-6", "zonusUrl": "https://zonus.co/ryguy-asphalt", "zonusRuUrl": "https://zonus.co/ryguy-asphalt/ru", "servicesEn": ["Asphalt Sealcoating", "Asphalt Driveway Paving & Resurfacing", "Hot Crack Cleaning & Sealing", "Grading, Slope & Base Preparation"], "servicesRu": ["Силкоатинг (защитная герметизация асфальта)", "Асфальтирование и обновление подъездных путей", "Очистка и герметизация трещин", "Планировка уклонов, дренаж и подготовка основания"], "topReviewAuthor": "Alyssa Burtt", "topReviewText": "We have a new driveway!!! We recently moved to the area and immediately knew the driveway needed help… honestly, it was a nightmare. The driveway was made up of sand, lose dirt, and pea gravel. During the MN winters, we …"}, {"num": 38, "slug": "twin-cities-paving", "company": "Twin Cities Paving", "owner": "", "phone": "+1 (612) 442-4267", "phoneE164": "+16124424267", "city": "Bloomington", "state": "MN", "address": "Bloomington, MN", "rating": 4.8, "reviewCount": 47, "mapsUrl": "https://www.google.com/maps/place/Twin+Cities+Paving/data=!4m7!3m6!1s0x87f6170edac081bd:0x78623fe83ab7e65a!8m2!3d44.8097505!4d-93.6171424!16s%2Fg%2F11hdb1rd0h!19sChIJvYHA2g4X9ocRWua3Oug_Yng?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "http://www.twincitiesasphalt.com/", "websiteStatus": "broken", "websiteIssueEn": "Current website link fails to open", "websiteIssueRu": "Текущий сайт не открывается", "timezone": "CT", "tzIana": "America/Chicago", "tzOffset": "UTC-6", "zonusUrl": "https://zonus.co/twin-cities-paving", "zonusRuUrl": "https://zonus.co/twin-cities-paving/ru", "servicesEn": ["Asphalt Driveway Paving & Resurfacing"], "servicesRu": ["Асфальтирование и обновление подъездных путей"], "topReviewAuthor": "Debra Podlasek", "topReviewText": "Sam was great to work with. Always answered my questions with a quick response. Price was lower than 4 previous places I contacted. Received Compliments from neighbors! I’m very satisfied and they completed the new drive…"}, {"num": 39, "slug": "rickey-s-asphalt-llc-kansas-city", "company": "Rickey's Asphalt, LLC. Kansas City", "owner": "Ricky", "phone": "+1 (816) 627-9617", "phoneE164": "+18166279617", "city": "Kansas City", "state": "MO", "address": "Kansas City, MO", "rating": 4.7, "reviewCount": 27, "mapsUrl": "https://www.google.com/maps/place/Rickey%27s+Asphalt,+LLC.+Kansas+City/data=!4m7!3m6!1s0x8ee90278be7a2103:0xde0d11ce39a23096!8m2!3d38.9001055!4d-94.2221625!16s%2Fg%2F11y3vhbckz!19sChIJAyF6vngC6Y4RljCiOc4RDd4?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "http://www.rickeysasphalt.com/", "websiteStatus": "broken", "websiteIssueEn": "Current website link fails to open", "websiteIssueRu": "Текущий сайт не открывается", "timezone": "CT", "tzIana": "America/Chicago", "tzOffset": "UTC-6", "zonusUrl": "https://zonus.co/rickey-s-asphalt-llc-kansas-city", "zonusRuUrl": "https://zonus.co/rickey-s-asphalt-llc-kansas-city/ru", "servicesEn": ["Asphalt Sealcoating", "Asphalt Driveway Paving & Resurfacing", "Hot Crack Cleaning & Sealing", "Asphalt Patching & Pothole Repair"], "servicesRu": ["Силкоатинг (защитная герметизация асфальта)", "Асфальтирование и обновление подъездных путей", "Очистка и герметизация трещин", "Ямочный ремонт и восстановление участков"], "topReviewAuthor": "Jerome Bloom", "topReviewText": "Update: Got in contact with Rickey and he came out to see the current condition of the driveway. He offered to fill all spots with rubber and informed me it needed to be sealed after as well. He was very polite and profe…"}, {"num": 40, "slug": "oklahoma-asphalt", "company": "Oklahoma Asphalt", "owner": "Rick", "phone": "+1 (918) 720-2025", "phoneE164": "+19187202025", "city": "Tulsa", "state": "OK", "address": "Tulsa, OK", "rating": 5.0, "reviewCount": 54, "mapsUrl": "https://www.google.com/maps/place/Oklahoma+Asphalt/data=!4m7!3m6!1s0x87b659e76c4e87cb:0xef0f50aed94bf13f!8m2!3d36.3292446!4d-96.3868144!16s%2Fg%2F11p4d1lkcc!19sChIJy4dObOdZtocRP_FL2a5QD-8?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "https://oklahomasphalt.com/", "websiteStatus": "broken", "websiteIssueEn": "Current website link fails to open", "websiteIssueRu": "Текущий сайт не открывается", "timezone": "CT", "tzIana": "America/Chicago", "tzOffset": "UTC-6", "zonusUrl": "https://zonus.co/oklahoma-asphalt", "zonusRuUrl": "https://zonus.co/oklahoma-asphalt/ru", "servicesEn": ["Commercial & HOA Parking Lot Work"], "servicesRu": ["Обслуживание коммерческих и жилых парковок"], "topReviewAuthor": "Tim Smith", "topReviewText": "100% Great Company. Honest, punctual, great communication, EXCEPTIONAL work and a Reasonable Price. Highly Recommended!!!!"}, {"num": 41, "slug": "ag-elite-professional-paving-and-sealcoating-llc", "company": "AG Elite Professional Paving and Sealcoating LLC", "owner": "Anthony", "phone": "+1 (901) 257-8348", "phoneE164": "+19012578348", "city": "Memphis", "state": "TN", "address": "Memphis, TN", "rating": 4.7, "reviewCount": 29, "mapsUrl": "https://www.google.com/maps/place/AG+Elite+Professional+Paving+and+Sealcoating+LLC/data=!4m7!3m6!1s0x887f7949ea108225:0xe75d67b767d3bec4!8m2!3d35.180148!4d-89.7508425!16s%2Fg%2F11fsqrpmgf!19sChIJJYIQ6kl5f4gRxL7TZ7dnXec?authuser=0&hl=en&g_ep=EgoyMDI2MTExNS4wIJJjKgBIAVAD&rclk=1", "website": "https://sites.google.com/view/agelitepaving", "websiteStatus": "aggregator", "websiteIssueEn": "Listed on directory instead of own site", "websiteIssueRu": "Только каталог вместо своего сайта", "timezone": "CT", "tzIana": "America/Chicago", "tzOffset": "UTC-6", "zonusUrl": "https://zonus.co/ag-elite-professional-paving-and-sealcoating-llc", "zonusRuUrl": "https://zonus.co/ag-elite-professional-paving-and-sealcoating-llc/ru", "servicesEn": ["Asphalt Sealcoating", "Asphalt Driveway Paving & Resurfacing", "Commercial & HOA Parking Lot Work", "Parking Lot Line Striping & Markings"], "servicesRu": ["Силкоатинг (защитная герметизация асфальта)", "Асфальтирование и обновление подъездных путей", "Обслуживание коммерческих и жилых парковок", "Разметка парковок и дорожные знаки"], "topReviewAuthor": "William Stroud", "topReviewText": "I hired this company to asphalt both of my driveways and they done an excellent job the owner Athony, and his project manager Cameron, was very good to work with they were 100% hands on to make sure the job was done righ…"}, {"num": 42, "slug": "elite-asphalt-llc-and-chip-sealing", "company": "Elite Asphalt LLC And Chip Sealing", "owner": "Reggie", "phone": "+1 (817) 587-8158", "phoneE164": "+18175878158", "city": "Dallas", "state": "TX", "address": "5400 Swinson Dr, Fort Worth, TX 76126, United States", "rating": 4.9, "reviewCount": 91, "mapsUrl": "https://www.google.com/maps/place/Elite+Asphalt+LLC+And+Chip+Sealing/data=!4m7!3m6!1s0x864e7a3975389d5d:0xad00cec77d2f4e15!8m2!3d32.608222!4d-97.539475!16s%2Fg%2F1tdyr60n!19sChIJXZ04dTl6ToYRFU4vfcfOAK0?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "https://eliteasphalt.net/", "websiteStatus": "broken", "websiteIssueEn": "Current website link fails to open", "websiteIssueRu": "Текущий сайт не открывается", "timezone": "CT", "tzIana": "America/Chicago", "tzOffset": "UTC-6", "zonusUrl": "https://zonus.co/elite-asphalt-llc-and-chip-sealing", "zonusRuUrl": "https://zonus.co/elite-asphalt-llc-and-chip-sealing/ru", "servicesEn": ["Asphalt Sealcoating", "Asphalt Driveway Paving & Resurfacing", "Commercial & HOA Parking Lot Work", "Private Roads & Long-Run Paving"], "servicesRu": ["Силкоатинг (защитная герметизация асфальта)", "Асфальтирование и обновление подъездных путей", "Обслуживание коммерческих и жилых парковок", "Асфальтирование частных дорог и длинных подъездов"], "topReviewAuthor": "Debra Freeman", "topReviewText": "It was a pleasure doing business with Harry Gallagher with Elite Asphalt Company. He was professional and personable. He was able to offer us a wonderful price on the paving of our 1/4 mile driveway. His crew was efficie…"}, {"num": 43, "slug": "rdc-paving", "company": "RDC Paving", "owner": "Jonathan", "phone": "+1 (512) 580-9154", "phoneE164": "+15125809154", "city": "Round Rock", "state": "TX", "address": "120 Iron Horse Dr A, Hutto, TX 78634, United States", "rating": 4.8, "reviewCount": 113, "mapsUrl": "https://www.google.com/maps/place/RDC+Paving/data=!4m7!3m6!1s0x8644da65f32196d5:0xf305c79f4b3a3048!8m2!3d30.5382915!4d-97.596647!16s%2Fg%2F11dzt56f18!19sChIJ1ZYh82XaRIYRSDA6S5_HBfM?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "https://www.rdcpaving.com/?utm_source=GMB&utm_medium=local", "websiteStatus": "broken", "websiteIssueEn": "Current website link fails to open", "websiteIssueRu": "Текущий сайт не открывается", "timezone": "CT", "tzIana": "America/Chicago", "tzOffset": "UTC-6", "zonusUrl": "https://zonus.co/rdc-paving", "zonusRuUrl": "https://zonus.co/rdc-paving/ru", "servicesEn": ["Asphalt Driveway Paving & Resurfacing", "Commercial & HOA Parking Lot Work"], "servicesRu": ["Асфальтирование и обновление подъездных путей", "Обслуживание коммерческих и жилых парковок"], "topReviewAuthor": "GT International", "topReviewText": "RDC Paving recently completed a repaving of my entire property. Ryan and his team completed the job in a day, and it turned out great. The most impressive part about the experience was dealing with Ryan himself. He is ve…"}, {"num": 44, "slug": "county-asphalt", "company": "County Asphalt", "owner": "", "phone": "+1 (806) 421-4447", "phoneE164": "+18064214447", "city": "Thornton", "state": "CO", "address": "360 Terra Vista St, Brighton, CO 80601, United States", "rating": 5.0, "reviewCount": 18, "mapsUrl": "https://www.google.com/maps/place/County+Asphalt/data=!4m7!3m6!1s0x876c6d901b5c7293:0xa36791ccc9acec6f!8m2!3d39.980658!4d-104.7795992!16s%2Fg%2F11y_l1ywvf!19sChIJk3JcG5BtbIcRb-ysycyRZ6M?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "", "websiteStatus": "no_website", "websiteIssueEn": "No website listed on Google Maps", "websiteIssueRu": "Нет сайта в Google Maps", "timezone": "MT", "tzIana": "America/Denver", "tzOffset": "UTC-7", "zonusUrl": "https://zonus.co/county-asphalt", "zonusRuUrl": "https://zonus.co/county-asphalt/ru", "servicesEn": ["Asphalt Driveway Paving & Resurfacing", "Commercial & HOA Parking Lot Work"], "servicesRu": ["Асфальтирование и обновление подъездных путей", "Обслуживание коммерческих и жилых парковок"], "topReviewAuthor": "ROBERT KING", "topReviewText": "Hired them for a full commercial parking lot project. The team stayed organized, kept the site tidy, and delivered a professional-looking surface. Recommend them!"}, {"num": 45, "slug": "rocky-mountain-asphalt-service", "company": "Rocky Mountain Asphalt Service", "owner": "", "phone": "+1 (720) 984-4695", "phoneE164": "+17209844695", "city": "Denver", "state": "CO", "address": "Denver, CO", "rating": 4.7, "reviewCount": 22, "mapsUrl": "https://www.google.com/maps/place/Rocky+Mountain+Asphalt+Service/data=!4m7!3m6!1s0x876c7f1da873b933:0xd3120e4c845c401e!8m2!3d39.5655405!4d-104.9881094!16s%2Fg%2F1th1vk1c!19sChIJM7lzqB1_bIcRHkBchEwOEtM?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "http://rockymountainasphaltservice.com/", "websiteStatus": "broken", "websiteIssueEn": "Current website link fails to open", "websiteIssueRu": "Текущий сайт не открывается", "timezone": "MT", "tzIana": "America/Denver", "tzOffset": "UTC-7", "zonusUrl": "https://zonus.co/rocky-mountain-asphalt-service", "zonusRuUrl": "https://zonus.co/rocky-mountain-asphalt-service/ru", "servicesEn": ["Asphalt Driveway Paving & Resurfacing", "Commercial & HOA Parking Lot Work"], "servicesRu": ["Асфальтирование и обновление подъездных путей", "Обслуживание коммерческих и жилых парковок"], "topReviewAuthor": "Ben Hassinger", "topReviewText": "Rocky Mountain Asphalt Service was fantastic from start to finish. The crew arrived exactly on time, worked efficiently, and delivered high-quality results. It’s clear they take pride in their work. The pricing was very …"}, {"num": 46, "slug": "jackson-asphalt-co", "company": "Jackson Asphalt Co.", "owner": "", "phone": "+1 (435) 265-6836", "phoneE164": "+14352656836", "city": "Sandy", "state": "UT", "address": "50 E 2500 N #200, North Logan, UT 84341, United States", "rating": 5.0, "reviewCount": 41, "mapsUrl": "https://www.google.com/maps/place/Jackson+Asphalt+Co./data=!4m7!3m6!1s0x836b1efe196b4225:0xd53038bc5aa5b6f8!8m2!3d41.777259!4d-111.8324959!16s%2Fg%2F11v0_wtbx0!19sChIJJUJrGf4ea4MR-LalWrw4MNU?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "http://jacksonasphaltco.com/", "websiteStatus": "broken", "websiteIssueEn": "Current website link fails to open", "websiteIssueRu": "Текущий сайт не открывается", "timezone": "MT", "tzIana": "America/Denver", "tzOffset": "UTC-7", "zonusUrl": "https://zonus.co/jackson-asphalt-co", "zonusRuUrl": "https://zonus.co/jackson-asphalt-co/ru", "servicesEn": ["Asphalt Sealcoating", "Asphalt Driveway Paving & Resurfacing", "Hot Crack Cleaning & Sealing", "Commercial & HOA Parking Lot Work"], "servicesRu": ["Силкоатинг (защитная герметизация асфальта)", "Асфальтирование и обновление подъездных путей", "Очистка и герметизация трещин", "Обслуживание коммерческих и жилых парковок"], "topReviewAuthor": "Zach Harris", "topReviewText": "Couldn’t recommend them more! Great communication. Showed up on time and ensured the project was done as communicated. Their quote and quality was the strongest I had seen as well. Happy to recommend to anyone.I plan to …"}, {"num": 47, "slug": "o-neill-masonry-and-asphalt", "company": "O'Neill Masonry and Asphalt", "owner": "", "phone": "+1 (424) 309-7990", "phoneE164": "+14243097990", "city": "Los Angeles", "state": "CA", "address": "21707 Hawthorne Blvd #307, Torrance, CA 90503, United States", "rating": 4.8, "reviewCount": 104, "mapsUrl": "https://www.google.com/maps/place/O%27Neill+Masonry+and+Asphalt/data=!4m7!3m6!1s0x80dd4ba0bb6ef341:0x9c953ecaa5273180!8m2!3d33.8306989!4d-118.3528578!16s%2Fg%2F11kprsjh7_!19sChIJQfNuu6BL3YARgDEnpco-lZw?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "", "websiteStatus": "no_website", "websiteIssueEn": "No website listed on Google Maps", "websiteIssueRu": "Нет сайта в Google Maps", "timezone": "PT", "tzIana": "America/Los_Angeles", "tzOffset": "UTC-8", "zonusUrl": "https://zonus.co/o-neill-masonry-and-asphalt", "zonusRuUrl": "https://zonus.co/o-neill-masonry-and-asphalt/ru", "servicesEn": ["Asphalt Driveway Paving & Resurfacing", "Hot Crack Cleaning & Sealing", "Grading, Slope & Base Preparation", "Private Roads & Long-Run Paving"], "servicesRu": ["Асфальтирование и обновление подъездных путей", "Очистка и герметизация трещин", "Планировка уклонов, дренаж и подготовка основания", "Асфальтирование частных дорог и длинных подъездов"], "topReviewAuthor": "Amelia Kane", "topReviewText": "I found O'neill Masonry and Asphalt while looking for a paving contractor to redo my backyard in Torrance, and I am very happy with the whole experience. John did a great job helping with the design and layout, listened …"}, {"num": 48, "slug": "black-diamond-sealcoating", "company": "Black Diamond Sealcoating", "owner": "Jeff", "phone": "+1 (971) 570-1206", "phoneE164": "+19715701206", "city": "Portland", "state": "OR", "address": "940 NW Dunbar Ave #100, Troutdale, OR 97060, United States", "rating": 5.0, "reviewCount": 51, "mapsUrl": "https://www.google.com/maps/place/Black+Diamond+Sealcoating/data=!4m7!3m6!1s0x549599706a9c964d:0x5c7af814c8235630!8m2!3d45.5471751!4d-122.4075021!16s%2Fg%2F11f3fj8y9v!19sChIJTZacanCZlVQRMFYjyBT4elw?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "", "websiteStatus": "no_website", "websiteIssueEn": "No website listed on Google Maps", "websiteIssueRu": "Нет сайта в Google Maps", "timezone": "PT", "tzIana": "America/Los_Angeles", "tzOffset": "UTC-8", "zonusUrl": "https://zonus.co/black-diamond-sealcoating", "zonusRuUrl": "https://zonus.co/black-diamond-sealcoating/ru", "servicesEn": ["Asphalt Sealcoating", "Commercial & HOA Parking Lot Work", "Private Roads & Long-Run Paving"], "servicesRu": ["Силкоатинг (защитная герметизация асфальта)", "Обслуживание коммерческих и жилых парковок", "Асфальтирование частных дорог и длинных подъездов"], "topReviewAuthor": "Eileen Licitra", "topReviewText": "Among the very best contractors we've worked with for our home. Black Diamond provided extensive detail of their seal coating process and what to expect during the proposal process. There were no surprises! Their team an…"}, {"num": 49, "slug": "accurate-striping", "company": "Accurate Striping", "owner": "", "phone": "+1 (509) 904-6119", "phoneE164": "+15099046119", "city": "Spokane", "state": "WA", "address": "5910 N Freya St, Spokane, WA 99217, United States", "rating": 4.7, "reviewCount": 19, "mapsUrl": "https://www.google.com/maps/place/Accurate+Striping/data=!4m7!3m6!1s0x549e190ed9cf91e9:0xe9879825bf16adf6!8m2!3d47.7114859!4d-117.3569286!16s%2Fg%2F1tkp4pt5!19sChIJ6ZHP2Q4ZnlQR9q0WvyWYh-k?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "", "websiteStatus": "no_website", "websiteIssueEn": "No website listed on Google Maps", "websiteIssueRu": "Нет сайта в Google Maps", "timezone": "PT", "tzIana": "America/Los_Angeles", "tzOffset": "UTC-8", "zonusUrl": "https://zonus.co/accurate-striping", "zonusRuUrl": "https://zonus.co/accurate-striping/ru", "servicesEn": ["Asphalt Sealcoating", "Asphalt Driveway Paving & Resurfacing", "Hot Crack Cleaning & Sealing", "Commercial & HOA Parking Lot Work"], "servicesRu": ["Силкоатинг (защитная герметизация асфальта)", "Асфальтирование и обновление подъездных путей", "Очистка и герметизация трещин", "Обслуживание коммерческих и жилых парковок"], "topReviewAuthor": "Crazy Coyote", "topReviewText": "We got these fantastic signs made for our business in Newport Washington..very friendly prompt service definitely will b referring anyone we know to them for any and all signage needs!"}, {"num": 50, "slug": "glacier-peak-striping", "company": "Glacier Peak Striping", "owner": "Mike", "phone": "+1 (425) 314-8222", "phoneE164": "+14253148222", "city": "Kent", "state": "WA", "address": "18022 Smokey Point Blvd, Arlington, WA 98223, United States", "rating": 5.0, "reviewCount": 20, "mapsUrl": "https://www.google.com/maps/place/Glacier+Peak+Striping/data=!4m7!3m6!1s0x6df73e12b5cb3d29:0x662174e6553faf04!8m2!3d48.1604447!4d-122.1842848!16s%2Fg%2F11rz2pw3mr!19sChIJKT3LtRI-920RBK8_VeZ0IWY?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1", "website": "", "websiteStatus": "no_website", "websiteIssueEn": "No website listed on Google Maps", "websiteIssueRu": "Нет сайта в Google Maps", "timezone": "PT", "tzIana": "America/Los_Angeles", "tzOffset": "UTC-8", "zonusUrl": "https://zonus.co/glacier-peak-striping", "zonusRuUrl": "https://zonus.co/glacier-peak-striping/ru", "servicesEn": ["Asphalt Sealcoating", "Hot Crack Cleaning & Sealing", "Commercial & HOA Parking Lot Work", "Asphalt Patching & Pothole Repair"], "servicesRu": ["Силкоатинг (защитная герметизация асфальта)", "Очистка и герметизация трещин", "Обслуживание коммерческих и жилых парковок", "Ямочный ремонт и восстановление участков"], "topReviewAuthor": "Jacqueline Kaye", "topReviewText": "Glacier Peak Striping did an outstanding job on our driveway crack fill and seal coating. From start to finish they were professional, courteous, responsive, and incredibly easy to work with. What really stood out was th…"}];
+    const OUTGOING_PRETTY = "+1 (585) 438-0111";
+    const OUTGOING_RAW = "+15854380111";
+    const STORAGE_KEY = "zonus_asphalt_dialer_" + MANAGER.id + "_v1";
+
+    let lang = "RU";
+    let currentIdx = 0;
+    let activeTab = "CALL1";
+    let openObjIdx = 0;
+    let selectedStatus = null;
+    let loggedCalls = {};
+
+    // Modern Web Guidance: Unified Copy Button (Invoker Commands + Fallback + Async Clipboard + legacyCopy)
+    const copyTimers = new WeakMap();
+    let lastAnnouncement = "";
+
+    function legacyCopy(text) {
+      const previousFocus = document.activeElement;
+      const field = Object.assign(document.createElement("textarea"), { value: text });
+      field.setAttribute("readonly", "");
+      field.style.cssText = "position:fixed;inset-block-start:0;opacity:0";
+      document.body.append(field);
+      field.select();
+      try {
+        return document.execCommand("copy");
+      } finally {
+        field.remove();
+        previousFocus && previousFocus.focus && previousFocus.focus({ preventScroll: true });
+      }
+    }
+
+    function reportCopy(button, ok) {
+      const tip = button.nextElementSibling && button.nextElementSibling.getAttribute("role") === "status"
+        ? button.nextElementSibling
+        : null;
+      clearTimeout(copyTimers.get(button));
+      button.removeAttribute("data-copied");
+      button.removeAttribute("data-failed");
+      let msg = ok
+        ? (lang === "EN" ? "✓ Copied!" : "✓ Скопировано!")
+        : (lang === "EN" ? "Copy failed" : "Ошибка копирования");
+      if (msg === lastAnnouncement) msg += "\u00A0";
+      lastAnnouncement = msg;
+      button.setAttribute(ok ? "data-copied" : "data-failed", "");
+      if (tip) {
+        tip.textContent = "";
+        tip.classList.add("visible");
+        requestAnimationFrame(() => (tip.textContent = msg));
+      }
+      copyTimers.set(button, setTimeout(() => {
+        button.removeAttribute("data-copied");
+        button.removeAttribute("data-failed");
+        if (tip) {
+          tip.classList.remove("visible");
+          tip.textContent = "";
+        }
+      }, 2200));
+    }
+
+    async function doCopy(button, target) {
+      const text = target.matches("input, textarea") ? target.value : (target.textContent || "").trim();
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        reportCopy(button, true);
+      } catch {
+        if (legacyCopy(text)) reportCopy(button, true);
+        else reportCopy(button, false);
+      }
+    }
+
+    document.addEventListener("command", (event) => {
+      if (event.command && event.command.startsWith("--copy")) {
+        doCopy(event.source, event.target);
+      }
+    }, true);
+
+    if (!("CommandEvent" in window)) {
+      document.addEventListener("click", (event) => {
+        if (event.defaultPrevented) return;
+        const btn = event.target.closest('button[command^="--copy"]');
+        if (!btn) return;
+        const target = document.getElementById(btn.getAttribute("commandfor"));
+        if (target) doCopy(btn, target);
+      });
+    }
+
+    function loadLocalLogs() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) loggedCalls = JSON.parse(raw);
+      } catch {}
+    }
+
+    function saveLocalLogs() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(loggedCalls)); } catch {}
+    }
+
+    async function syncServerLogs() {
+      try {
+        const res = await fetch("/api/calls?manager=" + encodeURIComponent(MANAGER.id));
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.calls) {
+          loggedCalls = Object.assign({}, data.calls, loggedCalls);
+          saveLocalLogs();
+        }
+      } catch {}
+      const firstUncalled = LEADS.findIndex((l) => !loggedCalls[l.phoneE164]);
+      if (firstUncalled !== -1) currentIdx = firstUncalled;
+      renderAll();
+    }
+
+    function getCallingWindow(iana) {
+      try {
+        const now = new Date();
+        const timeStr = new Intl.DateTimeFormat("en-US", {
+          timeZone: iana, hour: "numeric", minute: "2-digit", hour12: true
+        }).format(now);
+        const hr = Number(new Intl.DateTimeFormat("en-US", {
+          timeZone: iana, hour: "numeric", hour12: false
+        }).format(now));
+        const min = Number(new Intl.DateTimeFormat("en-US", {
+          timeZone: iana, minute: "numeric"
+        }).format(now));
+        const dec = hr + min / 60;
+        let state = "red";
+        if ((dec >= 8.5 && dec <= 12) || (dec >= 16 && dec <= 19)) state = "green";
+        else if (dec > 12 && dec < 16) state = "yellow";
+        return { timeStr, state };
+      } catch {
+        return { timeStr: "--:--", state: "yellow" };
+      }
+    }
+
+    function buildScripts(lead) {
+      const caller = MANAGER.nameEn;
+      const ownerOrComp = lead.owner || lead.company;
+      const ownerOrTheOwner = lead.owner || "the owner";
+      const biz = lead.company;
+      const city = lead.city || lead.state;
+      const url = lead.zonusUrl;
+
+      return {
+        call1HookEn:
+`“Hey ${ownerOrComp}, this is ${caller} with Zonus. I was looking at your ${lead.rating}-star Google reviews for ${biz} — we put together a fast mobile showcase for your asphalt and sealcoating business so local homeowners and property managers can tap and call your crew in one second.
+
+The preview is 100% free to check out with zero strings attached — I just wanted to text it over to your cell so you can double check if we got all your services and phone number right, and see if you have any photos of your sealcoat rigs, pavers, or finished driveways you want added in. Is this cell good to text?”`,
+
+        call1HookRu:
+`«Здравствуйте, ${ownerOrComp}, это ${caller} из Zonus. Смотрю ваши отзывы ${lead.rating}★ в Google по ${biz} — мы собрали быстрое мобильное превью для вашей асфальтовой компании, чтобы клиенты могли вызвать вашу бригаду в один клик.
+Посмотреть превью — 100% бесплатно и без обязательств. Скину ссылку на сотовый, чтобы вы проверили, правильно ли указаны телефон и услуги, и если есть фото вашей техники или готовых заездов — мы их тоже добавим. Сюда можно отправить СМС?»`,
+
+        gatekeeperEn:
+`“Hi! Is ${ownerOrTheOwner} around, or is he out on a paving job right now?
+
+[IF OUT / WHAT IS THIS REGARDING]: Got it! We build fast mobile showcases specifically for local asphalt paving and sealcoating contractors. We put together a clean mobile preview for ${biz} featuring your ${lead.rating}-star Google reviews. The preview is completely free to check out — what's the best cell number I can text the link to so he can tap it when he comes off the job site tonight?”`,
+
+        gatekeeperRu:
+`«Здравствуйте! ${lead.owner || 'Руководитель'} на месте или сейчас на объекте?
+[ЕСЛИ НА ОБЪЕКТЕ / ПО КАКОМУ ВОПРОСУ]: Поняла! Мы делаем мобильные витрины для компаний по асфальтированию и силкоатингу. Собрали превью для ${biz} с вашими отзывами ${lead.rating}★. Просмотр полностью бесплатный — на какой сотовый номер лучше отправить ссылку, чтобы он глянул вечером после смены?»`,
+
+        landlineEn:
+`“Understood on the office landline! The preview is mobile-interactive so ${ownerOrTheOwner} can tap and scroll right from his truck or on the road. What's his direct cell number so I can text it over for him to view tonight?”`,
+
+        landlineRu:
+`«Поняла, что это городской офисный номер! Превью сделано специально для смартфона, чтобы ${lead.owner || 'владелец'} мог открыть его прямо из машины. Подскажите его прямой сотовый номер?»`,
+
+        notIntEn:
+`“Totally understand! We're definitely not asking to buy or implement anything right now. I'm just making sure you're not missing high-dollar driveway paving and commercial parking lot calls in ${city}. It has zero obligation and takes literally 15 seconds to scroll on your phone. What do you think?”`,
+
+        notIntRu:
+`«Прекрасно понимаю! Мы точно не просим ничего покупать прямо сейчас. Просто хочу убедиться, что вы не упускаете крупные заказы на заезды и парковки в ${city}. Без обязательств, просмотр занимает 15 секунд на телефоне. Что скажете?»`,
+
+        exitVmEn:
+`[LOCKING 9:30 AM]: “Got it, sending it over right now! Take a quick scroll tonight whenever you're off the road, and I'll give you a short buzz tomorrow morning around 9:30 to see what you think. Sound good? ... Appreciate it, ${lead.owner || 'sir'}. Talk to you tomorrow morning!” [HANG UP]
+
+[VOICEMAIL (15 sec)]: “Hey ${ownerOrComp}, this is ${caller} with Zonus. We put together a free mobile showcase for ${biz} featuring your ${lead.rating}-star Google reviews. Texting you the preview link right now from ${OUTGOING_PRETTY}. Take a quick 15-second scroll tonight, zero obligation. Have a great day!”`,
+
+        sms1: `Hey ${lead.owner || 'there'}, ${caller} here with Zonus! Here's the free mobile preview we put together for ${biz}:`,
+        sms2: url,
+        sms3: `Take a quick 15-second scroll tonight to make sure we got your services and phone right. If you have any photos of your sealcoat rigs, pavers, or finished driveways, just text them right back to this number (${OUTGOING_PRETTY}) and we'll plug them in! I'll give you a short buzz tomorrow around 9:30 AM.`,
+
+        emailSubject: `Mobile preview for ${biz} (${lead.rating}★ Google Reviews)`,
+        emailBody:
+`Hi ${lead.owner || biz + ' Team'},
+
+It was great speaking with you today! Here is the free mobile showcase preview we put together for ${biz} based on your ${lead.rating}-star Google reviews in ${city}:
+
+${url}
+
+Zero obligation — take a quick look on your phone to check if we got all your asphalt / sealcoating services and contact info right. If you'd like to add photos of your rigs, pavers, or finished driveways/parking lots, just reply here or text them to ${OUTGOING_PRETTY}.
+
+Best regards,
+${caller} | Zonus
+${OUTGOING_PRETTY}`,
+
+        call2En:
+`1) [9:30 AM VERIFICATION]:
+“Morning ${ownerOrComp}, ${caller} checking back as promised. Did you get a chance to open that text link last night? Did we get all your asphalt & sealcoating services and phone number right, or is there anything we should tweak?”
+
+2) [EQUIPMENT & CREW PHOTOS HOOK]:
+“By the way, you can just text over photos of your sealcoat trucks, crack-fillers, pavers, rollers, or finished driveways directly to ${OUTGOING_PRETTY}. We’ll plug them right onto your site so homeowners and commercial property managers see your real rigs and crew instead of generic stock pictures.”
+
+3) [TURNKEY $2,500 OFFER]:
+“We do the full turnkey setup for a flat $2,500 — we connect your official dot-com domain, set up Google indexing, fast mobile hosting, and zero monthly fees. In asphalt paving and commercial sealcoating, literally one single driveway paving or parking lot job brings in $3,500 to $15,000+, so the site pays for itself on the very first big call. If you text me your truck photos today, we can have your official site live within 24 hours. Want us to lock this in for you?”
+
+4) [50/50 SPLIT DOWNSELL]:
+“Understood. If $2,500 all at once is tight, we can split it: $1,250 today to launch under your official domain within 24 hours with your real equipment photos, and the second $1,250 in 30 days after you start taking calls through it. Fair enough?”`,
+
+        call2Ru:
+`1) Проверка: спросить, открыл ли ссылку вчера вечером, всё ли точно по услугам и телефону.
+2) Крючок фото: предложить скинуть фото их техники (установки силкоатинга, укладчики, катки, готовые объекты) прямо на ${OUTGOING_PRETTY}.
+3) Оффер $2,500 под ключ: свой .com домен, индексация в Google, быстрый хостинг, $0 ежемесячно. Один заказ на асфальтирование заезда или парковки ($3,500–$15,000+) окупает сайт с запасом.
+4) Даунселл 50/50: $1,250 сейчас (запуск за 24 часа) + $1,250 через 30 дней.`,
+
+        objections: [
+          {
+            q: "1. «Is this a solicitation? / Are you selling something?»",
+            en: `“No, zero sales pitch and zero cost. We already built a custom mobile showcase for ${biz} featuring your ${lead.rating}-star Google reviews. The preview is 100% free to check out — what's the best cell to text the link for ${ownerOrTheOwner} so he can see it after work tonight?”`,
+            ru: "Категорически запрещено отвечать «Yes»! Чётко говорим: никакого спама, просмотр превью на 100% бесплатный."
+          },
+          {
+            q: "2. «This is a landline / We don't receive text messages»",
+            en: `“Understood on the office landline! The preview is mobile-interactive so ${ownerOrTheOwner} can tap and scroll right from his truck. What's his direct cell number so I can text it over for him to view tonight?”`,
+            ru: "Не сдаёмся на общий info@ — объясняем, что витрина мобильная, и берём прямой сотовый владельца."
+          },
+          {
+            q: "3. «What website? How do you spell it? What number is this?»",
+            en: `“Our platform is Zonus: Z - Zebra, O - Ocean, N - November, U - Uniform, S - Sierra — website is zonus.co (dot-co, not dot-com). And you can text or call me back anytime directly at ${OUTGOING_PRETTY}.”`,
+            ru: "Диктовать по буквам: Zebra-Ocean-November-Uniform-Sierra. Домен именно .co. Наш номер: " + OUTGOING_PRETTY
+          },
+          {
+            q: "4. «Where did you get my number / data? Are you local?»",
+            en: `“Right from your public Google Maps listing! We saw your ${lead.rating}-star rating in ${city} and noticed how much local homeowners praise your paving crew. We specialize in building fast mobile showcases specifically for top-rated local asphalt contractors.”`,
+            ru: "Не оправдываемся — источник их открытая карточка Google Maps и высокие оценки в их городе."
+          },
+          {
+            q: "5. «What’s the catch? How much is this going to cost?»",
+            en: `“Zero catch, the preview is 100% free with zero obligation. If you love it and want us to point your official domain, set up hosting, and launch it live with your real rigs, it’s a flat one-time $2,500 with zero monthly fees. If not, you pay nothing. Fair enough?”`,
+            ru: "Честно и твёрдо: превью бесплатно. Запуск под ключ на своём домене — разово $2,500 без абонплаты."
+          },
+          {
+            q: "6. «We have plenty of work / Word of mouth only / Have a site»",
+            en: `“Word of mouth is the absolute best reputation, 100%! But when new homeowners or commercial property managers in ${city} search Google on their phones for driveway paving or parking lot sealcoating, a dead link sends them to the next contractor. This isn't for tiny patch jobs — it positions you for the big $4,000 to $15,000 driveways and commercial lots.”`,
+            ru: "Хвалим сарафан и переводим фокус на крупные чеки ($4k–$15k) от новых клиентов и коммерческих парковок из Google."
+          },
+          {
+            q: "7. «Need to talk to my partner / Just send an email»",
+            en: `“Happy to send an email! What's your best email address? I'll send the details over right now. And feel free to text over photos of your sealcoat rigs, pavers, or crew right to ${OUTGOING_PRETTY} — we'll plug them into your live preview today so your partner can see your actual equipment before you decide!”`,
+            ru: "Берём email (фиксируем статус REQUESTED_EMAIL + заметку) и вовлекаем через отправку реальных фото техники."
+          },
+        ]
+      };
+    }
+
+    function updateStatsUI() {
+      const c = { AGREED_SMS: 0, REQUESTED_EMAIL: 0, CALLBACK: 0, GATEKEEPER: 0, VOICEMAIL: 0, NO_ANSWER: 0, DECLINED: 0 };
+      let total = 0;
+      for (const l of LEADS) {
+        const rec = loggedCalls[l.phoneE164];
+        if (rec && c[rec.status] !== undefined) {
+          c[rec.status]++;
+          total++;
+        }
+      }
+      document.getElementById("stSms").textContent = c.AGREED_SMS;
+      document.getElementById("stEmail").textContent = c.REQUESTED_EMAIL;
+      document.getElementById("stCb").textContent = c.CALLBACK;
+      document.getElementById("stGk").textContent = c.GATEKEEPER;
+      document.getElementById("stVm").textContent = c.VOICEMAIL;
+      document.getElementById("stNa").textContent = c.NO_ANSWER;
+      document.getElementById("stDec").textContent = c.DECLINED;
+      document.getElementById("histCount").textContent = total;
+      const pct = Math.max(2, Math.round((total / LEADS.length) * 100));
+      document.getElementById("progressBar").style.width = pct + "%";
+    }
+
+    function renderQuickSelect() {
+      const sel = document.getElementById("leadQuickSelect");
+      const icons = {
+        AGREED_SMS: "🟢", REQUESTED_EMAIL: "📧", CALLBACK: "📞",
+        GATEKEEPER: "📋", VOICEMAIL: "🎙️", NO_ANSWER: "📵", DECLINED: "❌"
+      };
+      sel.innerHTML = LEADS.map((l, idx) => {
+        const rec = loggedCalls[l.phoneE164];
+        const mark = rec ? (icons[rec.status] || "•") + " " : "";
+        return `<option value="${idx}" ${idx === currentIdx ? "selected" : ""}>${mark}#${idx + 1} ${l.company} (${l.state} · ${l.timezone})</option>`;
+      }).join("");
+    }
+
+    function renderTabBody(lead) {
+      const sc = buildScripts(lead);
+      const body = document.getElementById("tabBody");
+      const copyLbl = lang === "EN" ? "Copy" : "Копировать";
+
+      if (activeTab === "CALL1") {
+        body.innerHTML = `
+          <div class="secrets-grid">
+            <div class="secret-item">1. ${lang === "EN" ? "Verify their own phone & services" : "Контроль своих данных (проверить телефон и услуги)"}</div>
+            <div class="secret-item">2. ${lang === "EN" ? "Ask for real rig & driveway photos" : "Фото их техники и готовых заездов"}</div>
+            <div class="secret-item">3. ${lang === "EN" ? "100% free preview, zero pressure" : "Превью бесплатно — снятие давления продажи"}</div>
+            <div class="secret-item">4. ${lang === "EN" ? "Hard anchor: 9:30 AM tomorrow callback" : "Жёсткий якорь: короткий созвон завтра в 9:30"}</div>
+          </div>
+
+          <div class="script-block">
+            <div class="script-block-head">
+              <span>👑 ${lang === "EN" ? "1. Direct to Owner Hook (No 'quick call')" : "1. Прямой разговор с владельцем (без 'quick call')"}</span>
+              <button type="button" class="mini-copy-btn" command="--copy" commandfor="scHookEn">${copyLbl}</button>
+              <span class="copy-status-bubble" role="status" style="min-height:auto;"></span>
+            </div>
+            <div id="scHookEn" class="script-en">${sc.call1HookEn}</div>
+            ${lang === "RU" ? `<div class="script-ru">${sc.call1HookRu}</div>` : ""}
+          </div>
+
+          <div class="script-block">
+            <div class="script-block-head">
+              <span>🏢 ${lang === "EN" ? "2. Front Desk / Gatekeeper" : "2. Проход секретаря / офиса"}</span>
+              <button type="button" class="mini-copy-btn" command="--copy" commandfor="scGkEn">${copyLbl}</button>
+              <span class="copy-status-bubble" role="status" style="min-height:auto;"></span>
+            </div>
+            <div id="scGkEn" class="script-en">${sc.gatekeeperEn}</div>
+            ${lang === "RU" ? `<div class="script-ru">${sc.gatekeeperRu}</div>` : ""}
+          </div>
+
+          <div class="script-block">
+            <div class="script-block-head">
+              <span>📱 ${lang === "EN" ? "3. Landline-to-Mobile Bridge" : "3. Мост со стационарного на сотовый"}</span>
+            </div>
+            <div class="script-en">${sc.landlineEn}</div>
+            ${lang === "RU" ? `<div class="script-ru">${sc.landlineRu}</div>` : ""}
+          </div>
+
+          <div class="script-block">
+            <div class="script-block-head">
+              <span>🛡️ ${lang === "EN" ? "4. 'Not Interested' Recovery" : "4. Перелом «Not Interested»"}</span>
+            </div>
+            <div class="script-en">${sc.notIntEn}</div>
+            ${lang === "RU" ? `<div class="script-ru">${sc.notIntRu}</div>` : ""}
+          </div>
+
+          <div class="script-block">
+            <div class="script-block-head">
+              <span>⏰ ${lang === "EN" ? "5. Locking 9:30 AM & 15-Sec Voicemail" : "5. Фиксация 9:30 AM и автоответчик (15 сек)"}</span>
+            </div>
+            <div class="script-en">${sc.exitVmEn}</div>
+          </div>
+        `;
+      } else if (activeTab === "SMS") {
+        body.innerHTML = `
+          <div class="script-block">
+            <div class="script-block-head">
+              <span>SMS Step 1: Intro</span>
+              <button type="button" class="mini-copy-btn" command="--copy" commandfor="smsStep1">${copyLbl}</button>
+              <span class="copy-status-bubble" role="status" style="min-height:auto;"></span>
+            </div>
+            <div id="smsStep1" class="script-en">${sc.sms1}</div>
+          </div>
+
+          <div class="script-block" style="border-color:rgba(16,185,129,0.45);">
+            <div class="script-block-head" style="color:#6ee7b7;">
+              <span>SMS Step 2: ${lang === "EN" ? "Bare Link (Triggers Rich Preview)" : "Чистая ссылка (генерирует превью-карточку)"}</span>
+              <button type="button" class="mini-copy-btn" command="--copy" commandfor="smsStep2">${copyLbl}</button>
+              <span class="copy-status-bubble" role="status" style="min-height:auto;"></span>
+            </div>
+            <div id="smsStep2" class="script-en" style="color:#6ee7b7;font-weight:800;">${sc.sms2}</div>
+          </div>
+
+          <div class="script-block">
+            <div class="script-block-head">
+              <span>SMS Step 3: ${lang === "EN" ? "Photos & 9:30 AM Callback Note" : "Фото техники и созвон в 9:30"}</span>
+              <button type="button" class="mini-copy-btn" command="--copy" commandfor="smsStep3">${copyLbl}</button>
+              <span class="copy-status-bubble" role="status" style="min-height:auto;"></span>
+            </div>
+            <div id="smsStep3" class="script-en">${sc.sms3}</div>
+          </div>
+
+          <div class="script-block">
+            <div class="script-block-head">
+              <span>📧 ${lang === "EN" ? "Email Template (If Requested Email)" : "Шаблон Email (если попросили на почту)"}</span>
+              <button type="button" class="mini-copy-btn" command="--copy" commandfor="emailBodySrc">${copyLbl}</button>
+              <span class="copy-status-bubble" role="status" style="min-height:auto;"></span>
+            </div>
+            <div style="font-size:11.5px;color:#fcd34d;margin-bottom:6px;">Subject: ${sc.emailSubject}</div>
+            <div id="emailBodySrc" class="script-en">${sc.emailBody}</div>
+          </div>
+        `;
+      } else if (activeTab === "CALL2") {
+        body.innerHTML = `
+          <div class="script-block">
+            <div class="script-block-head">
+              <span>🎯 ${lang === "EN" ? "Call #2: 45-Second Closing ($2,500 / $1,250 Split)" : "Звонок №2: Дожим на $2,500, сбор фото и сплит 50/50"}</span>
+              <button type="button" class="mini-copy-btn" command="--copy" commandfor="call2Src">${copyLbl}</button>
+              <span class="copy-status-bubble" role="status" style="min-height:auto;"></span>
+            </div>
+            <div id="call2Src" class="script-en">${sc.call2En}</div>
+            ${lang === "RU" ? `<div class="script-ru">${sc.call2Ru}</div>` : ""}
+          </div>
+        `;
+      } else {
+        body.innerHTML = sc.objections.map((o, i) => `
+          <button type="button" class="obj-btn ${openObjIdx === i ? 'open' : ''}" data-obj="${i}">
+            <span>${o.q}</span>
+            <span>${openObjIdx === i ? '−' : '+'}</span>
+          </button>
+          ${openObjIdx === i ? `
+            <div class="obj-body">
+              <div class="script-en">${o.en}</div>
+              ${lang === "RU" ? `<div class="script-ru">${o.ru}</div>` : ""}
+            </div>
+          ` : ""}
+        `).join("");
+        body.querySelectorAll(".obj-btn").forEach((b) => {
+          b.addEventListener("click", () => {
+            const i = Number(b.dataset.obj);
+            openObjIdx = openObjIdx === i ? -1 : i;
+            renderTabBody(lead);
+          });
+        });
+      }
+    }
+
+    function renderLanguageChrome() {
+      const isEn = lang === "EN";
+      document.documentElement.lang = isEn ? "en" : "ru";
+      document.getElementById("mgrDisplayName").textContent = "👩‍💼 " + (isEn ? MANAGER.nameEn : MANAGER.nameRu);
+      document.getElementById("lblOutbound").textContent = isEn ? "Our Zadarma Number:" : "Исходящий Zadarma:";
+      document.getElementById("lblHistoryBtn").textContent = isEn ? "Log" : "Журнал";
+      document.getElementById("lblLocalTime").textContent = isEn ? "Lead Local Time:" : "Местное время:";
+      document.getElementById("lblCopyZadarma").textContent = isEn ? "📋 Copy Number for Zadarma" : "📋 Скопировать номер для Zadarma";
+      document.getElementById("lblOpenEn").textContent = isEn ? "Live Site EN (zonus.co)" : "Витрина EN (zonus.co)";
+      document.getElementById("lblOpenRu").textContent = isEn ? "RU Version" : "Версия RU";
+      document.getElementById("lblCopyLink").textContent = isEn ? "Copy Link" : "Копировать ссылку";
+      document.getElementById("lblOutcomeHead").textContent = isEn
+        ? "Record Call Outcome (Sends to Telegram Bot)"
+        : "Зафиксировать итог звонка (уходит в Telegram)";
+      document.getElementById("noteInput").placeholder = isEn
+        ? "Note: direct cell, email, owner name, callback time..."
+        : "Заметка: прямой сотовый, email, имя владельца, время перезвона...";
+      document.getElementById("btnPrev").textContent = isEn ? "← Prev" : "← Назад";
+      document.getElementById("btnNext").textContent = isEn ? "Skip →" : "Пропустить →";
+      document.getElementById("histDialogTitle").textContent = isEn ? "📜 Call Log" : "📜 Журнал звонков";
+      document.getElementById("tabooMainText").innerHTML = isEn
+        ? '🚫 NEVER say: <code>Who I’m talking with?</code> / <code>Who am I talking to?</code> / <code>quick call</code> / <code>Awesome!</code>'
+        : '🚫 ЗАПРЕЩЕНО говорить: <code>Who I’m talking with?</code> / <code>Who am I talking to?</code> / <code>quick call</code> / <code>Awesome!</code>';
+      document.getElementById("tabooAltText").textContent = isEn
+        ? '✅ Say instead: “Hi! Is [Owner / the owner] around, or is he out on a paving job right now?” · Never answer “Yes” to “Is this a solicitation?”'
+        : '✅ Вместо этого: «Hi! Is [Owner / the owner] around, or is he out on a paving job right now?» · На «Is this a solicitation?» НИКОГДА не отвечать «Yes»!';
+
+      document.querySelectorAll(".outcome-btn .ob-label, .outcome-btn .ob-sub").forEach((el) => {
+        el.textContent = isEn ? el.dataset.en : el.dataset.ru;
+      });
+      document.querySelectorAll(".lang-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.lang === lang);
+      });
+      updateSaveBtnLabel();
+    }
+
+    function updateSaveBtnLabel(saving = false) {
+      const btn = document.getElementById("btnSaveOutcome");
+      if (saving) {
+        btn.textContent = lang === "EN" ? "⏳ Sending to Telegram..." : "⏳ Отправка в Telegram...";
+      } else {
+        btn.textContent = lang === "EN" ? "💾 Save Outcome to Telegram & Next →" : "💾 Сохранить итог в Telegram и далее →";
+      }
+    }
+
+    function renderAll() {
+      const lead = LEADS[currentIdx];
+      if (!lead) return;
+      const isEn = lang === "EN";
+
+      renderLanguageChrome();
+      updateStatsUI();
+      renderQuickSelect();
+
+      document.getElementById("progressText").textContent = isEn
+        ? `Lead #${currentIdx + 1} of ${LEADS.length}`
+        : `Лид ${currentIdx + 1} из ${LEADS.length}`;
+      document.getElementById("navCounter").textContent = `${currentIdx + 1} / ${LEADS.length}`;
+      document.getElementById("btnPrev").disabled = currentIdx === 0;
+      document.getElementById("btnNext").disabled = currentIdx === LEADS.length - 1;
+
+      document.getElementById("bTz").textContent = `${lead.timezone} · ${lead.tzOffset}`;
+      document.getElementById("bState").textContent = `${lead.city}, ${lead.state}`;
+      document.getElementById("bRating").textContent = `★ ${lead.rating.toFixed(1)} (${lead.reviewCount})`;
+      document.getElementById("bWeb").textContent = isEn ? lead.websiteIssueEn : lead.websiteIssueRu;
+
+      const ownerEl = document.getElementById("bOwner");
+      if (lead.owner) {
+        ownerEl.style.display = "inline-flex";
+        ownerEl.textContent = "👤 " + lead.owner;
+      } else {
+        ownerEl.style.display = "none";
+      }
+
+      document.getElementById("cName").textContent = lead.company;
+      document.getElementById("cAddr").textContent = lead.address;
+      document.getElementById("cServices").textContent = (isEn ? lead.servicesEn : lead.servicesRu).join(" • ");
+
+      const cw = getCallingWindow(lead.tzIana);
+      document.getElementById("cLocalTime").textContent = cw.timeStr + " (" + lead.timezone + ")";
+      const tzStatus = document.getElementById("tzStatus");
+      if (cw.state === "green") {
+        tzStatus.textContent = isEn ? "🟢 Prime Calling Window" : "🟢 Отличное время для звонка";
+        tzStatus.style.color = "#6ee7b7";
+      } else if (cw.state === "yellow") {
+        tzStatus.textContent = isEn ? "🟡 Midday (Likely on Job Site)" : "🟡 День (возможно на объекте)";
+        tzStatus.style.color = "#fcd34d";
+      } else {
+        tzStatus.textContent = isEn ? "🔴 Off-Hours (Check US Time)" : "🔴 Нерабочие часы в США";
+        tzStatus.style.color = "#fda4af";
+      }
+
+      document.getElementById("clientPhoneRaw").textContent = lead.phoneE164;
+      document.getElementById("cPhonePretty").textContent = lead.phone;
+      document.getElementById("zonusLinkSrc").textContent = lead.zonusUrl;
+      document.getElementById("linkZonusEn").href = lead.zonusUrl;
+      document.getElementById("linkZonusRu").href = lead.zonusRuUrl;
+      document.getElementById("linkMaps").href = lead.mapsUrl || "#";
+
+      const quoteEl = document.getElementById("cTopQuote");
+      if (lead.topReviewText) {
+        quoteEl.style.display = "block";
+        quoteEl.textContent = `“${lead.topReviewText}” — ${lead.topReviewAuthor}`;
+      } else {
+        quoteEl.style.display = "none";
+      }
+
+      // Restore existing outcome if already logged
+      const existing = loggedCalls[lead.phoneE164];
+      selectedStatus = existing ? existing.status : null;
+      document.getElementById("noteInput").value = existing ? (existing.note || "") : "";
+      document.querySelectorAll(".outcome-btn").forEach((b) => {
+        b.classList.toggle("selected", b.dataset.status === selectedStatus);
+      });
+      document.getElementById("btnSaveOutcome").disabled = !selectedStatus;
+
+      renderTabBody(lead);
+    }
+
+    // Event bindings
+    document.querySelectorAll(".lang-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        lang = b.dataset.lang;
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        activeTab = b.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach((x) => x.classList.toggle("active", x === b));
+        renderTabBody(LEADS[currentIdx]);
+      });
+    });
+
+    document.getElementById("leadQuickSelect").addEventListener("change", (e) => {
+      currentIdx = Number(e.target.value) || 0;
+      document.getElementById("tgStatusMsg").textContent = "";
+      renderAll();
+    });
+
+    document.getElementById("btnPrev").addEventListener("click", () => {
+      if (currentIdx > 0) { currentIdx--; document.getElementById("tgStatusMsg").textContent = ""; renderAll(); }
+    });
+    document.getElementById("btnNext").addEventListener("click", () => {
+      if (currentIdx < LEADS.length - 1) { currentIdx++; document.getElementById("tgStatusMsg").textContent = ""; renderAll(); }
+    });
+
+    document.querySelectorAll(".outcome-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        selectedStatus = b.dataset.status;
+        document.querySelectorAll(".outcome-btn").forEach((x) => x.classList.toggle("selected", x === b));
+        document.getElementById("btnSaveOutcome").disabled = false;
+      });
+    });
+
+    document.getElementById("btnSaveOutcome").addEventListener("click", async () => {
+      if (!selectedStatus) return;
+      const lead = LEADS[currentIdx];
+      const note = document.getElementById("noteInput").value.trim();
+      const saveBtn = document.getElementById("btnSaveOutcome");
+      const statusMsg = document.getElementById("tgStatusMsg");
+
+      saveBtn.disabled = true;
+      updateSaveBtnLabel(true);
+
+      loggedCalls[lead.phoneE164] = {
+        status: selectedStatus,
+        note,
+        slug: lead.slug,
+        company: lead.company,
+        manager: MANAGER.id,
+        updatedAt: new Date().toISOString()
+      };
+      saveLocalLogs();
+      updateStatsUI();
+      renderQuickSelect();
+
+      try {
+        const res = await fetch("/api/calls", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            manager: MANAGER.id,
+            managerName: MANAGER.nameRu,
+            phone: lead.phone,
+            phoneE164: lead.phoneE164,
+            company: lead.company,
+            owner: lead.owner,
+            city: lead.city,
+            state: lead.state,
+            timezone: lead.timezone,
+            slug: lead.slug,
+            zonusUrl: lead.zonusUrl,
+            status: selectedStatus,
+            note,
+            outgoingNumber: OUTGOING_PRETTY
+          })
+        });
+        const data = await res.json();
+        if (data && data.ok) {
+          statusMsg.style.color = "#6ee7b7";
+          statusMsg.textContent = lang === "EN"
+            ? "✓ Saved & sent to Telegram bot!"
+            : "✓ Сохранено и отправлено в Telegram-бот!";
+        } else {
+          statusMsg.style.color = "#fcd34d";
+          statusMsg.textContent = lang === "EN"
+            ? "Saved locally (Telegram retry pending)"
+            : "Сохранено локально (ошибка сети Telegram)";
+        }
+      } catch {
+        statusMsg.style.color = "#fcd34d";
+        statusMsg.textContent = lang === "EN"
+          ? "Saved locally (offline)"
+          : "Сохранено локально (нет связи с сервером)";
+      } finally {
+        updateSaveBtnLabel(false);
+        saveBtn.disabled = false;
+        if (currentIdx < LEADS.length - 1) {
+          setTimeout(() => {
+            currentIdx++;
+            renderAll();
+          }, 550);
+        }
+      }
+    });
+
+    // Native <dialog> Call History + Safari fallback
+    const histDialog = document.getElementById("historyDialog");
+    document.getElementById("openHistoryBtn").addEventListener("click", () => {
+      const list = document.getElementById("histList");
+      const items = LEADS.map((l, idx) => ({ l, idx, rec: loggedCalls[l.phoneE164] })).filter((x) => x.rec);
+      if (items.length === 0) {
+        list.innerHTML = `<div style="color:#94a3b8;text-align:center;padding:24px;">${lang === "EN" ? "No logged calls yet." : "Пока нет зафиксированных звонков."}</div>`;
+      } else {
+        list.innerHTML = items.map(({ l, idx, rec }) => `
+          <div class="hist-item" data-jump="${idx}">
+            <div>
+              <div style="font-weight:800;color:#fff;">#${idx + 1} ${l.company}</div>
+              <div style="color:#94a3b8;">${l.phone} · ${l.city}, ${l.state}</div>
+              ${rec.note ? `<div style="color:#fcd34d;margin-top:3px;">📝 ${rec.note}</div>` : ""}
+            </div>
+            <div style="font-weight:800;color:#6ee7b7;white-space:nowrap;">${rec.status}</div>
+          </div>
+        `).join("");
+        list.querySelectorAll(".hist-item").forEach((el) => {
+          el.addEventListener("click", () => {
+            currentIdx = Number(el.dataset.jump);
+            histDialog.close();
+            renderAll();
+          });
+        });
+      }
+      histDialog.showModal();
+    });
+
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      const outside = (e) => {
+        const r = histDialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      histDialog.addEventListener("pointerdown", (e) => { pressedOutside = outside(e); });
+      histDialog.addEventListener("pointerup", (e) => { if (pressedOutside && outside(e)) histDialog.close(); });
+    }
+
+    // Periodic clock refresh
+    setInterval(() => {
+      const lead = LEADS[currentIdx];
+      if (lead) {
+        const cw = getCallingWindow(lead.tzIana);
+        document.getElementById("cLocalTime").textContent = cw.timeStr + " (" + lead.timezone + ")";
+      }
+    }, 30000);
+
+    loadLocalLogs();
+    renderAll();
+    syncServerLogs();
+  </script>
+</body>
+</html>
