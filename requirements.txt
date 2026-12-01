@@ -18,6 +18,7 @@ pandas==2.3.3
 playwright==1.60.0
 playwright-stealth==2.0.3
 propcache==0.4.1
+psycopg2-binary>=2.9.10
 pydantic==2.13.5
 pydantic_core==2.46.5
 pyee==13.0.1

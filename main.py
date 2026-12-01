@@ -9,7 +9,7 @@ import argparse
 from loguru import logger
 
 from config import filters, scraper_settings, DB_PATH, EXCEL_PATH, JSON_PATH
-from db import init_db, is_search_done, mark_search_done, get_qualified_companies, get_all_companies
+from db import init_db, is_search_done, mark_search_done, get_qualified_companies, get_all_companies, get_db_backend_name
 from locations import generate_search_targets, US_STATES_AND_CITIES
 from scraper import GoogleMapsScraper
 from exporter import export_to_excel, export_to_json
@@ -35,10 +35,12 @@ async def run_scraper(
     max_cities_per_state=None,
     headless=True,
     limit_queries=None,
-    concurrency=3
+    concurrency=3,
+    configure_logger=True
 ):
+    if configure_logger:
+        setup_logger()
     init_db()
-    setup_logger()
 
     logger.info("=" * 60)
     logger.info("  GOOGLE MAPS US CONTRACTOR SCRAPER: ASPHALT SEALCOATING & SMALL PAVING")
@@ -158,7 +160,7 @@ async def run_scraper(
         logger.info(f"Reports saved to:")
         logger.info(f"  • Excel: {EXCEL_PATH}")
         logger.info(f"  • JSON:  {JSON_PATH}")
-        logger.info(f"  • DB:    {DB_PATH}")
+        logger.info(f"  • DB:    {get_db_backend_name()}")
         logger.info("=" * 60)
 
 

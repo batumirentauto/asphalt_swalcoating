@@ -13,9 +13,29 @@ DB_PATH = DATA_DIR / "asphalt_contractors.db"
 EXCEL_PATH = DATA_DIR / "asphalt_contractors.xlsx"
 JSON_PATH = DATA_DIR / "asphalt_contractors.json"
 
+# PostgreSQL URL (Railway injects DATABASE_URL when Postgres is linked)
+_raw_db_url = (
+    os.getenv("DATABASE_URL")
+    or os.getenv("DATABASE_PRIVATE_URL")
+    or os.getenv("POSTGRES_URL")
+    or ""
+).strip()
+if _raw_db_url.startswith("postgres://"):
+    _raw_db_url = "postgresql://" + _raw_db_url[len("postgres://"):]
+DATABASE_URL = _raw_db_url
+
+IS_RAILWAY = bool(os.getenv("RAILWAY_ENVIRONMENT") or os.getenv("RAILWAY_PROJECT_ID"))
+
 # Ensure directories exist
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 PHOTOS_DIR.mkdir(parents=True, exist_ok=True)
+
+
+def _env_bool(name: str, default: bool) -> bool:
+    val = os.getenv(name)
+    if val is None or val.strip() == "":
+        return default
+    return val.strip().lower() in ("1", "true", "yes", "on")
 
 
 class FilterConfig(BaseModel):
@@ -47,8 +67,8 @@ class ScraperConfig(BaseModel):
     action_delay_min_sec: float = 1.0
     action_delay_max_sec: float = 2.5
 
-    # Download settings
-    download_photos: bool = True
+    # Download settings (on Railway ephemeral disk, default to False unless explicitly enabled; photo URLs are always saved in DB)
+    download_photos: bool = _env_bool("DOWNLOAD_PHOTOS", not IS_RAILWAY)
     max_photos_per_company: int = 50
     photo_concurrency: int = 5
 
