@@ -860,6 +860,7 @@ def render_dialer_html(mgr: dict, leads: list) -> str:
           </div>
 
           <h1 id="cName" class="company-name">Company Name</h1>
+          <div id="cSpokenHint" style="display:none;font-size:12px;color:#6ee7b7;font-weight:700;margin:-2px 0 8px;"></div>
           <div class="company-meta">
             <div>📍 <span id="cAddr">Address</span></div>
             <div>🛠 <span id="cServices">Services</span></div>
@@ -1194,8 +1195,8 @@ def render_dialer_html(mgr: dict, leads: list) -> str:
       const caller = MANAGER.nameEn;
       const ownerName = lead.owner || "[Name]";
       const ownerOrYouGuys = lead.owner || "you guys";
-      const ownerOrComp = lead.owner || lead.company;
-      const biz = lead.company;
+      const biz = lead.spokenName || lead.company;
+      const ownerOrComp = lead.owner || biz;
       const city = lead.city || lead.state;
       const url = lead.zonusUrl;
       const shortDomain = "zonus.co/" + lead.slug;
@@ -1564,6 +1565,13 @@ ${{OUTGOING_PRETTY}}`,
       }}
 
       document.getElementById("cName").textContent = lead.company;
+      const spokenEl = document.getElementById("cSpokenHint");
+      if (lead.spokenName && lead.spokenName !== lead.company) {{
+        spokenEl.style.display = "block";
+        spokenEl.textContent = (isEn ? "🗣 Say on call: " : "🗣 В скрипте произносим: ") + lead.spokenName;
+      }} else {{
+        spokenEl.style.display = "none";
+      }}
       document.getElementById("cAddr").textContent = lead.address;
       document.getElementById("cServices").textContent = (isEn ? lead.servicesEn : lead.servicesRu).join(" • ");
 

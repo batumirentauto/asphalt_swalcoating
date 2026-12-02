@@ -98,6 +98,35 @@ def sanitize_filename(name: str) -> str:
     return re.sub(r'[\\/*?:"<>| ]', "_", name)[:60]
 
 
+def make_spoken_name(name: str) -> str:
+    s = (name or "").strip()
+    s = re.sub(r"\s*\([^)]*\)", "", s).strip()
+    s = re.sub(r"\s+serving\b.*$", "", s, flags=re.I).strip()
+    parts = re.split(r"\s+(?:[-–—|/])\s+|:\s+", s, maxsplit=1)
+    if len(parts) == 2:
+        left = parts[0].strip()
+        left_no_corp = re.sub(r",?\s*\b(?:L\.?L\.?C\.?|INC\.?|CORP\.?|CORPORATION|LTD\.?|L\.?L\.?P\.?|CO\.?)\b\.?\s*$", "", left, flags=re.I).strip()
+        s = "Smart Paving" if (len(left_no_corp.split()) == 1 and left_no_corp.upper() == "SMART") else left
+    s = re.sub(r",?\s*\b(?:L\.?L\.?C\.?|INC\.?|CORP\.?|CORPORATION|LTD\.?|L\.?L\.?P\.?)\b\.?(?:\s*,?.*)?$", "", s, flags=re.I).strip()
+    s = re.sub(r",\s+(?:sealcoat|paving|asphalt|line striping|striping|masonry|concrete|excavat|maintenance|services).*$", "", s, flags=re.I).strip()
+    s = re.sub(r",?\s*\b(?:CO\.?|COMPANY)\b\.?\s*$", "", s, flags=re.I).strip()
+    if len(s) > 30 or len(s.split()) > 3:
+        short = re.sub(r"\s+(?:&|and)\s+(?:sealcoat\w*|seal\s+coat\w*|paving|asphalt|striping|line\s+striping|masonry|concrete|excavat\w*|maintenance|repair\w*|construction|grading|snow\w*|landscap\w*|chip\s+seal\w*|more).*$", "", s, flags=re.I).strip()
+        if len(short) >= 6 and len(short.split()) >= 2:
+            s = short
+    if len(s) > 32:
+        words = s.split()
+        out = []
+        for w in words:
+            if len(" ".join(out + [w])) <= 28 or len(out) < 2:
+                out.append(w)
+            else:
+                break
+        s = " ".join(out)
+    s = re.sub(r",?\s*\b(?:L\.?L\.?C\.?|INC\.?|CORP\.?|LTD\.?)\b\.?", "", s, flags=re.I)
+    return re.sub(r"\s{2,}", " ", s).strip(" ,-&–—/.")
+
+
 def make_slug(name: str, city: str, state: str, taken: set) -> str:
     base = name.lower()
     base = re.sub(r"&", " and ", base)
@@ -1078,6 +1107,7 @@ def main():
                 "num": i + 1,
                 "slug": l["slug"],
                 "company": l["name"],
+                "spokenName": make_spoken_name(l["name"]),
                 "owner": l["ownerName"] or "",
                 "phone": l["phone"],
                 "phoneE164": l["phoneE164"],
