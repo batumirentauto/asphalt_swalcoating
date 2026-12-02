@@ -1292,6 +1292,13 @@ ${OUTGOING_PRETTY}`,
 
       if (activeTab === "CALL1") {
         const hasOwner = Boolean(lead.owner);
+        const openerBadge = hasOwner
+          ? (lang === "EN" ? `👑 Opener (Owner: ${lead.owner})` : `👑 Начало разговора · Известно имя (${lead.owner})`)
+          : (lang === "EN" ? `🏢 Opener (Company Name)` : `🏢 Начало разговора · По названию компании`);
+        const openerLine1 = hasOwner ? sc.openerALine1 : sc.openerBLine1;
+        const openerBody = hasOwner ? sc.openerABody : sc.openerBBody;
+        const openerFull = hasOwner ? sc.openerAFull : sc.openerBFull;
+
         body.innerHTML = `
           <div class="goal-pill">
             🎯 ${lang === "EN"
@@ -1299,30 +1306,16 @@ ${OUTGOING_PRETTY}`,
               : "<strong>Цель Call #1:</strong> Спокойный тон · Короткая пауза после первого вопроса · Получить согласие отправить ссылку на образец страницы (SMS или Email) без продаж в лоб."}
           </div>
 
-          <div class="openers-grid">
-            <div class="opener-card ${hasOwner ? 'recommended' : ''}">
-              <div class="script-block-head" style="color:${hasOwner ? '#6ee7b7' : '#fcd34d'};">
-                <span>${lang === "EN" ? "Variant A · Owner Name Known" : "Вариант A · Известно имя"}</span>
-                <button type="button" class="mini-copy-btn" command="--copy" commandfor="scOpenerA">${copyLbl}</button>
-                <span class="copy-status-bubble" role="status" style="min-height:auto;"></span>
-              </div>
-              <div class="script-en" style="font-weight:800;">${sc.openerALine1}</div>
-              <div class="pause-pill">⏸ ${lang === "EN" ? "pause until 'Yeah'" : "пауза до 'Yeah'"}</div>
-              <div class="script-en">${sc.openerABody}</div>
-              <span id="scOpenerA" class="sr-copy-src">${sc.openerAFull}</span>
+          <div class="opener-card recommended" style="margin-bottom:10px;">
+            <div class="script-block-head" style="color:#6ee7b7;">
+              <span>${openerBadge}</span>
+              <button type="button" class="mini-copy-btn" command="--copy" commandfor="scOpenerMain">${copyLbl}</button>
+              <span class="copy-status-bubble" role="status" style="min-height:auto;"></span>
             </div>
-
-            <div class="opener-card ${!hasOwner ? 'recommended' : ''}">
-              <div class="script-block-head" style="color:${!hasOwner ? '#6ee7b7' : '#fcd34d'};">
-                <span>${lang === "EN" ? "Variant B · Company Only" : "Вариант B · Только компания"}</span>
-                <button type="button" class="mini-copy-btn" command="--copy" commandfor="scOpenerB">${copyLbl}</button>
-                <span class="copy-status-bubble" role="status" style="min-height:auto;"></span>
-              </div>
-              <div class="script-en" style="font-weight:800;">${sc.openerBLine1}</div>
-              <div class="pause-pill">⏸ ${lang === "EN" ? "pause until 'Yeah'" : "пауза до 'Yeah'"}</div>
-              <div class="script-en">${sc.openerBBody}</div>
-              <span id="scOpenerB" class="sr-copy-src">${sc.openerBFull}</span>
-            </div>
+            <div class="script-en" style="font-weight:800;font-size:14.5px;">${openerLine1}</div>
+            <div class="pause-pill">⏸ ${lang === "EN" ? "pause until 'Yeah'" : "пауза до 'Yeah'"}</div>
+            <div class="script-en" style="font-size:13.5px;">${openerBody}</div>
+            <span id="scOpenerMain" class="sr-copy-src">${openerFull}</span>
           </div>
 
           <div class="script-block" style="border-color:rgba(16,185,129,0.4);">
