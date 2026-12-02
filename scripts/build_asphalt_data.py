@@ -1047,14 +1047,14 @@ def main():
         }
         leads.append(lead_obj)
 
-    # Stratified balanced 3-way split (50 Anna / 50 Ainura / 50 Natalia)
+    # Stratified balanced 3-way split (50 Daria / 50 Ainura / 50 Natalia)
     # Sort all 150 by timezone -> state -> rating desc -> reviews desc, then round-robin assign
     sorted_for_split = sorted(
         leads,
         key=lambda l: (l["tzRank"], l["state"], -l["rating"], -l["reviewCount"], l["name"]),
     )
-    buckets: Dict[str, List[Dict[str, Any]]] = {"anna": [], "ainura": [], "natalia": []}
-    order = ["anna", "ainura", "natalia"]
+    buckets: Dict[str, List[Dict[str, Any]]] = {"daria": [], "ainura": [], "natalia": []}
+    order = ["daria", "ainura", "natalia"]
     for i, lead in enumerate(sorted_for_split):
         mgr = order[i % 3]
         lead["assignedManager"] = mgr

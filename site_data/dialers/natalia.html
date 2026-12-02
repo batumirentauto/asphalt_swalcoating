@@ -486,6 +486,57 @@
       color: #94a3b8;
       white-space: pre-line;
     }
+    .openers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 640px) { .openers-grid { grid-template-columns: minmax(0, 1fr); } }
+    .opener-card {
+      background: #0b111e;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 12px;
+      min-width: 0;
+    }
+    .opener-card.recommended {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.06);
+    }
+    .pause-pill {
+      display: inline-block;
+      margin: 7px 0;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px dashed rgba(245, 158, 11, 0.55);
+      color: #fcd34d;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .goal-pill {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: #a7f3d0;
+    }
+    .sub-split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+    }
+    @media (max-width: 560px) { .sub-split-grid { grid-template-columns: minmax(0, 1fr); } }
+    .sub-split-card {
+      background: #090e1a;
+      border: 1px solid #263348;
+      border-radius: 9px;
+      padding: 9px 10px;
+    }
     .secrets-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1072,120 +1123,127 @@
 
     function buildScripts(lead) {
       const caller = MANAGER.nameEn;
+      const ownerName = lead.owner || "[Name]";
+      const ownerOrYouGuys = lead.owner || "you guys";
       const ownerOrComp = lead.owner || lead.company;
-      const ownerOrTheOwner = lead.owner || "the owner";
       const biz = lead.company;
       const city = lead.city || lead.state;
       const url = lead.zonusUrl;
+      const shortDomain = "zonus.co/" + lead.slug;
 
       return {
-        call1HookEn:
-`“Hey ${ownerOrComp}, this is ${caller} with Zonus. I was looking at your ${lead.rating}-star Google reviews for ${biz} — we put together a fast mobile showcase for your asphalt and sealcoating business so local homeowners and property managers can tap and call your crew in one second.
+        // MODULE 1 · CALL #1 (UNIVERSAL SCRIPT FROM PLAYBOOK PDF)
+        openerALine1: `“Hey ${ownerName}?”`,
+        openerABody: `“It’s ${caller} — I’m calling about ${biz}. I came across you guys on Google and put together a sample page built specifically to help you stand out online.”
 
-The preview is 100% free to check out with zero strings attached — I just wanted to text it over to your cell so you can double check if we got all your services and phone number right, and see if you have any photos of your sealcoat rigs, pavers, or finished driveways you want added in. Is this cell good to text?”`,
+“Can I shoot the link over to this cell so you can take a look?”`,
+        openerAFull: `“Hey ${ownerName}?”
+[пауза до 'Yeah']
+“It’s ${caller} — I’m calling about ${biz}. I came across you guys on Google and put together a sample page built specifically to help you stand out online.”
+“Can I shoot the link over to this cell so you can take a look?”`,
 
-        call1HookRu:
-`«Здравствуйте, ${ownerOrComp}, это ${caller} из Zonus. Смотрю ваши отзывы ${lead.rating}★ в Google по ${biz} — мы собрали быстрое мобильное превью для вашей асфальтовой компании, чтобы клиенты могли вызвать вашу бригаду в один клик.
-Посмотреть превью — 100% бесплатно и без обязательств. Скину ссылку на сотовый, чтобы вы проверили, правильно ли указаны телефон и услуги, и если есть фото вашей техники или готовых заездов — мы их тоже добавим. Сюда можно отправить СМС?»`,
+        openerBLine1: `“Hey, is this ${biz}?”`,
+        openerBBody: `“Hi, it’s ${caller}. I came across you guys on Google and put together a sample page built specifically to help you stand out online.”
 
-        gatekeeperEn:
-`“Hi! Is ${ownerOrTheOwner} around, or is he out on a paving job right now?
+“Can I shoot the link over to this number so you can take a look?”`,
+        openerBFull: `“Hey, is this ${biz}?”
+[пауза до 'Yeah']
+“Hi, it’s ${caller}. I came across you guys on Google and put together a sample page built specifically to help you stand out online.”
+“Can I shoot the link over to this number so you can take a look?”`,
 
-[IF OUT / WHAT IS THIS REGARDING]: Got it! We build fast mobile showcases specifically for local asphalt paving and sealcoating contractors. We put together a clean mobile preview for ${biz} featuring your ${lead.rating}-star Google reviews. The preview is completely free to check out — what's the best cell number I can text the link to so he can tap it when he comes off the job site tonight?”`,
+        selfIntroScript: `“Hi ${lead.owner || 'Mike'}, it’s ${caller} — I’m calling about ${biz}. I came across you guys on Google and put together a sample page built specifically to help you stand out online. Can I shoot the link over to this cell so you can take a look?”`,
 
-        gatekeeperRu:
-`«Здравствуйте! ${lead.owner || 'Руководитель'} на месте или сейчас на объекте?
-[ЕСЛИ НА ОБЪЕКТЕ / ПО КАКОМУ ВОПРОСУ]: Поняла! Мы делаем мобильные витрины для компаний по асфальтированию и силкоатингу. Собрали превью для ${biz} с вашими отзывами ${lead.rating}★. Просмотр полностью бесплатный — на какой сотовый номер лучше отправить ссылку, чтобы он глянул вечером после смены?»`,
+        waryScript: `“I build custom project pages for contractors — just wanted to show you what I put together for you guys, no pressure.”`,
 
-        landlineEn:
-`“Understood on the office landline! The preview is mobile-interactive so ${ownerOrTheOwner} can tap and scroll right from his truck or on the road. What's his direct cell number so I can text it over for him to view tonight?”`,
-
-        landlineRu:
-`«Поняла, что это городской офисный номер! Превью сделано специально для смартфона, чтобы ${lead.owner || 'владелец'} мог открыть его прямо из машины. Подскажите его прямой сотовый номер?»`,
-
-        notIntEn:
-`“Totally understand! We're definitely not asking to buy or implement anything right now. I'm just making sure you're not missing high-dollar driveway paving and commercial parking lot calls in ${city}. It has zero obligation and takes literally 15 seconds to scroll on your phone. What do you think?”`,
-
-        notIntRu:
-`«Прекрасно понимаю! Мы точно не просим ничего покупать прямо сейчас. Просто хочу убедиться, что вы не упускаете крупные заказы на заезды и парковки в ${city}. Без обязательств, просмотр занимает 15 секунд на телефоне. Что скажете?»`,
-
-        exitVmEn:
-`[LOCKING 9:30 AM]: “Got it, sending it over right now! Take a quick scroll tonight whenever you're off the road, and I'll give you a short buzz tomorrow morning around 9:30 to see what you think. Sound good? ... Appreciate it, ${lead.owner || 'sir'}. Talk to you tomorrow morning!” [HANG UP]
-
-[VOICEMAIL (15 sec)]: “Hey ${ownerOrComp}, this is ${caller} with Zonus. We put together a free mobile showcase for ${biz} featuring your ${lead.rating}-star Google reviews. Texting you the preview link right now from ${OUTGOING_PRETTY}. Take a quick 15-second scroll tonight, zero obligation. Have a great day!”`,
-
-        sms1: `Hey ${lead.owner || 'there'}, ${caller} here with Zonus! Here's the free mobile preview we put together for ${biz}:`,
+        sms1: `Hey ${lead.owner || 'there'}, ${caller} here! Here's the sample page I put together for ${biz}:`,
         sms2: url,
-        sms3: `Take a quick 15-second scroll tonight to make sure we got your services and phone right. If you have any photos of your sealcoat rigs, pavers, or finished driveways, just text them right back to this number (${OUTGOING_PRETTY}) and we'll plug them in! I'll give you a short buzz tomorrow around 9:30 AM.`,
+        sms3: `Take a quick look whenever you have a minute — no pressure. If you'd like to add any photos of your crew or equipment, just reply right to this number (${OUTGOING_PRETTY}).`,
 
-        emailSubject: `Mobile preview for ${biz} (${lead.rating}★ Google Reviews)`,
+        emailSubject: `Sample page for ${biz}`,
         emailBody:
 `Hi ${lead.owner || biz + ' Team'},
 
-It was great speaking with you today! Here is the free mobile showcase preview we put together for ${biz} based on your ${lead.rating}-star Google reviews in ${city}:
+Thanks for taking my call today! Here is the sample page I put together for ${biz} based on your Google listing in ${city}:
 
 ${url}
 
-Zero obligation — take a quick look on your phone to check if we got all your asphalt / sealcoating services and contact info right. If you'd like to add photos of your rigs, pavers, or finished driveways/parking lots, just reply here or text them to ${OUTGOING_PRETTY}.
+Checking it out doesn't cost anything — take a quick look whenever you have a moment, no pressure. If you'd like to tweak anything or add photos of your rigs and finished work, just reply here or text me at ${OUTGOING_PRETTY}.
 
 Best regards,
 ${caller} | Zonus
 ${OUTGOING_PRETTY}`,
 
         call2En:
-`1) [9:30 AM VERIFICATION]:
-“Morning ${ownerOrComp}, ${caller} checking back as promised. Did you get a chance to open that text link last night? Did we get all your asphalt & sealcoating services and phone number right, or is there anything we should tweak?”
+`1) [VERIFICATION]:
+“Morning ${ownerOrComp}, ${caller} checking back. Did you get a chance to open that sample page link? Did we get all your asphalt & sealcoating services and phone number right, or is there anything we should tweak?”
 
 2) [EQUIPMENT & CREW PHOTOS HOOK]:
-“By the way, you can just text over photos of your sealcoat trucks, crack-fillers, pavers, rollers, or finished driveways directly to ${OUTGOING_PRETTY}. We’ll plug them right onto your site so homeowners and commercial property managers see your real rigs and crew instead of generic stock pictures.”
+“By the way, you can just text over photos of your sealcoat trucks, crack-fillers, pavers, rollers, or finished driveways directly to ${OUTGOING_PRETTY}. We’ll plug them right onto your site so homeowners and commercial property managers see your real rigs and crew.”
 
 3) [TURNKEY $2,500 OFFER]:
-“We do the full turnkey setup for a flat $2,500 — we connect your official dot-com domain, set up Google indexing, fast mobile hosting, and zero monthly fees. In asphalt paving and commercial sealcoating, literally one single driveway paving or parking lot job brings in $3,500 to $15,000+, so the site pays for itself on the very first big call. If you text me your truck photos today, we can have your official site live within 24 hours. Want us to lock this in for you?”
+“If you like it and want it live, it’s just a flat one-time fee of $2,500 with no monthly contracts — we connect your official dot-com domain, set up Google indexing, and fast mobile hosting. In asphalt paving and commercial sealcoating, one single driveway or parking lot job brings in $3,500 to $15,000+, so it pays for itself on the first call. Want us to get that set up for you?”
 
 4) [50/50 SPLIT DOWNSELL]:
-“Understood. If $2,500 all at once is tight, we can split it: $1,250 today to launch under your official domain within 24 hours with your real equipment photos, and the second $1,250 in 30 days after you start taking calls through it. Fair enough?”`,
+“Understood. If $2,500 all at once is tight, we can split it: $1,250 today to launch under your official domain within 24 hours, and the second $1,250 in 30 days. Fair enough?”`,
 
         call2Ru:
-`1) Проверка: спросить, открыл ли ссылку вчера вечером, всё ли точно по услугам и телефону.
-2) Крючок фото: предложить скинуть фото их техники (установки силкоатинга, укладчики, катки, готовые объекты) прямо на ${OUTGOING_PRETTY}.
-3) Оффер $2,500 под ключ: свой .com домен, индексация в Google, быстрый хостинг, $0 ежемесячно. Один заказ на асфальтирование заезда или парковки ($3,500–$15,000+) окупает сайт с запасом.
-4) Даунселл 50/50: $1,250 сейчас (запуск за 24 часа) + $1,250 через 30 дней.`,
+`1) Проверка: спросить, открыл ли ссылку на образец страницы, всё ли точно по услугам и телефону.
+2) Крючок фото: предложить скинуть фото их техники и готовых объектов прямо на ${OUTGOING_PRETTY}.
+3) Оффер $2,500 разово без ежемесячных контрактов (домен, Google, хостинг).
+4) Даунселл 50/50: $1,250 сейчас + $1,250 через 30 дней.`,
 
+        // 7 CALL #1 OBJECTIONS (VERBATIM FROM PLAYBOOK PDF, PAGES 1–2)
         objections: [
           {
-            q: "1. «Is this a solicitation? / Are you selling something?»",
-            en: `“No, zero sales pitch and zero cost. We already built a custom mobile showcase for ${biz} featuring your ${lead.rating}-star Google reviews. The preview is 100% free to check out — what's the best cell to text the link for ${ownerOrTheOwner} so he can see it after work tonight?”`,
-            ru: "Категорически запрещено отвечать «Yes»! Чётко говорим: никакого спама, просмотр превью на 100% бесплатный."
+            qRu: "1. «Вы мне что-то продаёте?» — “Are you trying to sell me something?”",
+            qEn: "1. “Are you trying to sell me something?”",
+            en: `“No, I’m not calling to sell you anything. I already put together a sample page for ${biz} and just wanted to send it over for you to check out. Should I email it, or is this number good for texts?”`,
+            noteRu: "Мягко снимаем защиту и возвращаем к выбору канала: Email или SMS."
           },
           {
-            q: "2. «This is a landline / We don't receive text messages»",
-            en: `“Understood on the office landline! The preview is mobile-interactive so ${ownerOrTheOwner} can tap and scroll right from his truck. What's his direct cell number so I can text it over for him to view tonight?”`,
-            ru: "Не сдаёмся на общий info@ — объясняем, что витрина мобильная, и берём прямой сотовый владельца."
+            qRu: "2. Нет на месте / Занят / Офисный номер (Секретарь или владелец)",
+            qEn: "2. Not available / Busy / Office line (Gatekeeper or Owner)",
+            isSplit: true,
+            leftTitleRu: "Если секретарь (Gatekeeper)",
+            leftTitleEn: "If Gatekeeper / Receptionist",
+            leftEn: `“Got it, thanks for letting me know. What’s a good email to send it to so ${ownerOrYouGuys} can take a look?”`,
+            rightTitleRu: "Если владелец (Owner)",
+            rightTitleEn: "If Owner",
+            rightEn: `“Got it, no problem. Should I email it over instead, or is texting easier for you?”`,
+            noteRu: "Секретарю — спокойно забираем email; занятому владельцу — предлагаем выбор между email и SMS."
           },
           {
-            q: "3. «What website? How do you spell it? What number is this?»",
-            en: `“Our platform is Zonus: Z - Zebra, O - Ocean, N - November, U - Uniform, S - Sierra — website is zonus.co (dot-co, not dot-com). And you can text or call me back anytime directly at ${OUTGOING_PRETTY}.”`,
-            ru: "Диктовать по буквам: Zebra-Ocean-November-Uniform-Sierra. Домен именно .co. Наш номер: " + OUTGOING_PRETTY
+            qRu: "3. «Продиктуйте сайт / Что за ссылка?» — “What’s the website / link?”",
+            qEn: "3. “What’s the website / link?”",
+            en: `“It’s ${shortDomain} — spelled Z-O-N-U-S dot C-O (Zebra, Ocean, November, Uniform, Sierra). I’m calling right from this number (${OUTGOING_PRETTY}), so if it’s easier, I can just text it over to you. Is this a good number for texts?”`,
+            noteRu: "Диктуем домен zonus.co по буквам (при необходимости) и предлагаем сразу скинуть ссылку по SMS с этого номера."
           },
           {
-            q: "4. «Where did you get my number / data? Are you local?»",
-            en: `“Right from your public Google Maps listing! We saw your ${lead.rating}-star rating in ${city} and noticed how much local homeowners praise your paving crew. We specialize in building fast mobile showcases specifically for top-rated local asphalt contractors.”`,
-            ru: "Не оправдываемся — источник их открытая карточка Google Maps и высокие оценки в их городе."
+            qRu: "4. «Откуда мой номер?» / «Вы местные?» — “Where did you get my number? / Are you local?”",
+            qEn: "4. “Where did you get my number? / Are you local?”",
+            en: `“I found your number right on your public Google listing. To be upfront, I’m not local to ${city} — I work remotely with contractors across the country. I already put together a quick sample page for ${biz} — should I send the link to your email, or is this number good for texts?”`,
+            noteRu: "Честно и открыто: номер из открытой карточки Google, работаем удалённо с подрядчиками по всей стране."
           },
           {
-            q: "5. «What’s the catch? How much is this going to cost?»",
-            en: `“Zero catch, the preview is 100% free with zero obligation. If you love it and want us to point your official domain, set up hosting, and launch it live with your real rigs, it’s a flat one-time $2,500 with zero monthly fees. If not, you pay nothing. Fair enough?”`,
-            ru: "Честно и твёрдо: превью бесплатно. Запуск под ключ на своём домене — разово $2,500 без абонплаты."
+            qRu: "5. «В чём подвох?» / «Сколько это стоит?» — “What’s the catch? / How much is it?”",
+            qEn: "5. “What’s the catch? / How much is it?”",
+            en: `“No catch at all — it’s just way easier for me to show you an actual sample than to pitch you over the phone. Checking it out doesn’t cost you anything. If you like it and want it live, it’s just a flat one-time fee of $2,500 with no monthly contracts. Should I email the link over, or is this number good for texts?”`,
+            noteRu: "Просмотр бесплатный; если понравится и захочет запустить — разово $2,500 без ежемесячных контрактов."
           },
           {
-            q: "6. «We have plenty of work / Word of mouth only / Have a site»",
-            en: `“Word of mouth is the absolute best reputation, 100%! But when new homeowners or commercial property managers in ${city} search Google on their phones for driveway paving or parking lot sealcoating, a dead link sends them to the next contractor. This isn't for tiny patch jobs — it positions you for the big $4,000 to $15,000 driveways and commercial lots.”`,
-            ru: "Хвалим сарафан и переводим фокус на крупные чеки ($4k–$15k) от новых клиентов и коммерческих парковок из Google."
+            qRu: "6. «Нам хватает работы / Только сарафанное радио» — “We’re busy / Word of mouth only”",
+            qEn: "6. “We’re busy / Word of mouth only”",
+            en: `“Fair enough, word of mouth is always the best kind of business. I had a quick idea for a simple one-page site so people searching your name after a referral have somewhere solid to land. Mind if I send over a quick visual for you to glance at?”`,
+            noteRu: "Поддерживаем сарафан и объясняем: когда ищут по рекомендации в Google, им нужна аккуратная страница."
           },
           {
-            q: "7. «Need to talk to my partner / Just send an email»",
-            en: `“Happy to send an email! What's your best email address? I'll send the details over right now. And feel free to text over photos of your sealcoat rigs, pavers, or crew right to ${OUTGOING_PRETTY} — we'll plug them into your live preview today so your partner can see your actual equipment before you decide!”`,
-            ru: "Берём email (фиксируем статус REQUESTED_EMAIL + заметку) и вовлекаем через отправку реальных фото техники."
+            qRu: "7. «Нужно посоветоваться с партнёром» — “I need to talk to my partner”",
+            qEn: "7. “I need to talk to my partner”",
+            en: `“Of course — what’s the best email to send it to? Or if you’re on a cell and texting is easier, let me know.”
+
+➜ [ПОСЛЕ ТОГО КАК ПРОДИКТУЕТ КОНТАКТ / AFTER GETTING CONTACT]:
+“Got it, sending it over now. I’ll give you guys a couple of days to look it over with your partner and check back in later this week to see what you think.”`,
+            noteRu: "Спокойно берём email или сотовый и даём пару дней посмотреть вместе с партнёром."
           },
         ]
       };
@@ -1232,55 +1290,61 @@ ${OUTGOING_PRETTY}`,
       const copyLbl = lang === "EN" ? "Copy" : "Копировать";
 
       if (activeTab === "CALL1") {
+        const hasOwner = Boolean(lead.owner);
         body.innerHTML = `
-          <div class="secrets-grid">
-            <div class="secret-item">1. ${lang === "EN" ? "Verify their own phone & services" : "Контроль своих данных (проверить телефон и услуги)"}</div>
-            <div class="secret-item">2. ${lang === "EN" ? "Ask for real rig & driveway photos" : "Фото их техники и готовых заездов"}</div>
-            <div class="secret-item">3. ${lang === "EN" ? "100% free preview, zero pressure" : "Превью бесплатно — снятие давления продажи"}</div>
-            <div class="secret-item">4. ${lang === "EN" ? "Hard anchor: 9:30 AM tomorrow callback" : "Жёсткий якорь: короткий созвон завтра в 9:30"}</div>
+          <div class="goal-pill">
+            🎯 ${lang === "EN"
+              ? "<strong>Call #1 Goal:</strong> Calm tone · Short pause after opener · Get permission to send the sample page link (SMS or Email) with zero sales pitch."
+              : "<strong>Цель Call #1:</strong> Спокойный тон · Короткая пауза после первого вопроса · Получить согласие отправить ссылку на образец страницы (SMS или Email) без продаж в лоб."}
           </div>
 
-          <div class="script-block">
-            <div class="script-block-head">
-              <span>👑 ${lang === "EN" ? "1. Direct to Owner Hook (No 'quick call')" : "1. Прямой разговор с владельцем (без 'quick call')"}</span>
-              <button type="button" class="mini-copy-btn" command="--copy" commandfor="scHookEn">${copyLbl}</button>
+          <div class="openers-grid">
+            <div class="opener-card ${hasOwner ? 'recommended' : ''}">
+              <div class="script-block-head" style="color:${hasOwner ? '#6ee7b7' : '#fcd34d'};">
+                <span>${lang === "EN" ? "Variant A · Owner Name Known" : "Вариант A · Известно имя"}</span>
+                <button type="button" class="mini-copy-btn" command="--copy" commandfor="scOpenerA">${copyLbl}</button>
+                <span class="copy-status-bubble" role="status" style="min-height:auto;"></span>
+              </div>
+              <div class="script-en" style="font-weight:800;">${sc.openerALine1}</div>
+              <div class="pause-pill">⏸ ${lang === "EN" ? "pause until 'Yeah'" : "пауза до 'Yeah'"}</div>
+              <div class="script-en">${sc.openerABody}</div>
+              <span id="scOpenerA" class="sr-copy-src">${sc.openerAFull}</span>
+            </div>
+
+            <div class="opener-card ${!hasOwner ? 'recommended' : ''}">
+              <div class="script-block-head" style="color:${!hasOwner ? '#6ee7b7' : '#fcd34d'};">
+                <span>${lang === "EN" ? "Variant B · Company Only" : "Вариант B · Только компания"}</span>
+                <button type="button" class="mini-copy-btn" command="--copy" commandfor="scOpenerB">${copyLbl}</button>
+                <span class="copy-status-bubble" role="status" style="min-height:auto;"></span>
+              </div>
+              <div class="script-en" style="font-weight:800;">${sc.openerBLine1}</div>
+              <div class="pause-pill">⏸ ${lang === "EN" ? "pause until 'Yeah'" : "пауза до 'Yeah'"}</div>
+              <div class="script-en">${sc.openerBBody}</div>
+              <span id="scOpenerB" class="sr-copy-src">${sc.openerBFull}</span>
+            </div>
+          </div>
+
+          <div class="script-block" style="border-color:rgba(16,185,129,0.4);">
+            <div class="script-block-head" style="color:#6ee7b7;">
+              <span>⚡ ${lang === "EN" ? "If they already said their name or company in the greeting" : "Если собеседник сам назвал имя или компанию в приветствии"}</span>
+              <button type="button" class="mini-copy-btn" command="--copy" commandfor="scSelfIntro">${copyLbl}</button>
               <span class="copy-status-bubble" role="status" style="min-height:auto;"></span>
             </div>
-            <div id="scHookEn" class="script-en">${sc.call1HookEn}</div>
-            ${lang === "RU" ? `<div class="script-ru">${sc.call1HookRu}</div>` : ""}
+            <div style="font-size:11.5px;color:#94a3b8;margin-bottom:6px;">
+              ${lang === "EN"
+                ? "Skip the first question and start straight from line 2 (if they said “This is Mike”, address them by name):"
+                : "Первый вопрос пропускается — сразу со второй реплики. Если назвал имя (напр. “This is Mike”), сразу обращаемся по имени:"}
+            </div>
+            <div id="scSelfIntro" class="script-en">${sc.selfIntroScript}</div>
           </div>
 
-          <div class="script-block">
-            <div class="script-block-head">
-              <span>🏢 ${lang === "EN" ? "2. Front Desk / Gatekeeper" : "2. Проход секретаря / офиса"}</span>
-              <button type="button" class="mini-copy-btn" command="--copy" commandfor="scGkEn">${copyLbl}</button>
+          <div class="script-block" style="border-color:rgba(245,158,11,0.45);">
+            <div class="script-block-head" style="color:#fcd34d;">
+              <span>🛡️ ${lang === "EN" ? "If wary before agreeing (“Wait, who are you with?” / “What’s this for?”)" : "Если сразу насторожился (“Wait, who are you with?” / “What’s this for?”)"}</span>
+              <button type="button" class="mini-copy-btn" command="--copy" commandfor="scWary">${copyLbl}</button>
               <span class="copy-status-bubble" role="status" style="min-height:auto;"></span>
             </div>
-            <div id="scGkEn" class="script-en">${sc.gatekeeperEn}</div>
-            ${lang === "RU" ? `<div class="script-ru">${sc.gatekeeperRu}</div>` : ""}
-          </div>
-
-          <div class="script-block">
-            <div class="script-block-head">
-              <span>📱 ${lang === "EN" ? "3. Landline-to-Mobile Bridge" : "3. Мост со стационарного на сотовый"}</span>
-            </div>
-            <div class="script-en">${sc.landlineEn}</div>
-            ${lang === "RU" ? `<div class="script-ru">${sc.landlineRu}</div>` : ""}
-          </div>
-
-          <div class="script-block">
-            <div class="script-block-head">
-              <span>🛡️ ${lang === "EN" ? "4. 'Not Interested' Recovery" : "4. Перелом «Not Interested»"}</span>
-            </div>
-            <div class="script-en">${sc.notIntEn}</div>
-            ${lang === "RU" ? `<div class="script-ru">${sc.notIntRu}</div>` : ""}
-          </div>
-
-          <div class="script-block">
-            <div class="script-block-head">
-              <span>⏰ ${lang === "EN" ? "5. Locking 9:30 AM & 15-Sec Voicemail" : "5. Фиксация 9:30 AM и автоответчик (15 сек)"}</span>
-            </div>
-            <div class="script-en">${sc.exitVmEn}</div>
+            <div id="scWary" class="script-en">${sc.waryScript}</div>
           </div>
         `;
       } else if (activeTab === "SMS") {
@@ -1337,13 +1401,24 @@ ${OUTGOING_PRETTY}`,
       } else {
         body.innerHTML = sc.objections.map((o, i) => `
           <button type="button" class="obj-btn ${openObjIdx === i ? 'open' : ''}" data-obj="${i}">
-            <span>${o.q}</span>
+            <span>${lang === "EN" ? o.qEn : o.qRu}</span>
             <span>${openObjIdx === i ? '−' : '+'}</span>
           </button>
           ${openObjIdx === i ? `
             <div class="obj-body">
-              <div class="script-en">${o.en}</div>
-              ${lang === "RU" ? `<div class="script-ru">${o.ru}</div>` : ""}
+              ${o.isSplit ? `
+                <div class="sub-split-grid">
+                  <div class="sub-split-card">
+                    <div style="font-size:11px;font-weight:800;color:#fcd34d;margin-bottom:5px;">${lang === "EN" ? o.leftTitleEn : o.leftTitleRu}</div>
+                    <div class="script-en">${o.leftEn}</div>
+                  </div>
+                  <div class="sub-split-card">
+                    <div style="font-size:11px;font-weight:800;color:#6ee7b7;margin-bottom:5px;">${lang === "EN" ? o.rightTitleEn : o.rightTitleRu}</div>
+                    <div class="script-en">${o.rightEn}</div>
+                  </div>
+                </div>
+              ` : `<div class="script-en">${o.en}</div>`}
+              ${lang === "RU" && o.noteRu ? `<div class="script-ru">${o.noteRu}</div>` : ""}
             </div>
           ` : ""}
         `).join("");
@@ -1382,8 +1457,8 @@ ${OUTGOING_PRETTY}`,
         ? '🚫 NEVER say: <code>Who I’m talking with?</code> / <code>Who am I talking to?</code> / <code>quick call</code> / <code>Awesome!</code>'
         : '🚫 ЗАПРЕЩЕНО говорить: <code>Who I’m talking with?</code> / <code>Who am I talking to?</code> / <code>quick call</code> / <code>Awesome!</code>';
       document.getElementById("tabooAltText").textContent = isEn
-        ? '✅ Say instead: “Hi! Is [Owner / the owner] around, or is he out on a paving job right now?” · Never answer “Yes” to “Is this a solicitation?”'
-        : '✅ Вместо этого: «Hi! Is [Owner / the owner] around, or is he out on a paving job right now?» · На «Is this a solicitation?» НИКОГДА не отвечать «Yes»!';
+        ? '✅ Say instead: “Hey [Name]?” or “Hey, is this [Company]?” · Never answer “Yes” to “Are you trying to sell me something?”'
+        : '✅ Вместо этого: «Hey [Name]?» или «Hey, is this [Company]?» · На «Are you trying to sell me something?» отвечаем: «No, I’m not calling to sell you anything.»';
 
       document.querySelectorAll(".outcome-btn .ob-label, .outcome-btn .ob-sub").forEach((el) => {
         el.textContent = isEn ? el.dataset.en : el.dataset.ru;

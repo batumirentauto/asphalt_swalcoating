@@ -56,7 +56,7 @@ OUTCOME_LABELS = {
 }
 
 MANAGER_LABELS = {
-    "anna": "Анна (Asphalt • 50 лидов)",
+    "daria": "Дарья (Asphalt • 50 лидов)",
     "ainura": "Айнура (Asphalt • 50 лидов)",
     "natalia": "Наталья (Asphalt • 50 лидов)",
 }
@@ -711,7 +711,9 @@ async def handle_dialer_index(request: web.Request) -> web.Response:
 
 async def handle_dialer_manager(request: web.Request) -> web.Response:
     mgr = (request.match_info.get("manager") or "").strip().lower()
-    if mgr not in ("anna", "ainura", "natalia"):
+    if mgr == "anna":
+        raise web.HTTPFound("/daria")
+    if mgr not in ("daria", "ainura", "natalia"):
         raise web.HTTPNotFound()
     target = SITE_DIALERS_DIR / f"{mgr}.html"
     if not target.is_file():
@@ -721,7 +723,9 @@ async def handle_dialer_manager(request: web.Request) -> web.Response:
 
 async def handle_contractor_page(request: web.Request) -> web.Response:
     slug = (request.match_info.get("slug") or "").strip().lower()
-    if slug in ("anna", "ainura", "natalia"):
+    if slug == "anna":
+        raise web.HTTPFound("/daria")
+    if slug in ("daria", "ainura", "natalia"):
         target = SITE_DIALERS_DIR / f"{slug}.html"
         if target.is_file():
             return web.FileResponse(target, headers={"Cache-Control": "no-cache"})

@@ -1498,7 +1498,7 @@ def render_contractor_page(lead: Dict[str, Any], is_ru: bool = False) -> str:
 
 def render_directory_page(leads: List[Dict[str, Any]]) -> str:
     rows_html = []
-    mgr_labels = {"anna": "Анна", "ainura": "Айнура", "natalia": "Наталья"}
+    mgr_labels = {"daria": "Дарья", "ainura": "Айнура", "natalia": "Наталья"}
     for l in leads:
         mgr = l.get("assignedManager", "")
         rows_html.append(f"""
@@ -1558,7 +1558,7 @@ def render_directory_page(leads: List[Dict[str, Any]]) -> str:
     <p class="sub">EN-версии без переключателя языков · RU-версии для проверки · 3 звонилки по 50 контактов (исходящий Zadarma: +1 585-438-0111)</p>
 
     <div class="dialers">
-      <a class="dialer-link" href="/anna"><span>👩‍💼 Звонилка: Анна</span><span class="dialer-badge">50 лидов →</span></a>
+      <a class="dialer-link" href="/daria"><span>👩‍💼 Звонилка: Дарья</span><span class="dialer-badge">50 лидов →</span></a>
       <a class="dialer-link" href="/ainura"><span>👩‍💼 Звонилка: Айнура</span><span class="dialer-badge">50 лидов →</span></a>
       <a class="dialer-link" href="/natalia"><span>👩‍💼 Звонилка: Наталья</span><span class="dialer-badge">50 лидов →</span></a>
     </div>
@@ -1566,7 +1566,7 @@ def render_directory_page(leads: List[Dict[str, Any]]) -> str:
     <div class="controls">
       <input id="q" class="search-in" type="search" placeholder="Поиск по названию, городу, штату...">
       <button type="button" class="filter-btn active" data-mgr="all">Все (150)</button>
-      <button type="button" class="filter-btn" data-mgr="anna">Анна (50)</button>
+      <button type="button" class="filter-btn" data-mgr="daria">Дарья (50)</button>
       <button type="button" class="filter-btn" data-mgr="ainura">Айнура (50)</button>
       <button type="button" class="filter-btn" data-mgr="natalia">Наталья (50)</button>
     </div>
