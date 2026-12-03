@@ -15,6 +15,7 @@ Strict Rules Maintained:
 - Zero fabricated facts or generic clichés
 """
 
+import hashlib
 import html
 import json
 from pathlib import Path
@@ -1423,29 +1424,20 @@ def render_proto_page(lead: Dict[str, Any], is_ru: bool = False) -> str:
             else f"Residential driveways and paved surfaces restored cleanly by a local {lead['city'] or lead['state']} crew."
         )
 
-    # At-a-glance scope strip for Hero Left (zero overlap with Dossier Card on right)
-    scope_strip_html = "\n".join(
-        f'<span class="p-scope-item"><span class="p-scope-num">{i:02d}</span><span>{esc(s["titleRu"] if is_ru else s["titleEn"])}</span></span>'
-        for i, s in enumerate(lead["services"][:4], start=1)
-    )
-
     # Strict Review & Quote Deduplication across Hero, Standards, and Reviews:
     # - Featured Spotlight in #reviews gets the #1 photo-backed review.
     # - Hero Dossier gets a DIFFERENT review (preferring a text-only review so no quote repeats!).
     all_revs = lead.get("reviews") or []
     photo_revs = [r for r in all_revs if r.get("photos")]
     text_only_revs = [r for r in all_revs if not r.get("photos")]
-
     featured_rev = photo_revs[0] if photo_revs else (all_revs[0] if all_revs else None)
+
     hero_rev = (
         text_only_revs[0]
         if text_only_revs
         else (all_revs[1] if len(all_revs) > 1 else featured_rev)
     )
-    top_quote = (
-        f"{hero_rev['summaryRu']} — «{hero_rev['text'][:175]}…»" if (is_ru and hero_rev)
-        else (f"“{hero_rev['text']}”" if hero_rev else "")
-    )
+    top_quote = f"“{hero_rev['text']}”" if hero_rev else ""
 
     # Band 2: Numbered Architectural Services Ledger (ZERO boxed cards, ZERO internal meta-copy!)
     svc_rows = []
@@ -1553,7 +1545,6 @@ def render_proto_page(lead: Dict[str, Any], is_ru: bool = False) -> str:
                 </button>
                 """)
             spot_photos_html = f'<div class="spot-photos">{"".join(p_btns)}</div>'
-        ru_note = f'<div class="rev-ru-pill" style="margin-block-start:10px;">{esc(featured_rev["summaryRu"])}</div>' if is_ru else ""
         spotlight_html = f"""
         <article class="rev-spotlight">
           <div>
@@ -1561,7 +1552,6 @@ def render_proto_page(lead: Dict[str, Any], is_ru: bool = False) -> str:
               {render_stars_svg(featured_rev['rating'], 17)}
               <span class="rev-date">{esc(featured_rev['date'])}</span>
             </div>
-            {ru_note}
             <p class="spot-quote">“{esc(featured_rev['text'])}”</p>
             <div class="rev-author">— {esc(featured_rev['author'])}</div>
           </div>
@@ -1571,7 +1561,6 @@ def render_proto_page(lead: Dict[str, Any], is_ru: bool = False) -> str:
 
     other_cards = []
     for r in other_revs:
-        ru_pill = f'<div class="rev-ru-pill">{esc(r["summaryRu"])}</div>' if is_ru else ""
         photos_strip = ""
         if r.get("photos"):
             btns = []
@@ -1595,7 +1584,6 @@ def render_proto_page(lead: Dict[str, Any], is_ru: bool = False) -> str:
             <span class="rev-date">{esc(r['date'])}</span>
           </div>
           <div class="rev-body-col">
-            {ru_pill}
             <p class="rev-text">“{esc(r['text'])}”</p>
             {photos_strip}
           </div>
@@ -1606,6 +1594,8 @@ def render_proto_page(lead: Dict[str, Any], is_ru: bool = False) -> str:
         </article>
         """)
 
+    css_v = hashlib.md5(PROTOTYPE_CSS.encode("utf-8")).hexdigest()[:8]
+    js_v = hashlib.md5(PROTOTYPE_JS.encode("utf-8")).hexdigest()[:8]
     page_title = f"{lead['name']} — {headline}"
     return f"""<!doctype html>
 <html lang="{'ru' if is_ru else 'en'}">
@@ -1614,7 +1604,7 @@ def render_proto_page(lead: Dict[str, Any], is_ru: bool = False) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(page_title)}</title>
   <meta name="description" content="{esc(subhead)}">
-  <link rel="stylesheet" href="/assets/prototype.css">
+  <link rel="stylesheet" href="/assets/prototype.css?v={css_v}">
 </head>
 <body data-page-lang="{'ru' if is_ru else 'en'}">
   {ru_bar}
@@ -1672,10 +1662,6 @@ def render_proto_page(lead: Dict[str, Any], is_ru: bool = False) -> str:
                 <span>{'Позвонить: ' if is_ru else 'Call '}{esc(lead['phone'])}</span>
               </a>
               <a href="#calculator" class="p-btn-ghost">{'Рассчитать бюджет →' if is_ru else 'Ballpark Calculator →'}</a>
-            </div>
-
-            <div class="p-scope-strip" aria-label="{'Основные направления' if is_ru else 'Core services'}">
-              {scope_strip_html}
             </div>
           </div>
 
@@ -1865,7 +1851,7 @@ def render_proto_page(lead: Dict[str, Any], is_ru: bool = False) -> str:
     </div>
   </dialog>
 
-  <script src="/assets/prototype.js" defer></script>
+  <script src="/assets/prototype.js?v={js_v}" defer></script>
 </body>
 </html>
 """
