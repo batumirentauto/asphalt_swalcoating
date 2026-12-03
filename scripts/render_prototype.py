@@ -443,36 +443,27 @@ button { font-family: inherit; }
   .p-btn-amber, .p-btn-ghost { inline-size: 100%; }
 }
 
-/* Architectural hairline metric bar + bottom scroll strip */
-.p-metrics-strip {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  padding-block-start: 18px;
-  border-block-start: 1px solid rgba(255, 255, 255, 0.15);
-}
-@media (max-width: 480px) {
-  .p-metrics-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-.p-metric {
-  min-inline-size: 0;
+/* Clean At-a-Glance Scope Strip in Hero Left (zero metric duplication with Dossier card!) */
+.p-scope-strip {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.p-metric-val {
-  font-size: 21px;
-  font-weight: 900;
-  color: #ffffff;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.p-metric-lbl {
-  font-size: 12px;
-  color: #94a3b8;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding-block-start: 16px;
+  border-block-start: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 13px;
   font-weight: 600;
+  color: #cbd5e1;
+}
+.p-scope-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.p-scope-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  font-weight: 900;
+  color: var(--amber);
 }
 .p-hero-foot {
   display: none;
@@ -481,11 +472,11 @@ button { font-family: inherit; }
   .p-hero-foot {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     gap: 16px;
-    padding-block-start: 22px;
-    margin-block-start: 18px;
-    border-block-start: 1px solid rgba(255, 255, 255, 0.1);
+    padding-block-start: 18px;
+    margin-block-start: 16px;
+    border-block-start: 1px solid rgba(255, 255, 255, 0.09);
     font-size: 12.5px;
     color: #94a3b8;
   }
@@ -1415,27 +1406,56 @@ def render_proto_page(lead: Dict[str, Any], is_ru: bool = False) -> str:
         """
 
     headline = lead["offer"]["headlineRu"] if is_ru else lead["offer"]["headlineEn"]
-    subhead = lead["offer"]["subRu"] if is_ru else lead["offer"]["subEn"]
-    hero_facts = lead["advantages"]["ru"][:3] if is_ru else lead["advantages"]["en"][:3]
-    hero_facts_html = "\n".join(
-        f'<li><span class="p-hero-tick" aria-hidden="true">▸</span><span>{esc(f)}</span></li>'
-        for f in hero_facts
+
+    # Concise, non-repetitive Hero subheadline (no rating/review count/Matt/edges repetition!)
+    svc_keys = {s["key"] for s in lead["services"]}
+    has_comm = "parking_lots" in svc_keys
+    if is_ru:
+        subhead = (
+            f"Асфальтовые заезды и коммерческие парковки под ключ от местной бригады в {loc}."
+            if has_comm
+            else f"Обслуживание и восстановление асфальтовых подъездных путей от местной бригады в {loc}."
+        )
+    else:
+        subhead = (
+            f"Residential driveways, walkways, and commercial parking lots handled directly by a local {lead['city'] or lead['state']} crew."
+            if has_comm
+            else f"Residential driveways and paved surfaces restored cleanly by a local {lead['city'] or lead['state']} crew."
+        )
+
+    # At-a-glance scope strip for Hero Left (zero overlap with Dossier Card on right)
+    scope_strip_html = "\n".join(
+        f'<span class="p-scope-item"><span class="p-scope-num">{i:02d}</span><span>{esc(s["titleRu"] if is_ru else s["titleEn"])}</span></span>'
+        for i, s in enumerate(lead["services"][:4], start=1)
     )
 
-    top_rev = lead["reviews"][0] if lead["reviews"] else None
+    # Strict Review & Quote Deduplication across Hero, Standards, and Reviews:
+    # - Featured Spotlight in #reviews gets the #1 photo-backed review.
+    # - Hero Dossier gets a DIFFERENT review (preferring a text-only review so no quote repeats!).
+    all_revs = lead.get("reviews") or []
+    photo_revs = [r for r in all_revs if r.get("photos")]
+    text_only_revs = [r for r in all_revs if not r.get("photos")]
+
+    featured_rev = photo_revs[0] if photo_revs else (all_revs[0] if all_revs else None)
+    hero_rev = (
+        text_only_revs[0]
+        if text_only_revs
+        else (all_revs[1] if len(all_revs) > 1 else featured_rev)
+    )
     top_quote = (
-        f"{top_rev['summaryRu']} — «{top_rev['text'][:180]}…»" if (is_ru and top_rev)
-        else (f"“{top_rev['text']}”" if top_rev else "")
+        f"{hero_rev['summaryRu']} — «{hero_rev['text'][:175]}…»" if (is_ru and hero_rev)
+        else (f"“{hero_rev['text']}”" if hero_rev else "")
     )
 
-    # Band 2: Numbered Architectural Services Ledger (ZERO boxed cards)
+    # Band 2: Numbered Architectural Services Ledger (ZERO boxed cards, ZERO repetitive CTA links per row)
     svc_rows = []
     for idx, s in enumerate(lead["services"], start=1):
         ev = (
-            f"Отзыв: {s['evidenceAuthor']}" if (is_ru and s.get("evidenceAuthor"))
-            else (f"Verified by {s['evidenceAuthor']}" if (not is_ru and s.get("evidenceAuthor"))
-                  else ("Google Maps" if is_ru else "Google Maps Profile"))
+            f"Подтверждено отзывом: {s['evidenceAuthor']}" if (is_ru and s.get("evidenceAuthor"))
+            else (f"Mentioned in review by {s['evidenceAuthor']}" if (not is_ru and s.get("evidenceAuthor"))
+                  else "")
         )
+        foot_html = f'<div class="ledger-foot"><span>{esc(ev)}</span></div>' if ev else ""
         svc_rows.append(f"""
         <div class="ledger-row">
           <div class="ledger-num">{idx:02d}</div>
@@ -1445,10 +1465,7 @@ def render_proto_page(lead: Dict[str, Any], is_ru: bool = False) -> str:
               <span class="ledger-spec">{esc(s['specRu'] if is_ru else s['specEn'])}</span>
             </div>
             <p class="ledger-desc">{esc(s['descRu'] if is_ru else s['descEn'])}</p>
-            <div class="ledger-foot">
-              <span>{esc(ev)}</span>
-              <a href="tel:{esc(lead['phoneE164'])}">{'Узнать стоимость →' if is_ru else 'Request quote →'}</a>
-            </div>
+            {foot_html}
           </div>
         </div>
         """)
@@ -1475,10 +1492,10 @@ def render_proto_page(lead: Dict[str, Any], is_ru: bool = False) -> str:
           <div class="wrap">
             <div class="eq-head-row">
               <div>
-                <span class="eyebrow-amber">{'Техническое оснащение' if is_ru else 'Equipment Specification Sheet'}</span>
-                <h2 class="h2-light">{'Оборудование и технология работ' if is_ru else 'Commercial Equipment & Field Methods'}</h2>
+                <span class="eyebrow-amber">{'Техническое оснащение' if is_ru else 'Equipment & Application'}</span>
+                <h2 class="h2-light">{'Чем и как работает бригада' if is_ru else 'Tools & Field Methods'}</h2>
               </div>
-              <span class="eq-tag-note">{'Спецификация по профилю ' + esc(lead['name']) if is_ru else 'Verified Fleet Scope · ' + esc(loc)}</span>
+              <span class="eq-tag-note">{'Без стоковых фото — только спецификация' if is_ru else 'Field Method Specification'}</span>
             </div>
             <div class="spec-matrix">
               {''.join(eq_rows)}
@@ -1487,13 +1504,16 @@ def render_proto_page(lead: Dict[str, Any], is_ru: bool = False) -> str:
         </section>
         """
 
-    # Band 4: Standards Open Editorial Matrix (NO bordered card boxes)
+    # Band 4: Standards Open Editorial Matrix — STRICT UNIQUE QUOTE RULE (never repeat same reviewer!)
+    used_std_authors = {hero_rev["author"]} if hero_rev else set()
     std_items = []
     for idx, p in enumerate(lead["pains"], start=1):
         q_html = ""
-        if p.get("proofQuote"):
+        p_author = p.get("proofAuthor")
+        if p.get("proofQuote") and p_author and p_author not in used_std_authors:
+            used_std_authors.add(p_author)
             qs = p["proofQuote"][:145] + ("…" if len(p["proofQuote"]) > 145 else "")
-            q_html = f'<blockquote class="std-quote">“{esc(qs)}” — <strong>{esc(p["proofAuthor"])}</strong></blockquote>'
+            q_html = f'<blockquote class="std-quote">“{esc(qs)}” — <strong>{esc(p_author)}</strong></blockquote>'
         std_items.append(f"""
         <article class="std-item">
           <div>
@@ -1508,11 +1528,11 @@ def render_proto_page(lead: Dict[str, Any], is_ru: bool = False) -> str:
         </article>
         """)
 
-    # Band 6: Featured Photo Review Spotlight + Balanced Subgrid Remaining Reviews (zero orphan cards)
-    revs = lead.get("reviews") or []
-    featured_rev = revs[0] if revs else None
-    raw_other = revs[1:] if len(revs) > 1 else []
-    # Keep symmetrical row counts: 4 (2x2), 3 (3-col), or 2 (2-col)
+    # Band 6: Featured Photo Review Spotlight + Balanced Subgrid Remaining Reviews (exclude hero_rev duplicate!)
+    raw_other = [
+        r for r in all_revs
+        if r is not featured_rev and (r is not hero_rev or len(all_revs) <= 4)
+    ]
     if len(raw_other) >= 4:
         other_revs = raw_other[:4]
         rev_grid_cls = "rev-grid"
@@ -1616,7 +1636,7 @@ def render_proto_page(lead: Dict[str, Any], is_ru: bool = False) -> str:
         </span>
         <span class="p-brand-meta">
           <span class="p-brand-name">{esc(lead['name'])}</span>
-          <span class="p-brand-loc">{esc(loc)} · {lead['rating']:.1f}★ ({lead['reviewCount']})</span>
+          <span class="p-brand-loc">{esc(loc)}</span>
         </span>
       </a>
 
@@ -1649,37 +1669,22 @@ def render_proto_page(lead: Dict[str, Any], is_ru: bool = False) -> str:
           <div class="p-hero-left">
             <div class="p-kicker-row">
               <span class="p-kicker-bar" aria-hidden="true"></span>
-              <span>{esc(loc)} · {esc(lead['name'])}</span>
+              <span>{esc(loc)}</span>
             </div>
 
             <h1 class="p-hero-h1">{esc(headline)}</h1>
             <p class="p-hero-sub">{esc(subhead)}</p>
-
-            <ul class="p-hero-proof-list">
-              {hero_facts_html}
-            </ul>
 
             <div class="p-hero-ctas">
               <a href="tel:{esc(lead['phoneE164'])}" class="p-btn-amber">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
                 <span>{'Позвонить: ' if is_ru else 'Call '}{esc(lead['phone'])}</span>
               </a>
-              <a href="#calculator" class="p-btn-ghost">{'Рассчитать смету →' if is_ru else 'Quick Project Estimate →'}</a>
+              <a href="#calculator" class="p-btn-ghost">{'Рассчитать бюджет →' if is_ru else 'Ballpark Calculator →'}</a>
             </div>
 
-            <div class="p-metrics-strip">
-              <div class="p-metric">
-                <span class="p-metric-val">{lead['rating']:.1f}★</span>
-                <span class="p-metric-lbl">{'Рейтинг Google' if is_ru else 'Google Rating'}</span>
-              </div>
-              <div class="p-metric">
-                <span class="p-metric-val">{lead['reviewCount']}</span>
-                <span class="p-metric-lbl">{'Отзывов клиентов' if is_ru else 'Verified Reviews'}</span>
-              </div>
-              <div class="p-metric">
-                <span class="p-metric-val">{esc(lead['ownerName']) if lead.get('ownerName') else esc(lead['city'])}</span>
-                <span class="p-metric-lbl">{'Бригадир / контроль' if (is_ru and lead.get('ownerName')) else ('Crew Lead' if lead.get('ownerName') else ('Город работы' if is_ru else 'Local Crew'))}</span>
-              </div>
+            <div class="p-scope-strip" aria-label="{'Основные направления' if is_ru else 'Core services'}">
+              {scope_strip_html}
             </div>
           </div>
 
@@ -1689,33 +1694,29 @@ def render_proto_page(lead: Dict[str, Any], is_ru: bool = False) -> str:
                 <span class="p-dossier-score">{lead['rating']:.1f}</span>
                 <div>
                   {render_stars_svg(lead['rating'], 17)}
-                  <div class="p-dossier-cnt">{lead['reviewCount']} {'подтверждённых отзывов' if is_ru else 'verified Google reviews'}</div>
+                  <div class="p-dossier-cnt">{lead['reviewCount']} {'отзывов Google' if is_ru else 'Google reviews'}</div>
                 </div>
               </div>
               <span class="p-verified-stamp">{'✓ Google Maps' if is_ru else '✓ Google Verified'}</span>
             </div>
 
             <blockquote class="p-dossier-quote">{esc(top_quote)}</blockquote>
-            <div class="p-dossier-author">— {esc(top_rev['author']) if top_rev else ''} · {'Отзыв Google' if is_ru else 'Verified Google Review'}</div>
+            <div class="p-dossier-author">— {esc(hero_rev['author']) if hero_rev else ''}</div>
 
             <div class="p-dossier-rows">
               {f'<div class="p-dossier-row"><span class="p-dossier-k">{"Бригадир" if is_ru else "Crew Lead"}</span><span class="p-dossier-v">{esc(lead["ownerName"])}</span></div>' if lead.get("ownerName") else ''}
               <div class="p-dossier-row">
-                <span class="p-dossier-k">{'Прямой телефон' if is_ru else 'Direct Line'}</span>
-                <span class="p-dossier-v"><a href="tel:{esc(lead['phoneE164'])}">{esc(lead['phone'])}</a></span>
-              </div>
-              <div class="p-dossier-row">
-                <span class="p-dossier-k">{'Локация' if is_ru else 'Location'}</span>
+                <span class="p-dossier-k">{'Адрес' if is_ru else 'Service Area'}</span>
                 <span class="p-dossier-v">{esc(lead['address'])}</span>
               </div>
+              {f'<div class="p-dossier-row"><span class="p-dossier-k">Google Maps</span><span class="p-dossier-v"><a href="{esc(lead["mapsUrl"])}" target="_blank" rel="noopener noreferrer">{"Открыть профиль ↗" if is_ru else "Open Profile ↗"}</a></span></div>' if lead.get("mapsUrl") else ''}
             </div>
           </aside>
         </div>
       </div>
 
       <div class="wrap p-hero-foot">
-        <span>{'Прямой номер подрядчика из Google Maps' if is_ru else 'Direct local contractor contact verified from Google Maps'}{f' · <a href="{esc(lead["mapsUrl"])}" target="_blank" rel="noopener noreferrer">{"Открыть профиль Google Maps ↗" if is_ru else "View Google Maps Profile ↗"}</a>' if lead.get("mapsUrl") else ''}</span>
-        <a href="#services">{'Услуги, техника и реальные отзывы ↓' if is_ru else 'Explore Services, Equipment & Reviews ↓'}</a>
+        <a href="#services">{'Услуги, техника, стандарты и фото объектов ↓' if is_ru else 'Scroll for Services, Equipment & Jobsite Photos ↓'}</a>
       </div>
     </section>
 
@@ -1723,10 +1724,10 @@ def render_proto_page(lead: Dict[str, Any], is_ru: bool = False) -> str:
     <section id="services" class="band-services">
       <div class="wrap split-ledger">
         <div class="ledger-sticky">
-          <span class="eyebrow-dark">{'Направления работ' if is_ru else 'Verified Service Scope'}</span>
-          <h2 class="h2-dark">{'Какие работы выполняет ' + esc(lead['name']) if is_ru else 'What ' + esc(lead['name']) + ' Handles in ' + esc(loc)}</h2>
-          <p class="lead-dark">{'Список составлен строго по карточке Google Maps и выполненным заказам из отзывов клиентов — ничего лишнего.' if is_ru else 'Every service listed here is confirmed directly from Google Maps details and completed local customer jobs.'}</p>
-          <a href="tel:{esc(lead['phoneE164'])}" class="btn-ink">{'Обсудить ваш объект: ' if is_ru else 'Call Direct: '}{esc(lead['phone'])}</a>
+          <span class="eyebrow-dark">{'Направления работ' if is_ru else 'Service Scope'}</span>
+          <h2 class="h2-dark">{'Какие работы выполняем' if is_ru else 'What We Handle'}</h2>
+          <p class="lead-dark">{'Только подтверждённые направления по реальным объектам в ' + esc(loc) + '.' if is_ru else 'Core asphalt maintenance and restoration work completed for properties across ' + esc(loc) + '.'}</p>
+          <a href="tel:{esc(lead['phoneE164'])}" class="btn-ink">{'Обсудить ваш объект →' if is_ru else 'Discuss Your Job →'}</a>
         </div>
 
         <div class="ledger-list">
@@ -1742,9 +1743,8 @@ def render_proto_page(lead: Dict[str, Any], is_ru: bool = False) -> str:
     <section id="standards" class="band-standards">
       <div class="wrap">
         <div class="std-header">
-          <span class="eyebrow-dark">{'Стандарты работы' if is_ru else 'Verified Work Standards'}</span>
-          <h2 class="h2-dark">{'За что клиенты выбирают ' + esc(lead['name']) if is_ru else 'Four Standards Customers Verify About ' + esc(lead['name'])}</h2>
-          <p class="lead-dark" style="margin-block-end:0;">{'Подготовка покрытия, чистые кромки, честная предварительная смета и точные сроки — подтверждено реальными отзывами.' if is_ru else 'Clean borders, upfront written pricing, punctual scheduling, and thorough prep — backed directly by client quotes.'}</p>
+          <span class="eyebrow-dark">{'Стандарты работы' if is_ru else 'Work Standards'}</span>
+          <h2 class="h2-dark">{'Как организована работа на участке' if is_ru else 'How Every Job Is Handled'}</h2>
         </div>
 
         <div class="std-matrix">
@@ -1817,10 +1817,10 @@ def render_proto_page(lead: Dict[str, Any], is_ru: bool = False) -> str:
       <div class="wrap">
         <div class="rev-head-flex">
           <div>
-            <span class="eyebrow-dark">{'Проверенные отзывы' if is_ru else 'Verified Customer Reviews'}</span>
-            <h2 class="h2-dark">{'Отзывы о ' + esc(lead['name']) + f" ({lead['rating']:.1f}★)" if is_ru else 'Customer Feedback for ' + esc(lead['name']) + f" ({lead['rating']:.1f}★)"}</h2>
+            <span class="eyebrow-dark">{'Отзывы и фото объектов' if is_ru else 'Reviews & Jobsite Photos'}</span>
+            <h2 class="h2-dark">{'Реальные выполненные работы' if is_ru else 'Customer Stories & Completed Jobs'}</h2>
           </div>
-          {f'<a href="{esc(lead["mapsUrl"])}" target="_blank" rel="noopener noreferrer" class="btn-ink">{"Все отзывы в Google Maps ↗" if is_ru else "View All on Google Maps ↗"}</a>' if lead.get("mapsUrl") else ''}
+          {f'<a href="{esc(lead["mapsUrl"])}" target="_blank" rel="noopener noreferrer" class="btn-ink">{"Все отзывы в Google Maps ↗" if is_ru else "All Reviews on Google Maps ↗"}</a>' if lead.get("mapsUrl") else ''}
         </div>
 
         {spotlight_html}
@@ -1836,18 +1836,15 @@ def render_proto_page(lead: Dict[str, Any], is_ru: bool = False) -> str:
       <div class="wrap">
         <div class="contact-banner">
           <div>
-            <span class="eyebrow-amber">{'Прямой контакт подрядчика' if is_ru else 'Direct Contractor Line'}</span>
-            <h2 class="h2-light">{'Готовы обсудить ваш заезд или парковку в ' + esc(loc) + '?' if is_ru else 'Ready for a Written Estimate in ' + esc(loc) + '?'}</h2>
+            <span class="eyebrow-amber">{'Замер и расчёт' if is_ru else 'On-Site Estimate'}</span>
+            <h2 class="h2-light">{'Запланировать осмотр участка' if is_ru else 'Schedule an On-Site Measurement'}</h2>
             <a href="tel:{esc(lead['phoneE164'])}" class="big-phone-link">{esc(lead['phone'])}</a>
-            <p style="margin:0;color:#94a3b8;font-size:14px;">{'Позвоните напрямую в бригаду для согласования замера и точной сметы.' if is_ru else 'Call directly to check weather windows and schedule an on-site written estimate.'}</p>
           </div>
 
           <div class="contact-box">
-            <div style="font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#fcd34d;">{'Карточка Google Maps' if is_ru else 'Verified Google Maps Details'}</div>
             <div style="font-size:18px;font-weight:900;color:#ffffff;">{esc(lead['name'])}</div>
             <div>📍 {esc(lead['address'])}</div>
-            <div>★ {lead['rating']:.1f} ({lead['reviewCount']} {'отзывов Google' if is_ru else 'Google reviews'})</div>
-            {f'<a href="{esc(lead["mapsUrl"])}" target="_blank" rel="noopener noreferrer" style="color:#fcd34d;font-weight:800;margin-block-start:4px;">{"Открыть в Google Maps ↗" if is_ru else "Open Google Maps Listing ↗"}</a>' if lead.get("mapsUrl") else ''}
+            {f'<a href="{esc(lead["mapsUrl"])}" target="_blank" rel="noopener noreferrer" style="color:#fcd34d;font-weight:800;margin-block-start:4px;">{"Открыть в Google Maps ↗" if is_ru else "Open Google Maps ↗"}</a>' if lead.get("mapsUrl") else ''}
           </div>
         </div>
 
