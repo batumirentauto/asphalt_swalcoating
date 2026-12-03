@@ -1447,15 +1447,9 @@ def render_proto_page(lead: Dict[str, Any], is_ru: bool = False) -> str:
         else (f"“{hero_rev['text']}”" if hero_rev else "")
     )
 
-    # Band 2: Numbered Architectural Services Ledger (ZERO boxed cards, ZERO repetitive CTA links per row)
+    # Band 2: Numbered Architectural Services Ledger (ZERO boxed cards, ZERO internal meta-copy!)
     svc_rows = []
     for idx, s in enumerate(lead["services"], start=1):
-        ev = (
-            f"Подтверждено отзывом: {s['evidenceAuthor']}" if (is_ru and s.get("evidenceAuthor"))
-            else (f"Mentioned in review by {s['evidenceAuthor']}" if (not is_ru and s.get("evidenceAuthor"))
-                  else "")
-        )
-        foot_html = f'<div class="ledger-foot"><span>{esc(ev)}</span></div>' if ev else ""
         svc_rows.append(f"""
         <div class="ledger-row">
           <div class="ledger-num">{idx:02d}</div>
@@ -1465,12 +1459,11 @@ def render_proto_page(lead: Dict[str, Any], is_ru: bool = False) -> str:
               <span class="ledger-spec">{esc(s['specRu'] if is_ru else s['specEn'])}</span>
             </div>
             <p class="ledger-desc">{esc(s['descRu'] if is_ru else s['descEn'])}</p>
-            {foot_html}
           </div>
         </div>
         """)
 
-    # Band 3: Equipment Blueprint Spec Matrix (STRICTLY NO PHOTOS)
+    # Band 3: Equipment Blueprint Spec Matrix (STRICTLY NO PHOTOS, ZERO meta-copy!)
     eq_section = ""
     if has_equipment:
         eq_rows = []
@@ -1480,7 +1473,7 @@ def render_proto_page(lead: Dict[str, Any], is_ru: bool = False) -> str:
             eq_rows.append(f"""
             <div class="spec-row">
               <div>
-                <div class="spec-code">SPEC-{idx:02d} · {esc(eq['badgeRu'] if is_ru else eq['badgeEn']).upper()}</div>
+                <div class="spec-code">0{idx} · {esc(eq['badgeRu'] if is_ru else eq['badgeEn']).upper()}</div>
                 <h3 class="spec-title">{esc(eq['titleRu'] if is_ru else eq['titleEn'])}</h3>
               </div>
               <p class="spec-desc">{esc(eq['descRu'] if is_ru else eq['descEn'])}</p>
@@ -1492,10 +1485,9 @@ def render_proto_page(lead: Dict[str, Any], is_ru: bool = False) -> str:
           <div class="wrap">
             <div class="eq-head-row">
               <div>
-                <span class="eyebrow-amber">{'Техническое оснащение' if is_ru else 'Equipment & Application'}</span>
-                <h2 class="h2-light">{'Чем и как работает бригада' if is_ru else 'Tools & Field Methods'}</h2>
+                <span class="eyebrow-amber">{'Техническое оснащение' if is_ru else 'Equipment & Methods'}</span>
+                <h2 class="h2-light">{'Чем и как работает бригада' if is_ru else 'How We Prep & Apply'}</h2>
               </div>
-              <span class="eq-tag-note">{'Без стоковых фото — только спецификация' if is_ru else 'Field Method Specification'}</span>
             </div>
             <div class="spec-matrix">
               {''.join(eq_rows)}
@@ -1567,12 +1559,11 @@ def render_proto_page(lead: Dict[str, Any], is_ru: bool = False) -> str:
           <div>
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
               {render_stars_svg(featured_rev['rating'], 17)}
-              <span class="rev-vbadge">{'✓ Главный отзыв с фото объекта' if is_ru else '✓ Featured Photo-Backed Review'}</span>
               <span class="rev-date">{esc(featured_rev['date'])}</span>
             </div>
             {ru_note}
             <p class="spot-quote">“{esc(featured_rev['text'])}”</p>
-            <div class="rev-author">— {esc(featured_rev['author'])} · {'Google Maps' if is_ru else 'Verified Google Customer'}</div>
+            <div class="rev-author">— {esc(featured_rev['author'])}</div>
           </div>
           {spot_photos_html}
         </article>
@@ -1724,9 +1715,9 @@ def render_proto_page(lead: Dict[str, Any], is_ru: bool = False) -> str:
     <section id="services" class="band-services">
       <div class="wrap split-ledger">
         <div class="ledger-sticky">
-          <span class="eyebrow-dark">{'Направления работ' if is_ru else 'Service Scope'}</span>
+          <span class="eyebrow-dark">{'Услуги' if is_ru else 'Services'}</span>
           <h2 class="h2-dark">{'Какие работы выполняем' if is_ru else 'What We Handle'}</h2>
-          <p class="lead-dark">{'Только подтверждённые направления по реальным объектам в ' + esc(loc) + '.' if is_ru else 'Core asphalt maintenance and restoration work completed for properties across ' + esc(loc) + '.'}</p>
+          <p class="lead-dark">{'Частные подъездные пути, дорожки и коммерческие парковки в ' + esc(loc) + '.' if is_ru else 'Driveways, walkways, and commercial parking lots across ' + esc(loc) + '.'}</p>
           <a href="tel:{esc(lead['phoneE164'])}" class="btn-ink">{'Обсудить ваш объект →' if is_ru else 'Discuss Your Job →'}</a>
         </div>
 
