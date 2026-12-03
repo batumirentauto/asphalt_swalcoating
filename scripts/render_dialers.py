@@ -606,6 +606,131 @@ def render_dialer_html(mgr: dict, leads: list) -> str:
       border-radius: 9px;
       padding: 9px 10px;
     }}
+    /* VISUAL CALL #1 FLOWCHART */
+    .flow-step {{
+      background: #0b111e;
+      border: 1px solid #24334a;
+      border-radius: 13px;
+      padding: 12px;
+      min-width: 0;
+    }}
+    .flow-step.step-1 {{ border-color: rgba(16, 185, 129, 0.52); background: rgba(16, 185, 129, 0.05); }}
+    .flow-step.step-2 {{ border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.04); }}
+    .flow-step.step-3 {{ border-color: rgba(56, 189, 248, 0.48); background: rgba(56, 189, 248, 0.05); }}
+    .flow-step-head {{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }}
+    .flow-step-title {{
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #f8fafc;
+    }}
+    .flow-badge {{
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      color: #090d16;
+      background: #10b981;
+      flex-shrink: 0;
+    }}
+    .step-2 .flow-badge {{ background: #f59e0b; }}
+    .step-3 .flow-badge {{ background: #38bdf8; }}
+    .flow-connector {{
+      display: flex;
+      justify-content: center;
+      margin: 7px 0;
+    }}
+    .flow-connector-pill {{
+      font-size: 11px;
+      font-weight: 800;
+      color: #94a3b8;
+      background: #0f172a;
+      border: 1px solid #263348;
+      border-radius: 999px;
+      padding: 2px 11px;
+    }}
+    .branch-grid {{
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }}
+    @media (max-width: 680px) {{ .branch-grid {{ grid-template-columns: minmax(0, 1fr); }} }}
+    .branch-box {{
+      background: #0b111e;
+      border: 1px solid #1f2d42;
+      border-radius: 10px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 7px;
+      font-size: 12px;
+      min-width: 0;
+    }}
+    .branch-box.b-green {{ border-top: 3px solid #10b981; }}
+    .branch-box.b-amber {{ border-top: 3px solid #f59e0b; }}
+    .branch-box.b-blue  {{ border-top: 3px solid #38bdf8; }}
+    .branch-dest-tag {{
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+      padding: 4px 7px;
+      border-radius: 7px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+    }}
+    .b-blue .branch-dest-tag {{ background: rgba(56, 189, 248, 0.14); color: #7dd3fc; }}
+    .branch-obj-btn {{
+      width: 100%;
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border-radius: 7px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }}
+    .branch-obj-btn:hover {{ background: rgba(245, 158, 11, 0.28); }}
+    .closing-grid {{
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }}
+    @media (max-width: 640px) {{ .closing-grid {{ grid-template-columns: minmax(0, 1fr); }} }}
+    .closing-card {{
+      background: #0b111e;
+      border: 1px solid #1f2d42;
+      border-radius: 11px;
+      padding: 10px 11px;
+      min-width: 0;
+    }}
+    .closing-card.c-same {{ border-left: 3px solid #10b981; }}
+    .closing-card.c-other {{ border-left: 3px solid #38bdf8; }}
+    .self-intro-strip {{
+      margin-top: 9px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px dashed rgba(16, 185, 129, 0.35);
+      font-size: 11.5px;
+      color: #cbd5e1;
+    }}
     .secrets-grid {{
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -809,6 +934,7 @@ def render_dialer_html(mgr: dict, leads: list) -> str:
       </div>
 
       <div class="topbar-right">
+        <a href="/assets/Call1_Script_Playbook_Zonus.pdf" target="_blank" rel="noopener noreferrer" class="btn-ghost" style="border-color:rgba(16,185,129,0.45);color:#6ee7b7;">📄 <span id="lblPdfGuide">PDF-гайд</span></a>
         <button id="openHistoryBtn" type="button" class="btn-ghost">📜 <span id="lblHistoryBtn">Журнал</span> (<span id="histCount">0</span>)</button>
         <div class="lang-toggle" role="group" aria-label="Language switch">
           <button type="button" class="lang-btn active" data-lang="RU">RU</button>
@@ -1215,6 +1341,15 @@ def render_dialer_html(mgr: dict, leads: list) -> str:
 
         waryScript: `“I build custom project pages for contractors — just wanted to show you what I put together for you guys, no pressure.”`,
 
+        // STEP 3: CLOSING PHRASES (EXACTLY FROM USER SCREENSHOT)
+        closeSameMain: `“Got it, sending that right now — it’ll come from this same number.\nTake a look whenever you have a minute, and I'll give you a quick ring tomorrow to see what you think. Works for you?”`,
+        closeOtherMain: `“Got it, sending it over to [that number / your email] right now — it'll come from ${{caller}}.\nTake a look whenever you get a chance, and I'll give you a quick ring tomorrow to get your thoughts. Works for you?”`,
+        closeSignoff: lead.owner
+          ? `“Appreciate it, ${{lead.owner}}. Have a great rest of your day.”`
+          : `“Appreciate it. Have a great rest of your day.”`,
+        closeSameFull: `“Got it, sending that right now — it’ll come from this same number.\nTake a look whenever you have a minute, and I'll give you a quick ring tomorrow to see what you think. Works for you?”\n[пауза до "Yeah" / "Sure"]\n${{lead.owner ? `“Appreciate it, ${{lead.owner}}. Have a great rest of your day.”` : `“Appreciate it. Have a great rest of your day.”`}}`,
+        closeOtherFull: `“Got it, sending it over to [that number / your email] right now — it'll come from ${{caller}}.\nTake a look whenever you get a chance, and I'll give you a quick ring tomorrow to get your thoughts. Works for you?”\n[пауза до "Yeah" / "Sure"]\n${{lead.owner ? `“Appreciate it, ${{lead.owner}}. Have a great rest of your day.”` : `“Appreciate it. Have a great rest of your day.”`}}`,
+
         sms1: `Hey ${{lead.owner || 'there'}}, ${{caller}} here! Here's the sample page I put together for ${{biz}}:`,
         sms2: url,
         sms3: `Take a quick look whenever you have a minute — no pressure. If you'd like to add any photos of your crew or equipment, just reply right to this number (${{OUTGOING_PRETTY}}).`,
@@ -1349,54 +1484,128 @@ ${{OUTGOING_PRETTY}}`,
       if (activeTab === "CALL1") {{
         const hasOwner = Boolean(lead.owner);
         const openerBadge = hasOwner
-          ? (lang === "EN" ? `👑 Opener (Owner: ${{lead.owner}})` : `👑 Начало разговора · Известно имя (${{lead.owner}})`)
-          : (lang === "EN" ? `🏢 Opener (Company Name)` : `🏢 Начало разговора · По названию компании`);
+          ? (lang === "EN" ? `Opener · Owner (${{lead.owner}})` : `Начало разговора · Имя (${{lead.owner}})`)
+          : (lang === "EN" ? `Opener · Company (${{lead.spokenName || lead.company}})` : `Начало разговора · Компания`);
         const openerLine1 = hasOwner ? sc.openerALine1 : sc.openerBLine1;
         const openerBody = hasOwner ? sc.openerABody : sc.openerBBody;
         const openerFull = hasOwner ? sc.openerAFull : sc.openerBFull;
 
         body.innerHTML = `
-          <div class="goal-pill">
-            🎯 ${{lang === "EN"
-              ? "<strong>Call #1 Goal:</strong> Calm tone · Short pause after opener · Get permission to send the sample page link (SMS or Email) with zero sales pitch."
-              : "<strong>Цель Call #1:</strong> Спокойный тон · Короткая пауза после первого вопроса · Получить согласие отправить ссылку на образец страницы (SMS или Email) без продаж в лоб."}}
-          </div>
-
-          <div class="opener-card recommended" style="margin-bottom:10px;">
-            <div class="script-block-head" style="color:#6ee7b7;">
-              <span>${{openerBadge}}</span>
-              <button type="button" class="mini-copy-btn" command="--copy" commandfor="scOpenerMain">${{copyLbl}}</button>
-              <span class="copy-status-bubble" role="status" style="min-height:auto;"></span>
+          <!-- STEP 1: OPENER -->
+          <div class="flow-step step-1 opener-card">
+            <div class="flow-step-head">
+              <div class="flow-step-title">
+                <span class="flow-badge">1</span>
+                <span>${{openerBadge}}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <button type="button" class="mini-copy-btn" command="--copy" commandfor="scOpenerMain">${{copyLbl}}</button>
+                <span class="copy-status-bubble" role="status" style="min-height:auto;"></span>
+              </div>
             </div>
             <div class="script-en" style="font-weight:800;font-size:14.5px;">${{openerLine1}}</div>
             <div class="pause-pill">⏸ ${{lang === "EN" ? "pause until 'Yeah'" : "пауза до 'Yeah'"}}</div>
-            <div class="script-en" style="font-size:13.5px;">${{openerBody}}</div>
+            <div class="script-en" style="font-size:13px;">${{openerBody}}</div>
             <span id="scOpenerMain" class="sr-copy-src">${{openerFull}}</span>
+
+            <div class="self-intro-strip">
+              <strong style="color:#6ee7b7;">⚡ ${{lang === "EN" ? "If they already gave their name/company:" : "Если сам представился в приветствии:"}}</strong>
+              ${{lang === "EN" ? "skip line 1 →" : "пропусти 1-й вопрос →"}}
+              <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#f8fafc;">${{sc.selfIntroScript}}</span>
+            </div>
           </div>
 
-          <div class="script-block" style="border-color:rgba(16,185,129,0.4);">
-            <div class="script-block-head" style="color:#6ee7b7;">
-              <span>⚡ ${{lang === "EN" ? "If they already said their name or company in the greeting" : "Если собеседник сам назвал имя или компанию в приветствии"}}</span>
-              <button type="button" class="mini-copy-btn" command="--copy" commandfor="scSelfIntro">${{copyLbl}}</button>
-              <span class="copy-status-bubble" role="status" style="min-height:auto;"></span>
-            </div>
-            <div style="font-size:11.5px;color:#94a3b8;margin-bottom:6px;">
-              ${{lang === "EN"
-                ? "Skip the first question and start straight from line 2 (if they said “This is Mike”, address them by name):"
-                : "Первый вопрос пропускается — сразу со второй реплики. Если назвал имя (напр. “This is Mike”), сразу обращаемся по имени:"}}
-            </div>
-            <div id="scSelfIntro" class="script-en">${{sc.selfIntroScript}}</div>
+          <div class="flow-connector">
+            <span class="flow-connector-pill">▼ ${{lang === "EN" ? "How did they respond? (3 branches)" : "Как ответил собеседник? (3 ветки)"}} ▼</span>
           </div>
 
-          <div class="script-block" style="border-color:rgba(245,158,11,0.45);">
-            <div class="script-block-head" style="color:#fcd34d;">
-              <span>🛡️ ${{lang === "EN" ? "If wary before agreeing (“Wait, who are you with?” / “What’s this for?”)" : "Если сразу насторожился (“Wait, who are you with?” / “What’s this for?”)"}}</span>
-              <button type="button" class="mini-copy-btn" command="--copy" commandfor="scWary">${{copyLbl}}</button>
-              <span class="copy-status-bubble" role="status" style="min-height:auto;"></span>
+          <!-- STEP 2: REACTION BRANCHES -->
+          <div class="flow-step step-2">
+            <div class="flow-step-head">
+              <div class="flow-step-title">
+                <span class="flow-badge">2</span>
+                <span>${{lang === "EN" ? "Branch by Response" : "Развилка по реакции"}}</span>
+              </div>
+              <span style="font-size:11px;color:#94a3b8;">${{lang === "EN" ? "Every path leads to SMS or Email" : "Любой путь ведёт к SMS или Email"}}</span>
             </div>
-            <div id="scWary" class="script-en">${{sc.waryScript}}</div>
+
+            <div class="branch-grid">
+              <div class="branch-box b-green">
+                <div>
+                  <div style="font-size:11px;font-weight:800;color:#6ee7b7;margin-bottom:4px;">🟢 ${{lang === "EN" ? "Branch A · Said Yes" : "Ветка А · Согласен"}}</div>
+                  <div style="color:#cbd5e1;font-size:11.5px;">${{lang === "EN" ? "Confirmed this same number (“Yeah, sure / Go ahead”)." : "Подтвердил этот номер («Yeah, sure» / «Go ahead»)."}}</div>
+                </div>
+                <div class="branch-dest-tag">⬇ ${{lang === "EN" ? "Go to Step 3A" : "К Шагу 3А"}}</div>
+              </div>
+
+              <div class="branch-box b-amber">
+                <div>
+                  <div style="font-size:11px;font-weight:800;color:#fcd34d;margin-bottom:4px;">🟡 ${{lang === "EN" ? "Branch B · Wary / Question" : "Ветка Б · Вопрос / Возражение"}}</div>
+                  <div style="font-size:11px;color:#94a3b8;margin-bottom:3px;">“Wait, who are you with?” / “What’s this for?”</div>
+                  <div class="script-en" style="font-size:11.5px;">${{sc.waryScript}}</div>
+                </div>
+                <button type="button" class="branch-obj-btn" id="jumpToObjBtn">🛡️ ${{lang === "EN" ? "Open 7 Objections →" : "Открыть 7 возражений →"}}</button>
+              </div>
+
+              <div class="branch-box b-blue">
+                <div>
+                  <div style="font-size:11px;font-weight:800;color:#7dd3fc;margin-bottom:4px;">🔵 ${{lang === "EN" ? "Branch C · Other # / Email" : "Ветка В · Другой № / Email"}}</div>
+                  <div style="color:#cbd5e1;font-size:11.5px;">${{lang === "EN" ? "Gave a different cell number or email (or gatekeeper gave email)." : "Продиктовал другой сотовый или email (либо секретарь дал почту)."}}</div>
+                </div>
+                <div class="branch-dest-tag">⬇ ${{lang === "EN" ? "Go to Step 3B" : "К Шагу 3Б"}}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flow-connector">
+            <span class="flow-connector-pill">▼ ${{lang === "EN" ? "Permission granted → Final Closing" : "Согласие получено → Финальное закрытие"}} ▼</span>
+          </div>
+
+          <!-- STEP 3: FINAL CLOSINGS -->
+          <div class="flow-step step-3">
+            <div class="flow-step-head">
+              <div class="flow-step-title">
+                <span class="flow-badge">3</span>
+                <span>${{lang === "EN" ? "Final Call #1 Closing" : "Финальное закрытие звонка"}}</span>
+              </div>
+              <span style="font-size:11px;color:#94a3b8;">${{lang === "EN" ? "Lock tomorrow's ring & hang up" : "Фиксируем звонок завтра и завершаем"}}</span>
+            </div>
+
+            <div class="closing-grid">
+              <div class="closing-card c-same">
+                <div class="script-block-head" style="color:#6ee7b7;">
+                  <span>3А · ${{lang === "EN" ? "Same Number" : "На этот же номер"}}</span>
+                  <button type="button" class="mini-copy-btn" command="--copy" commandfor="scCloseSame">${{copyLbl}}</button>
+                  <span class="copy-status-bubble" role="status" style="min-height:auto;"></span>
+                </div>
+                <div class="script-en" style="font-size:12.5px;">${{sc.closeSameMain}}</div>
+                <div class="pause-pill">⏸ ${{lang === "EN" ? 'pause until "Yeah" / "Sure"' : 'пауза до "Yeah" / "Sure"'}}</div>
+                <div class="script-en" style="font-weight:800;color:#6ee7b7;font-size:12.5px;">${{sc.closeSignoff}}</div>
+                <span id="scCloseSame" class="sr-copy-src">${{sc.closeSameFull}}</span>
+              </div>
+
+              <div class="closing-card c-other">
+                <div class="script-block-head" style="color:#7dd3fc;">
+                  <span>3Б · ${{lang === "EN" ? "Other Number / Email" : "Другой номер или почта"}}</span>
+                  <button type="button" class="mini-copy-btn" command="--copy" commandfor="scCloseOther">${{copyLbl}}</button>
+                  <span class="copy-status-bubble" role="status" style="min-height:auto;"></span>
+                </div>
+                <div class="script-en" style="font-size:12.5px;">${{sc.closeOtherMain}}</div>
+                <div class="pause-pill">⏸ ${{lang === "EN" ? 'pause until "Yeah" / "Sure"' : 'пауза до "Yeah" / "Sure"'}}</div>
+                <div class="script-en" style="font-weight:800;color:#7dd3fc;font-size:12.5px;">${{sc.closeSignoff}}</div>
+                <span id="scCloseOther" class="sr-copy-src">${{sc.closeOtherFull}}</span>
+              </div>
+            </div>
           </div>
         `;
+        const jumpBtn = document.getElementById("jumpToObjBtn");
+        if (jumpBtn) {{
+          jumpBtn.addEventListener("click", () => {{
+            activeTab = "OBJ";
+            document.querySelectorAll(".tab-btn").forEach((x) => x.classList.toggle("active", x.dataset.tab === "OBJ"));
+            renderTabBody(lead);
+          }});
+        }}
       }} else if (activeTab === "SMS") {{
         body.innerHTML = `
           <div class="script-block">
@@ -1487,6 +1696,7 @@ ${{OUTGOING_PRETTY}}`,
       document.documentElement.lang = isEn ? "en" : "ru";
       document.getElementById("mgrDisplayName").textContent = "👩‍💼 " + (isEn ? MANAGER.nameEn : MANAGER.nameRu);
       document.getElementById("lblOutbound").textContent = isEn ? "Our Zadarma Number:" : "Исходящий Zadarma:";
+      document.getElementById("lblPdfGuide").textContent = isEn ? "PDF Guide" : "PDF-гайд";
       document.getElementById("lblHistoryBtn").textContent = isEn ? "Log" : "Журнал";
       document.getElementById("lblLocalTime").textContent = isEn ? "Company US Time:" : "Сейчас в США:";
       document.getElementById("lblMgrNow").textContent = isEn ? "Your Time:" : "У вас:";
