@@ -238,78 +238,114 @@ button { font-family: inherit; }
 }
 
 /* =========================================================
-   BAND 1: DARK ASPHALT HERO + WARM PAPER VERIFICATION DOSSIER
-   Engineered to fit cleanly above the 800px desktop fold!
+   BAND 1: FULL-VIEWPORT DARK ASPHALT HERO + WARM PAPER DOSSIER
+   Fills the entire desktop viewport cleanly (100dvh - header)
    ========================================================= */
 .p-hero {
   position: relative;
   background-color: #0c1017;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    radial-gradient(ellipse 640px 280px at 14% 0%, rgba(245, 158, 11, 0.14), transparent 72%);
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    radial-gradient(ellipse 760px 360px at 14% 0%, rgba(245, 158, 11, 0.16), transparent 72%);
   background-size: 40px 40px, 40px 40px, 100% 100%;
   color: #f8fafc;
-  padding-block: 26px 34px;
+  padding-block: 28px 34px;
   border-block-end: 3px solid var(--amber);
 }
 @media (min-width: 1024px) {
-  .p-hero { padding-block: 34px 40px; }
+  .p-hero {
+    min-block-size: calc(100dvh - 64px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-block: 44px 26px;
+  }
+  body[data-page-lang="ru"] .p-hero {
+    min-block-size: calc(100dvh - 96px);
+  }
+}
+.p-hero-main {
+  display: flex;
+  align-items: center;
+  flex: 1 0 auto;
 }
 .p-hero-grid {
+  inline-size: 100%;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 24px;
+  gap: 26px;
   align-items: center;
 }
 @media (min-width: 1024px) {
   .p-hero-grid {
-    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
-    gap: 36px;
+    grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr);
+    gap: 44px;
   }
 }
 .p-hero-left {
   min-inline-size: 0;
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 18px;
 }
 .p-kicker-row {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: #fcd34d;
 }
 .p-kicker-bar {
-  inline-size: 28px;
+  inline-size: 32px;
   block-size: 2px;
   background: var(--amber);
   flex-shrink: 0;
 }
 .p-hero-h1 {
-  font-size: clamp(1.85rem, 3.1vw, 2.85rem);
+  font-size: clamp(1.95rem, 3.55vw, 3.35rem);
   font-weight: 900;
   letter-spacing: -0.03em;
-  line-height: 1.09;
+  line-height: 1.07;
   color: #ffffff;
 }
 .p-hero-sub {
   margin: 0;
-  font-size: clamp(0.95rem, 1.15vw, 1.06rem);
+  font-size: clamp(0.98rem, 1.2vw, 1.12rem);
   color: #cbd5e1;
   max-inline-size: 56ch;
-  line-height: 1.52;
+  line-height: 1.56;
+}
+.p-hero-proof-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.p-hero-proof-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 14px;
+  color: #e2e8f0;
+  font-weight: 500;
+}
+.p-hero-tick {
+  color: var(--amber);
+  font-weight: 900;
+  flex-shrink: 0;
 }
 .p-hero-ctas {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  padding-block-start: 2px;
+  gap: 12px;
+  padding-block-start: 4px;
 }
 .p-btn-amber {
   display: inline-flex;
@@ -319,8 +355,8 @@ button { font-family: inherit; }
   background: var(--amber);
   color: #0c1017;
   font-weight: 900;
-  font-size: 15px;
-  padding: 13px 22px;
+  font-size: 15.5px;
+  padding: 14px 24px;
   border-radius: 9px;
   border: 0;
   cursor: pointer;
@@ -335,24 +371,24 @@ button { font-family: inherit; }
   background: transparent;
   color: #f8fafc;
   font-weight: 700;
-  font-size: 14.5px;
-  padding: 13px 18px;
+  font-size: 15px;
+  padding: 14px 20px;
   border-radius: 9px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.26);
   transition: background 0.15s, border-color 0.15s;
 }
-.p-btn-ghost:hover { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.45); }
+.p-btn-ghost:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.48); }
 @media (max-width: 520px) {
   .p-btn-amber, .p-btn-ghost { inline-size: 100%; }
 }
 
-/* Architectural hairline metric bar (replaces cluttered pill chips) */
+/* Architectural hairline metric bar + bottom scroll strip */
 .p-metrics-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  padding-block-start: 14px;
-  border-block-start: 1px solid rgba(255, 255, 255, 0.14);
+  gap: 16px;
+  padding-block-start: 18px;
+  border-block-start: 1px solid rgba(255, 255, 255, 0.15);
 }
 @media (max-width: 480px) {
   .p-metrics-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -364,7 +400,7 @@ button { font-family: inherit; }
   gap: 2px;
 }
 .p-metric-val {
-  font-size: 18px;
+  font-size: 21px;
   font-weight: 900;
   color: #ffffff;
   letter-spacing: -0.02em;
@@ -373,9 +409,30 @@ button { font-family: inherit; }
   text-overflow: ellipsis;
 }
 .p-metric-lbl {
-  font-size: 11.5px;
+  font-size: 12px;
   color: #94a3b8;
   font-weight: 600;
+}
+.p-hero-foot {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .p-hero-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block-start: 22px;
+    margin-block-start: 18px;
+    border-block-start: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 12.5px;
+    color: #94a3b8;
+  }
+  .p-hero-foot a {
+    color: #fcd34d;
+    font-weight: 700;
+  }
+  .p-hero-foot a:hover { text-decoration: underline; }
 }
 
 /* Warm-Paper Contrast Dossier Card on Dark Hero */
@@ -383,13 +440,13 @@ button { font-family: inherit; }
   min-inline-size: 0;
   background: var(--paper-warm);
   color: var(--text-dark);
-  border-radius: 14px;
-  padding: 20px 22px;
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.48);
+  border-radius: 15px;
+  padding: 24px 26px;
+  box-shadow: 0 28px 56px rgba(0, 0, 0, 0.52);
   border-block-start: 4px solid var(--amber);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 .p-dossier-top {
   display: flex;

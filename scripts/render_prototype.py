@@ -299,78 +299,114 @@ button { font-family: inherit; }
 }
 
 /* =========================================================
-   BAND 1: DARK ASPHALT HERO + WARM PAPER VERIFICATION DOSSIER
-   Engineered to fit cleanly above the 800px desktop fold!
+   BAND 1: FULL-VIEWPORT DARK ASPHALT HERO + WARM PAPER DOSSIER
+   Fills the entire desktop viewport cleanly (100dvh - header)
    ========================================================= */
 .p-hero {
   position: relative;
   background-color: #0c1017;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    radial-gradient(ellipse 640px 280px at 14% 0%, rgba(245, 158, 11, 0.14), transparent 72%);
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    radial-gradient(ellipse 760px 360px at 14% 0%, rgba(245, 158, 11, 0.16), transparent 72%);
   background-size: 40px 40px, 40px 40px, 100% 100%;
   color: #f8fafc;
-  padding-block: 26px 34px;
+  padding-block: 28px 34px;
   border-block-end: 3px solid var(--amber);
 }
 @media (min-width: 1024px) {
-  .p-hero { padding-block: 34px 40px; }
+  .p-hero {
+    min-block-size: calc(100dvh - 64px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-block: 44px 26px;
+  }
+  body[data-page-lang="ru"] .p-hero {
+    min-block-size: calc(100dvh - 96px);
+  }
+}
+.p-hero-main {
+  display: flex;
+  align-items: center;
+  flex: 1 0 auto;
 }
 .p-hero-grid {
+  inline-size: 100%;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 24px;
+  gap: 26px;
   align-items: center;
 }
 @media (min-width: 1024px) {
   .p-hero-grid {
-    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
-    gap: 36px;
+    grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr);
+    gap: 44px;
   }
 }
 .p-hero-left {
   min-inline-size: 0;
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 18px;
 }
 .p-kicker-row {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: #fcd34d;
 }
 .p-kicker-bar {
-  inline-size: 28px;
+  inline-size: 32px;
   block-size: 2px;
   background: var(--amber);
   flex-shrink: 0;
 }
 .p-hero-h1 {
-  font-size: clamp(1.85rem, 3.1vw, 2.85rem);
+  font-size: clamp(1.95rem, 3.55vw, 3.35rem);
   font-weight: 900;
   letter-spacing: -0.03em;
-  line-height: 1.09;
+  line-height: 1.07;
   color: #ffffff;
 }
 .p-hero-sub {
   margin: 0;
-  font-size: clamp(0.95rem, 1.15vw, 1.06rem);
+  font-size: clamp(0.98rem, 1.2vw, 1.12rem);
   color: #cbd5e1;
   max-inline-size: 56ch;
-  line-height: 1.52;
+  line-height: 1.56;
+}
+.p-hero-proof-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.p-hero-proof-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 14px;
+  color: #e2e8f0;
+  font-weight: 500;
+}
+.p-hero-tick {
+  color: var(--amber);
+  font-weight: 900;
+  flex-shrink: 0;
 }
 .p-hero-ctas {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  padding-block-start: 2px;
+  gap: 12px;
+  padding-block-start: 4px;
 }
 .p-btn-amber {
   display: inline-flex;
@@ -380,8 +416,8 @@ button { font-family: inherit; }
   background: var(--amber);
   color: #0c1017;
   font-weight: 900;
-  font-size: 15px;
-  padding: 13px 22px;
+  font-size: 15.5px;
+  padding: 14px 24px;
   border-radius: 9px;
   border: 0;
   cursor: pointer;
@@ -396,24 +432,24 @@ button { font-family: inherit; }
   background: transparent;
   color: #f8fafc;
   font-weight: 700;
-  font-size: 14.5px;
-  padding: 13px 18px;
+  font-size: 15px;
+  padding: 14px 20px;
   border-radius: 9px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.26);
   transition: background 0.15s, border-color 0.15s;
 }
-.p-btn-ghost:hover { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.45); }
+.p-btn-ghost:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.48); }
 @media (max-width: 520px) {
   .p-btn-amber, .p-btn-ghost { inline-size: 100%; }
 }
 
-/* Architectural hairline metric bar (replaces cluttered pill chips) */
+/* Architectural hairline metric bar + bottom scroll strip */
 .p-metrics-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  padding-block-start: 14px;
-  border-block-start: 1px solid rgba(255, 255, 255, 0.14);
+  gap: 16px;
+  padding-block-start: 18px;
+  border-block-start: 1px solid rgba(255, 255, 255, 0.15);
 }
 @media (max-width: 480px) {
   .p-metrics-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -425,7 +461,7 @@ button { font-family: inherit; }
   gap: 2px;
 }
 .p-metric-val {
-  font-size: 18px;
+  font-size: 21px;
   font-weight: 900;
   color: #ffffff;
   letter-spacing: -0.02em;
@@ -434,9 +470,30 @@ button { font-family: inherit; }
   text-overflow: ellipsis;
 }
 .p-metric-lbl {
-  font-size: 11.5px;
+  font-size: 12px;
   color: #94a3b8;
   font-weight: 600;
+}
+.p-hero-foot {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .p-hero-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block-start: 22px;
+    margin-block-start: 18px;
+    border-block-start: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 12.5px;
+    color: #94a3b8;
+  }
+  .p-hero-foot a {
+    color: #fcd34d;
+    font-weight: 700;
+  }
+  .p-hero-foot a:hover { text-decoration: underline; }
 }
 
 /* Warm-Paper Contrast Dossier Card on Dark Hero */
@@ -444,13 +501,13 @@ button { font-family: inherit; }
   min-inline-size: 0;
   background: var(--paper-warm);
   color: var(--text-dark);
-  border-radius: 14px;
-  padding: 20px 22px;
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.48);
+  border-radius: 15px;
+  padding: 24px 26px;
+  box-shadow: 0 28px 56px rgba(0, 0, 0, 0.52);
   border-block-start: 4px solid var(--amber);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 .p-dossier-top {
   display: flex;
@@ -1359,6 +1416,11 @@ def render_proto_page(lead: Dict[str, Any], is_ru: bool = False) -> str:
 
     headline = lead["offer"]["headlineRu"] if is_ru else lead["offer"]["headlineEn"]
     subhead = lead["offer"]["subRu"] if is_ru else lead["offer"]["subEn"]
+    hero_facts = lead["advantages"]["ru"][:3] if is_ru else lead["advantages"]["en"][:3]
+    hero_facts_html = "\n".join(
+        f'<li><span class="p-hero-tick" aria-hidden="true">▸</span><span>{esc(f)}</span></li>'
+        for f in hero_facts
+    )
 
     top_rev = lead["reviews"][0] if lead["reviews"] else None
     top_quote = (
@@ -1580,69 +1642,80 @@ def render_proto_page(lead: Dict[str, Any], is_ru: bool = False) -> str:
   </header>
 
   <main id="top">
-    <!-- BAND 1: DARK ASPHALT HERO + CONTRASTING WARM-PAPER DOSSIER -->
+    <!-- BAND 1: FULL-VIEWPORT DARK ASPHALT HERO + CONTRASTING WARM-PAPER DOSSIER -->
     <section class="p-hero">
-      <div class="wrap p-hero-grid">
-        <div class="p-hero-left">
-          <div class="p-kicker-row">
-            <span class="p-kicker-bar" aria-hidden="true"></span>
-            <span>{esc(loc)} · {esc(lead['name'])}</span>
-          </div>
-
-          <h1 class="p-hero-h1">{esc(headline)}</h1>
-          <p class="p-hero-sub">{esc(subhead)}</p>
-
-          <div class="p-hero-ctas">
-            <a href="tel:{esc(lead['phoneE164'])}" class="p-btn-amber">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
-              <span>{'Позвонить: ' if is_ru else 'Call '}{esc(lead['phone'])}</span>
-            </a>
-            <a href="#calculator" class="p-btn-ghost">{'Рассчитать смету →' if is_ru else 'Quick Project Estimate →'}</a>
-          </div>
-
-          <div class="p-metrics-strip">
-            <div class="p-metric">
-              <span class="p-metric-val">{lead['rating']:.1f}★</span>
-              <span class="p-metric-lbl">{'Рейтинг Google' if is_ru else 'Google Rating'}</span>
+      <div class="p-hero-main">
+        <div class="wrap p-hero-grid">
+          <div class="p-hero-left">
+            <div class="p-kicker-row">
+              <span class="p-kicker-bar" aria-hidden="true"></span>
+              <span>{esc(loc)} · {esc(lead['name'])}</span>
             </div>
-            <div class="p-metric">
-              <span class="p-metric-val">{lead['reviewCount']}</span>
-              <span class="p-metric-lbl">{'Отзывов клиентов' if is_ru else 'Verified Reviews'}</span>
-            </div>
-            <div class="p-metric">
-              <span class="p-metric-val">{esc(lead['ownerName']) if lead.get('ownerName') else esc(lead['city'])}</span>
-              <span class="p-metric-lbl">{'Бригадир / контроль' if (is_ru and lead.get('ownerName')) else ('Crew Lead' if lead.get('ownerName') else ('Город работы' if is_ru else 'Local Crew'))}</span>
-            </div>
-          </div>
-        </div>
 
-        <aside class="p-dossier" aria-label="{'Карточка репутации' if is_ru else 'Verified Reputation Card'}">
-          <div class="p-dossier-top">
-            <div class="p-dossier-score-wrap">
-              <span class="p-dossier-score">{lead['rating']:.1f}</span>
-              <div>
-                {render_stars_svg(lead['rating'], 17)}
-                <div class="p-dossier-cnt">{lead['reviewCount']} {'подтверждённых отзывов' if is_ru else 'verified Google reviews'}</div>
+            <h1 class="p-hero-h1">{esc(headline)}</h1>
+            <p class="p-hero-sub">{esc(subhead)}</p>
+
+            <ul class="p-hero-proof-list">
+              {hero_facts_html}
+            </ul>
+
+            <div class="p-hero-ctas">
+              <a href="tel:{esc(lead['phoneE164'])}" class="p-btn-amber">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
+                <span>{'Позвонить: ' if is_ru else 'Call '}{esc(lead['phone'])}</span>
+              </a>
+              <a href="#calculator" class="p-btn-ghost">{'Рассчитать смету →' if is_ru else 'Quick Project Estimate →'}</a>
+            </div>
+
+            <div class="p-metrics-strip">
+              <div class="p-metric">
+                <span class="p-metric-val">{lead['rating']:.1f}★</span>
+                <span class="p-metric-lbl">{'Рейтинг Google' if is_ru else 'Google Rating'}</span>
+              </div>
+              <div class="p-metric">
+                <span class="p-metric-val">{lead['reviewCount']}</span>
+                <span class="p-metric-lbl">{'Отзывов клиентов' if is_ru else 'Verified Reviews'}</span>
+              </div>
+              <div class="p-metric">
+                <span class="p-metric-val">{esc(lead['ownerName']) if lead.get('ownerName') else esc(lead['city'])}</span>
+                <span class="p-metric-lbl">{'Бригадир / контроль' if (is_ru and lead.get('ownerName')) else ('Crew Lead' if lead.get('ownerName') else ('Город работы' if is_ru else 'Local Crew'))}</span>
               </div>
             </div>
-            <span class="p-verified-stamp">{'✓ Google Maps' if is_ru else '✓ Google Verified'}</span>
           </div>
 
-          <blockquote class="p-dossier-quote">{esc(top_quote)}</blockquote>
-          <div class="p-dossier-author">— {esc(top_rev['author']) if top_rev else ''} · {'Отзыв Google' if is_ru else 'Verified Google Review'}</div>
+          <aside class="p-dossier" aria-label="{'Карточка репутации' if is_ru else 'Verified Reputation Card'}">
+            <div class="p-dossier-top">
+              <div class="p-dossier-score-wrap">
+                <span class="p-dossier-score">{lead['rating']:.1f}</span>
+                <div>
+                  {render_stars_svg(lead['rating'], 17)}
+                  <div class="p-dossier-cnt">{lead['reviewCount']} {'подтверждённых отзывов' if is_ru else 'verified Google reviews'}</div>
+                </div>
+              </div>
+              <span class="p-verified-stamp">{'✓ Google Maps' if is_ru else '✓ Google Verified'}</span>
+            </div>
 
-          <div class="p-dossier-rows">
-            {f'<div class="p-dossier-row"><span class="p-dossier-k">{"Бригадир" if is_ru else "Crew Lead"}</span><span class="p-dossier-v">{esc(lead["ownerName"])}</span></div>' if lead.get("ownerName") else ''}
-            <div class="p-dossier-row">
-              <span class="p-dossier-k">{'Прямой телефон' if is_ru else 'Direct Line'}</span>
-              <span class="p-dossier-v"><a href="tel:{esc(lead['phoneE164'])}">{esc(lead['phone'])}</a></span>
+            <blockquote class="p-dossier-quote">{esc(top_quote)}</blockquote>
+            <div class="p-dossier-author">— {esc(top_rev['author']) if top_rev else ''} · {'Отзыв Google' if is_ru else 'Verified Google Review'}</div>
+
+            <div class="p-dossier-rows">
+              {f'<div class="p-dossier-row"><span class="p-dossier-k">{"Бригадир" if is_ru else "Crew Lead"}</span><span class="p-dossier-v">{esc(lead["ownerName"])}</span></div>' if lead.get("ownerName") else ''}
+              <div class="p-dossier-row">
+                <span class="p-dossier-k">{'Прямой телефон' if is_ru else 'Direct Line'}</span>
+                <span class="p-dossier-v"><a href="tel:{esc(lead['phoneE164'])}">{esc(lead['phone'])}</a></span>
+              </div>
+              <div class="p-dossier-row">
+                <span class="p-dossier-k">{'Локация' if is_ru else 'Location'}</span>
+                <span class="p-dossier-v">{esc(lead['address'])}</span>
+              </div>
             </div>
-            <div class="p-dossier-row">
-              <span class="p-dossier-k">{'Локация' if is_ru else 'Location'}</span>
-              <span class="p-dossier-v">{esc(lead['address'])}</span>
-            </div>
-          </div>
-        </aside>
+          </aside>
+        </div>
+      </div>
+
+      <div class="wrap p-hero-foot">
+        <span>{'Прямой номер подрядчика из Google Maps' if is_ru else 'Direct local contractor contact verified from Google Maps'}{f' · <a href="{esc(lead["mapsUrl"])}" target="_blank" rel="noopener noreferrer">{"Открыть профиль Google Maps ↗" if is_ru else "View Google Maps Profile ↗"}</a>' if lead.get("mapsUrl") else ''}</span>
+        <a href="#services">{'Услуги, техника и реальные отзывы ↓' if is_ru else 'Explore Services, Equipment & Reviews ↓'}</a>
       </div>
     </section>
 
