@@ -4,21 +4,20 @@
   const drawer = document.getElementById('mobileDrawer');
   if (toggleBtn && drawer) {
     toggleBtn.addEventListener('click', () => {
-      const isOpen = drawer.classList.toggle('open');
-      toggleBtn.setAttribute('aria-expanded', String(isOpen));
+      const open = drawer.classList.toggle('open');
+      toggleBtn.setAttribute('aria-expanded', String(open));
     });
-    drawer.querySelectorAll('a').forEach((a) => {
-      a.addEventListener('click', () => {
-        drawer.classList.remove('open');
-        toggleBtn.setAttribute('aria-expanded', 'false');
-      });
-    });
+    drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
+      drawer.classList.remove('open');
+      toggleBtn.setAttribute('aria-expanded', 'false');
+    }));
   }
 
-  // Interactive Asphalt Quote Estimator
-  const calcRoot = document.getElementById('asphaltCalc');
-  if (calcRoot) {
+  // Live Itemized Quote Console
+  const calc = document.getElementById('asphaltCalc');
+  if (calc) {
     const state = { service: 'sealcoat', area: 'std', cond: 'good' };
+    const labels = { service: '', area: '', cond: '' };
     const priceTable = {
       sealcoat:  { small: [260, 420],  std: [450, 780],   large: [820, 1450],  comm: [1600, 3800] },
       crackseal: { small: [380, 590],  std: [620, 1050],  large: [1100, 1950], comm: [2200, 4900] },
@@ -26,31 +25,42 @@
       lot:       { small: [1400, 2600],std: [2800, 5400], large: [5800, 11500],comm: [12000, 28000] },
     };
     const condMult = { good: 1.0, moderate: 1.15, heavy: 1.32 };
-    const outEl = document.getElementById('calcRangeVal');
 
-    const updatePrice = () => {
+    const syncLabels = () => {
+      ['service', 'area', 'cond'].forEach((g) => {
+        const activeBtn = calc.querySelector('.calc-btn.active[data-group="' + g + '"]');
+        if (activeBtn) {
+          state[g] = activeBtn.dataset.val;
+          labels[g] = activeBtn.textContent.trim();
+        }
+      });
+    };
+
+    const update = () => {
       const base = (priceTable[state.service] && priceTable[state.service][state.area]) || [450, 780];
       const mult = condMult[state.cond] || 1.0;
       const lo = Math.round((base[0] * mult) / 10) * 10;
       const hi = Math.round((base[1] * mult) / 10) * 10;
-      if (outEl) {
-        outEl.textContent = '$' + lo.toLocaleString('en-US') + ' – $' + hi.toLocaleString('en-US');
-      }
+      const out = document.getElementById('calcRangeVal');
+      if (out) out.textContent = '$' + lo.toLocaleString('en-US') + ' – $' + hi.toLocaleString('en-US');
+      const rSvc = document.getElementById('rcptSvc');
+      const rArea = document.getElementById('rcptArea');
+      const rCond = document.getElementById('rcptCond');
+      if (rSvc) rSvc.textContent = labels.service;
+      if (rArea) rArea.textContent = labels.area;
+      if (rCond) rCond.textContent = labels.cond;
     };
 
-    calcRoot.querySelectorAll('.calc-opt').forEach((btn) => {
+    calc.querySelectorAll('.calc-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const grp = btn.getAttribute('data-group');
-        const val = btn.getAttribute('data-val');
-        if (!grp || !val) return;
-        state[grp] = val;
-        calcRoot.querySelectorAll('.calc-opt[data-group="' + grp + '"]').forEach((b) => {
-          b.classList.toggle('active', b === btn);
-        });
-        updatePrice();
+        const g = btn.dataset.group;
+        calc.querySelectorAll('.calc-btn[data-group="' + g + '"]').forEach((b) => b.classList.toggle('active', b === btn));
+        syncLabels();
+        update();
       });
     });
-    updatePrice();
+    syncLabels();
+    update();
   }
 
   // Native <dialog closedby="any"> Lightbox + Safari fallback
@@ -69,7 +79,6 @@
         dialog.showModal();
       });
     });
-
     if (!('closedBy' in HTMLDialogElement.prototype)) {
       const outside = (e) => {
         const r = dialog.getBoundingClientRect();

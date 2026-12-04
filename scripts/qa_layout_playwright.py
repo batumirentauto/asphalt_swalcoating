@@ -29,12 +29,14 @@ VIEWPORTS = [
 
 def pick_test_leads():
     by_name_len = sorted(LEADS, key=lambda l: -len(l["name"]))
-    longest = by_name_len[:3]
-    with_photos = [l for l in LEADS if l["reviewPhotosCount"] >= 4][:3]
+    longest = by_name_len[:2]
+    with_photos = [l for l in LEADS if l["reviewPhotosCount"] >= 4][:2]
     without_equip = [l for l in LEADS if not l["equipment"]][:1]
+    striping_only = [l for l in LEADS if {s["key"] for s in l.get("services", [])}.issubset({"line_striping", "parking_lots"})][:1]
+    mk = [l for l in LEADS if l["slug"] == "m-and-k-sealcoating-llc"]
     seen = set()
     picked = []
-    for l in longest + with_photos + without_equip:
+    for l in mk + longest + with_photos + striping_only + without_equip:
         if l["slug"] not in seen:
             seen.add(l["slug"])
             picked.append(l)
@@ -86,7 +88,7 @@ def main():
 
                         # Measure above-the-fold metrics at scrollY=0 first
                         top_metrics = page.evaluate("""() => {
-                          const navLinks = Array.from(document.querySelectorAll('.desktop-nav a'));
+                          const navLinks = Array.from(document.querySelectorAll('.p-nav a'));
                           const visibleNav = navLinks.filter(a => a.offsetParent !== null);
                           let navWrapped = false;
                           let navMaxH = 0;
@@ -97,11 +99,12 @@ def main():
                               navWrapped = true;
                             }
                           }
-                          const headerRow = document.querySelector('.header-row');
+                          const headerRow = document.querySelector('.p-header-row');
                           const headerH = headerRow ? Math.round(headerRow.getBoundingClientRect().height) : 0;
-                          const hero = document.querySelector('section.hero');
+                          const hero = document.querySelector('section.p-hero');
                           const heroBottom = hero ? Math.round(hero.getBoundingClientRect().bottom) : 0;
-                          return { navWrapped, navMaxH, headerH, heroBottom };
+                          const heroH = hero ? Math.round(hero.getBoundingClientRect().height) : 0;
+                          return { navWrapped, navMaxH, headerH, heroBottom, heroH };
                         }""")
 
                         # Scroll through #reviews so lazy-loaded review images actually load and get verified
@@ -122,12 +125,12 @@ def main():
                           const docOverflow = document.documentElement.scrollWidth - window.innerWidth;
                           const bodyOverflow = document.body.scrollWidth - window.innerWidth;
                           const badCards = [];
-                          document.querySelectorAll('.card, .proof-card, .calc-wrap, header').forEach((el) => {
+                          document.querySelectorAll('.p-dossier, .rev-card, .rev-spotlight, .calc-console, .p-header').forEach((el) => {
                             if (el.scrollWidth > el.clientWidth + 3) {
                               badCards.push(el.className + '(+' + (el.scrollWidth - el.clientWidth) + 'px)');
                             }
                           });
-                          const heroImgs = document.querySelectorAll('.hero img').length;
+                          const heroImgs = document.querySelectorAll('.p-hero img').length;
                           const equipImgs = document.querySelectorAll('#equipment img').length;
                           const revImgs = Array.from(document.querySelectorAll('#reviews img'));
                           const brokenImgs = revImgs.filter(img => !img.complete || img.naturalWidth === 0).length;
@@ -145,10 +148,11 @@ def main():
                             failures.append(f"[{vp_name}] {url}: TOP NAV WRAPPED (maxLinkH={metrics['navMaxH']}px)")
                         if metrics["headerH"] > 70:
                             failures.append(f"[{vp_name}] {url}: HEADER TOO TALL ({metrics['headerH']}px)")
-                        if vp_name == "desktop_1280" and not is_ru and metrics["heroBottom"] > 805:
-                            failures.append(f"[{vp_name}] {url}: HERO EXCEEDS 800px FOLD (bottom={metrics['heroBottom']}px)")
-                        if vp_name == "desktop_1440" and not is_ru and metrics["heroBottom"] > 860:
-                            failures.append(f"[{vp_name}] {url}: HERO EXCEEDS 900px FOLD (bottom={metrics['heroBottom']}px)")
+                        # Full-viewport desktop Hero check (fills 100dvh cleanly, doesn't collapse short or balloon way past viewport)
+                        if vp_name == "desktop_1280" and not is_ru and (metrics["heroBottom"] < 795 or metrics["heroBottom"] > 840):
+                            failures.append(f"[{vp_name}] {url}: HERO HEIGHT OUT OF 100dvh TARGET (bottom={metrics['heroBottom']}px)")
+                        if vp_name == "desktop_1440" and not is_ru and (metrics["heroBottom"] < 895 or metrics["heroBottom"] > 940):
+                            failures.append(f"[{vp_name}] {url}: HERO HEIGHT OUT OF 100dvh TARGET (bottom={metrics['heroBottom']}px)")
                         if metrics["badCards"]:
                             failures.append(f"[{vp_name}] {url}: BOX OVERFLOW {metrics['badCards']}")
                         if metrics["heroImgs"] > 0:
@@ -162,17 +166,17 @@ def main():
 
                         # Test lightbox click once on desktop_1280 EN if review photo exists
                         if vp_name == "desktop_1280" and not is_ru and metrics["revImgCount"] > 0:
-                            page.locator(".review-photo-btn").first.click()
+                            page.locator(".rev-img-btn").first.click()
                             is_open = page.evaluate("() => document.getElementById('photoLightbox').open")
                             if not is_open:
                                 failures.append(f"[{vp_name}] {url}: LIGHTBOX DID NOT OPEN")
                             else:
                                 page.keyboard.press("Escape")
 
-                    print(f"  Checked {'RU' if is_ru else 'EN'} /{lead['slug']} (name len={len(lead['name'])}, heroBottom@1280={metrics['heroBottom']}px)")
+                    print(f"  Checked {'RU' if is_ru else 'EN'} /{lead['slug']} (name len={len(lead['name'])}, heroBottom@1440={metrics['heroBottom']}px)")
 
             # 2. Test All 3 Dialers across Mobile, iPad, Desktop (RU & EN modes)
-            for mgr in ("anna", "ainura", "natalia"):
+            for mgr in ("daria", "ainura", "natalia"):
                 url = f"http://127.0.0.1:8788/{mgr}"
                 for vp_name, w, h in [("mobile_375", 375, 812), ("ipad_768", 768, 1024), ("desktop_1280", 1280, 800)]:
                     page.set_viewport_size({"width": w, "height": h})
