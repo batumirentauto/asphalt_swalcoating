@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """
-gmaps_deep_enricher — Zonus Pass-2 Deep Google Maps Enricher (Niche-Agnostic)
+GM1 — Zonus Pass-2 Deep Google Maps Enricher (Niche-Agnostic, Auto-Auth)
 
-Runs AFTER Pass-1 company discovery/filtering to mine the remaining ~60% of
-structured business intelligence from each selected contractor's Google Maps
-profile (`maps_url`):
+Runs AFTER Pass-1 company discovery/filtering to mine deep structured business
+intelligence from each selected contractor's Google Maps profile (`maps_url`):
+  0. Auto-Auth: automatically verifies an active Google session in `chrome_profile/`.
+     If not signed in, launches official Google Chrome with that profile so the user
+     signs in once (avoiding Google's 'browser not secure' block), waits until Chrome
+     closes, and immediately continues with full deep-review scrolling (35+ reviews).
   1. Overview tab: primary category, service area, full 7-day hours (24/7 & weekend flags),
      Profiles (Facebook / Instagram / YouTube / LinkedIn / Yelp / BBB), Q&A, Owner Updates.
   2. About tab: official owner description ("From <Business>"), GBP identity badges
@@ -19,17 +22,22 @@ Reusable across ANY local-trade niche (Asphalt, Septic, Roofing, Tree Service, H
 Plumbing, Drainage, Painting, Landscaping).
 
 Usage:
-  .venv/bin/python scripts/gmaps_deep_enricher.py --input site_data/leads_150.json --output site_data/enriched_deep.json --limit 5
-  .venv/bin/python scripts/gmaps_deep_enricher.py --input site_data/leads_150.json --output site_data/enriched_deep.json --resume
-  .venv/bin/python scripts/gmaps_deep_enricher.py --input data/asphalt_contractors.db --output site_data/enriched_deep.json --limit 10
+  .venv/bin/python scripts/gm1.py --input site_data/leads_150.json --output site_data/gm1_enriched.json --resume
+  .venv/bin/python scripts/gm1.py --input site_data/leads_150.json --output site_data/gm1_enriched.json --limit 5
+  .venv/bin/python scripts/gm1.py --input data/asphalt_contractors.db --output site_data/gm1_enriched.json --max-reviews 40
+  .venv/bin/python scripts/gm1.py --reauth   # Force fresh Google Chrome sign-in before scraping
+  .venv/bin/python scripts/gm1.py --no-auth  # Guest mode (5 reviews + all Review Topic chips + hours/about)
 """
 
 import argparse
 import asyncio
 import json
+import os
+import platform
 import random
 import re
 import sqlite3
+import subprocess
 import sys
 import time
 from datetime import datetime, timezone
@@ -46,7 +54,7 @@ except Exception:
 
 
 ROOT = Path(__file__).resolve().parent.parent
-CHROME_PROFILE_DIR = ROOT / "chrome_profile"
+DEFAULT_CHROME_PROFILE_DIR = ROOT / "chrome_profile"
 AUTH_FILE = ROOT / "data" / "auth.json"
 
 
@@ -137,7 +145,6 @@ def compute_signals(record: Dict[str, Any]) -> Dict[str, Any]:
     owner_desc = (record.get("about", {}).get("owner_description") or "").strip()
     hours_info = record.get("hours", {}) or {}
 
-    # Only mine positive (4-5 star) reviews + owner_description + owner_responses + Q&A
     corpus: List[Dict[str, str]] = []
     if owner_desc:
         corpus.append({"source": "gbp_about", "author": "Business Description", "text": owner_desc})
@@ -150,7 +157,6 @@ def compute_signals(record: Dict[str, Any]) -> Dict[str, Any]:
         if u.get("text"):
             corpus.append({"source": "gbp_update", "author": "Owner Update", "text": u["text"]})
 
-    # Mine review topic chips too (they summarize ALL 50-250 reviews even without login!)
     for t in record.get("review_topics", []) or []:
         t_name = (t.get("topic") or "").strip()
         t_cnt = t.get("count") or 0
@@ -174,16 +180,14 @@ def compute_signals(record: Dict[str, Any]) -> Dict[str, Any]:
         if (r.get("owner_response") or "").strip()
     ]
 
-    # Payments from official GBP About tab
     payments = []
     for cat, vals in attrs.items():
         if "payment" in cat.lower():
             payments.extend(vals)
 
-    # Years / Established year detection
     established_year = None
     years_in_business = None
-    full_owner_and_rev = owner_desc + "\n" + "\n".join(c["text"] for c in corpus[:15])
+    full_owner_and_rev = owner_desc + "\n" + "\n".join(c["text"] for c in corpus[:25])
     m_yr = YEARS_PATTERNS[0].search(full_owner_and_rev)
     if m_yr:
         yr = int(m_yr.group(1))
@@ -201,7 +205,6 @@ def compute_signals(record: Dict[str, Any]) -> Dict[str, Any]:
         sources = sorted({e["source"] for e in ev})
         enabled = len(ev) > 0
 
-        # Boost with official structured GBP attributes / hours
         if sig_key == "family_owned" and any("family" in a for a in flat_attrs):
             enabled = True
             if "gbp_about_badge" not in sources:
@@ -230,7 +233,6 @@ def compute_signals(record: Dict[str, Any]) -> Dict[str, Any]:
             "evidence": ev,
         }
 
-    # Owner voice signal (official description OR authentic owner responses)
     signals["owner_voice"] = {
         "enabled": bool(owner_desc or len(owner_responses) >= 1),
         "has_owner_description": bool(owner_desc),
@@ -250,30 +252,148 @@ def compute_signals(record: Dict[str, Any]) -> Dict[str, Any]:
 
 
 # ---------------------------------------------------------------------------
-# Google Maps Deep Scraper (Pass-2)
+# Automatic Native Chrome Google Authentication
 # ---------------------------------------------------------------------------
 
-class GMapsDeepEnricher:
-    def __init__(self, headless: bool = True, max_reviews: int = 30, verbose: bool = False):
+def _is_chrome_running_with_profile(profile_dir: Path) -> bool:
+    """Return True if a native Chrome process is currently holding this profile_dir."""
+    lock_file = profile_dir / "SingletonLock"
+    if lock_file.exists() or lock_file.is_symlink():
+        try:
+            out = subprocess.check_output(["pgrep", "-f", str(profile_dir)], text=True)
+            return bool(out.strip())
+        except Exception:
+            return False
+    return False
+
+
+def launch_native_chrome_login(profile_dir: Path, timeout_sec: int = 300) -> bool:
+    """
+    Launches the official installed Google Chrome with a dedicated user-data-dir
+    so the user can sign in to Google normally (bypassing Playwright's
+    'This browser or app may not be secure' block), and waits until Chrome is closed.
+    """
+    profile_dir.mkdir(parents=True, exist_ok=True)
+    login_url = "https://accounts.google.com/ServiceLogin?hl=en&continue=https%3A%2F%2Fwww.google.com%2Fmaps%3Fhl%3Den"
+
+    sys_name = platform.system()
+    if sys_name == "Darwin":
+        chrome_app = "/Applications/Google Chrome.app"
+        if not os.path.exists(chrome_app):
+            print(f"[GM1] ERROR: Official Google Chrome not found at {chrome_app}", flush=True)
+            return False
+        cmd = [
+            "open", "-na", chrome_app,
+            "--args",
+            f"--user-data-dir={str(profile_dir)}",
+            "--no-first-run",
+            "--no-default-browser-check",
+            login_url,
+        ]
+        subprocess.Popen(cmd)
+    else:
+        chrome_bin = next(
+            (b for b in ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser")
+             if subprocess.call(["which", b], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) == 0),
+            None,
+        )
+        if not chrome_bin:
+            print("[GM1] ERROR: Google Chrome binary not found on PATH.", flush=True)
+            return False
+        subprocess.Popen([
+            chrome_bin,
+            f"--user-data-dir={str(profile_dir)}",
+            "--no-first-run",
+            login_url,
+        ])
+
+    print("\n" + "=" * 66, flush=True)
+    print("  [GM1] АВТОРИЗАЦИЯ В GOOGLE ДЛЯ ГЛУБОКОГО СБОРА ОТЗЫВОВ", flush=True)
+    print("  1. Открылся официальный браузер Google Chrome.", flush=True)
+    print("  2. Войдите в Google-аккаунт и дождитесь загрузки Google Maps.", flush=True)
+    print("  3. ЗАКРОЙТЕ это окно Chrome (Cmd+Q или крестик) —", flush=True)
+    print("     GM1 автоматически подхватит сессию и начнёт сбор 35+ отзывов!", flush=True)
+    print("=" * 66 + "\n", flush=True)
+
+    # Wait up to 15s for Chrome to spawn and lock the profile
+    spawned = False
+    for _ in range(30):
+        if _is_chrome_running_with_profile(profile_dir):
+            spawned = True
+            break
+        time.sleep(0.5)
+
+    # Now wait for the user to finish signing in and close Chrome
+    waited = 0.0
+    if spawned:
+        while _is_chrome_running_with_profile(profile_dir) and waited < timeout_sec:
+            time.sleep(1.0)
+            waited += 1.0
+    else:
+        # Fallback if Chrome launched detached without matching pgrep
+        if sys.stdin.isatty():
+            input("  >>> После входа и закрытия Chrome нажмите Enter для продолжения... ")
+        else:
+            time.sleep(20)
+
+    # Clean up stale SingletonLock if Chrome exited abnormally
+    time.sleep(1.0)
+    print("[GM1] Chrome закрыт — продолжаем с сохранённой сессией.", flush=True)
+    return True
+
+
+def _profile_has_session_files(profile_dir: Path) -> bool:
+    if not profile_dir.exists():
+        return False
+    return (profile_dir / "Default" / "Cookies").exists() or (profile_dir / "Default" / "Network" / "Cookies").exists()
+
+
+# ---------------------------------------------------------------------------
+# GM1 Deep Scraper Engine
+# ---------------------------------------------------------------------------
+
+class GM1Enricher:
+    def __init__(
+        self,
+        profile_dir: Path = DEFAULT_CHROME_PROFILE_DIR,
+        headless: bool = True,
+        max_reviews: int = 35,
+        use_auth: bool = True,
+        force_reauth: bool = False,
+    ):
+        self.profile_dir = profile_dir
         self.headless = headless
         self.max_reviews = max_reviews
-        self.verbose = verbose
+        self.use_auth = use_auth
+        self.force_reauth = force_reauth
         self.playwright = None
         self.browser = None
         self.context: Optional[BrowserContext] = None
+        self.is_authenticated = False
 
-    async def start(self):
-        self.playwright = await async_playwright().start()
-        if CHROME_PROFILE_DIR.exists() and any(CHROME_PROFILE_DIR.iterdir()):
+    async def _launch_context(self, use_persistent_profile: bool):
+        if not self.playwright:
+            self.playwright = await async_playwright().start()
+
+        if use_persistent_profile and self.profile_dir.exists() and any(self.profile_dir.iterdir()):
             self.context = await self.playwright.chromium.launch_persistent_context(
-                user_data_dir=str(CHROME_PROFILE_DIR),
+                user_data_dir=str(self.profile_dir),
                 channel="chrome",
                 headless=self.headless,
                 viewport={"width": 1440, "height": 960},
                 locale="en-US",
                 extra_http_headers={"Accept-Language": "en-US,en;q=0.9"},
-                ignore_default_args=["--enable-automation"],
-                args=["--disable-blink-features=AutomationControlled", "--no-sandbox"],
+                ignore_default_args=[
+                    "--use-mock-keychain",
+                    "--password-store=basic",
+                    "--enable-automation",
+                ],
+                args=[
+                    "--disable-blink-features=AutomationControlled",
+                    "--no-sandbox",
+                    "--disable-dev-shm-usage",
+                    "--disable-infobars",
+                ],
             )
         else:
             self.browser = await self.playwright.chromium.launch(
@@ -294,23 +414,86 @@ class GMapsDeepEnricher:
                 "locale": "en-US",
                 "extra_http_headers": {"Accept-Language": "en-US,en;q=0.9"},
             }
-            if AUTH_FILE.exists():
+            if use_persistent_profile and AUTH_FILE.exists():
                 ctx_kwargs["storage_state"] = str(AUTH_FILE)
             self.context = await self.browser.new_context(**ctx_kwargs)
 
-        # Block heavy media & analytics for speed (we already have Pass-1 photos)
         await self.context.route(
             re.compile(r"(\.png|\.jpg|\.jpeg|\.webp|\.gif|\.woff|\.woff2|\.ttf|google-analytics|doubleclick|maps/vt)"),
             lambda route: route.abort(),
         )
 
-    async def close(self):
-        for obj in (self.context, self.browser, self.playwright):
+    async def _close_context_only(self):
+        for obj in (self.context, self.browser):
             if obj:
                 try:
-                    await obj.close() if obj is not self.playwright else await obj.stop()
+                    await obj.close()
                 except Exception:
                     pass
+        self.context = None
+        self.browser = None
+
+    async def _verify_google_signed_in(self) -> bool:
+        """Open Google Maps briefly and verify whether a Google Account is signed in."""
+        page = await self.context.new_page()
+        try:
+            if HAS_STEALTH:
+                await Stealth().apply_stealth_async(page)
+            await page.goto("https://www.google.com/maps?hl=en", timeout=25000, wait_until="domcontentloaded")
+            await asyncio.sleep(1.8)
+            signed_in = await page.evaluate("""() => {
+                // Signed-in users have a Google Account avatar link/button and NO 'Sign in' button
+                const acct = document.querySelector("a[aria-label*='Google Account' i], button[aria-label*='Google Account' i], img.gb_O, a[href*='SignOutOptions']");
+                const signIn = document.querySelector("a[href*='ServiceLogin'], a.gb_Va, button[aria-label='Sign in']");
+                if (acct) return true;
+                if (signIn) return false;
+                return false;
+            }""")
+            return bool(signed_in)
+        except Exception:
+            return False
+        finally:
+            try:
+                await page.close()
+            except Exception:
+                pass
+
+    async def start(self):
+        if not self.use_auth:
+            await self._launch_context(use_persistent_profile=False)
+            self.is_authenticated = False
+            print("[GM1] Mode: GUEST (--no-auth) -> 5 reviews + all Review Topic chips + hours/about", flush=True)
+            return
+
+        # Step 1: If forced reauth or profile doesn't have session cookies yet -> open native Chrome right away!
+        if self.force_reauth or (not _profile_has_session_files(self.profile_dir) and not AUTH_FILE.exists()):
+            launch_native_chrome_login(self.profile_dir)
+
+        # Step 2: Launch Playwright with the authenticated profile and verify login is active
+        await self._launch_context(use_persistent_profile=True)
+        self.is_authenticated = await self._verify_google_signed_in()
+
+        # Step 3: If cookies expired / user wasn't signed in yet -> close context, launch native Chrome, re-verify!
+        if not self.is_authenticated:
+            print("[GM1] Google-сессия не найдена или истекла — запускаем авторизацию в Chrome...", flush=True)
+            await self._close_context_only()
+            launch_native_chrome_login(self.profile_dir)
+            await self._launch_context(use_persistent_profile=True)
+            self.is_authenticated = await self._verify_google_signed_in()
+
+        if self.is_authenticated:
+            print(f"[GM1] Auth: SIGNED IN (deep review scroll up to {self.max_reviews} reviews/company!)", flush=True)
+        else:
+            print("[GM1] Auth: NOT SIGNED IN (fallback to 5 reviews + all Review Topic chips + hours/about)", flush=True)
+
+    async def close(self):
+        await self._close_context_only()
+        if self.playwright:
+            try:
+                await self.playwright.stop()
+            except Exception:
+                pass
+            self.playwright = None
 
     def _normalize_url(self, url: str) -> str:
         if "hl=" in url:
@@ -327,7 +510,6 @@ class GMapsDeepEnricher:
             pass
 
     async def _extract_overview(self, page: Page) -> Dict[str, Any]:
-        # Expand hours dropdown if collapsed
         try:
             oh_btn = page.locator("button[data-item-id*='oh'], div[aria-label*='Hours'], span[aria-label*='Hours']").first
             if await oh_btn.count() > 0:
@@ -336,7 +518,6 @@ class GMapsDeepEnricher:
         except Exception:
             pass
 
-        # Scroll overview pane down slightly to load Profiles / Updates / Q&A blocks
         try:
             for _ in range(3):
                 await page.evaluate("""() => {
@@ -344,7 +525,6 @@ class GMapsDeepEnricher:
                     if (pane) pane.scrollBy(0, 900);
                 }""")
                 await asyncio.sleep(0.3)
-            # Scroll back up
             await page.evaluate("""() => {
                 const pane = document.querySelector("div.m6QErb.DxyBCb.kA9KIf.dS8AEf") || document.querySelector("div[role='main']");
                 if (pane) pane.scrollTo(0, 0);
@@ -356,11 +536,9 @@ class GMapsDeepEnricher:
         data = await page.evaluate("""() => {
             const clean = (s) => (s || "").replace(/[\\ue000-\\uf8ff]/g, "").replace(/\\s+/g, " ").trim();
 
-            // 1. Primary Category
             const catBtn = document.querySelector("button.DkEaL, button[jsaction*='category']");
             const primaryCategory = catBtn ? clean(catBtn.innerText) : "";
 
-            // 2. Address & Service Area
             const addrEl = document.querySelector("button[data-item-id='address']");
             const address = addrEl ? clean(addrEl.innerText) : "";
 
@@ -379,7 +557,6 @@ class GMapsDeepEnricher:
                 }
             }
 
-            // 3. Hours (table rows + aria-label fallback)
             const schedule = {};
             const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
             const rows = Array.from(document.querySelectorAll("table.eK4R0e tr, table.WgFkxc tr"));
@@ -391,7 +568,6 @@ class GMapsDeepEnricher:
                     if (d && h) schedule[d] = h;
                 }
             }
-            // Fallback from aria-label on hours container
             let hoursAria = "";
             const ohEl = document.querySelector("[aria-label*='Monday'], [aria-label*='Open 24 hours'], button[data-item-id*='oh']");
             if (ohEl) {
@@ -405,7 +581,6 @@ class GMapsDeepEnricher:
                 }
             }
 
-            // 4. Website + Social Profiles (from authority + Profiles section + all external links)
             const webEl = document.querySelector("a[data-item-id='authority']");
             const website = webEl ? (webEl.getAttribute("href") || "") : "";
 
@@ -425,7 +600,6 @@ class GMapsDeepEnricher:
             const allLinks = Array.from(document.querySelectorAll("a[href]"));
             for (const a of allLinks) {
                 let href = a.getAttribute("href") || "";
-                // Unwrap google redirect links if any
                 const qm = href.match(/[?&](?:q|url)=([^&]+)/);
                 if (href.includes("google.com/url") && qm) {
                     try { href = decodeURIComponent(qm[1]); } catch(e) {}
@@ -439,12 +613,10 @@ class GMapsDeepEnricher:
                 }
             }
 
-            // 5. Inline Owner Description snippet if present on Overview
             let overviewSummary = "";
             const sumEl = document.querySelector("div.PYvSYb, div.WeS02d");
             if (sumEl) overviewSummary = clean(sumEl.innerText);
 
-            // 6. Questions & Answers visible on Overview
             const qa = [];
             const qaBlocks = Array.from(document.querySelectorAll("div.tXNTee, div.E7nO4c, div[jslog*='question']"));
             for (const qb of qaBlocks) {
@@ -454,7 +626,6 @@ class GMapsDeepEnricher:
                 }
             }
 
-            // 7. Owner Updates / Posts visible on Overview
             const updates = [];
             const postEls = Array.from(document.querySelectorAll("div.s4ghve, div.C8TUKc, div.F7nN4b"));
             for (const pe of postEls) {
@@ -478,7 +649,6 @@ class GMapsDeepEnricher:
             };
         }""")
 
-        # Compute structured hours flags
         sched = data.get("hours_schedule") or {}
         sched_blob = " ".join(f"{k}: {v}" for k, v in sched.items()) + " " + (data.get("hours_aria") or "")
         is_24_7 = bool(re.search(r"open\s+24\s+hours", sched_blob, re.I))
@@ -514,10 +684,9 @@ class GMapsDeepEnricher:
         except Exception:
             return {"owner_description": "", "attributes": {}}
 
-        about_data = await page.evaluate("""() => {
+        return await page.evaluate("""() => {
             const clean = (s) => (s || "").replace(/[\\ue000-\\uf8ff]/g, "").replace(/\\s+/g, " ").trim();
 
-            // Official owner description ("From <Company Name>")
             let ownerDesc = "";
             const descEls = Array.from(document.querySelectorAll("div.PbZDve span.HlvSq, div.PYvSYb, span.HlvSq"));
             for (const el of descEls) {
@@ -527,7 +696,6 @@ class GMapsDeepEnricher:
                 }
             }
 
-            // Grouped GBP attributes (e.g., From the business, Service options, Payments, Accessibility)
             const attributes = {};
             const sections = Array.from(document.querySelectorAll("div.iP2t7d"));
             for (const sec of sections) {
@@ -537,7 +705,6 @@ class GMapsDeepEnricher:
                 const lis = Array.from(sec.querySelectorAll("li.hpLkke, li"));
                 for (const li of lis) {
                     const rawTxt = li.innerText || "";
-                    // Skip negative attributes: Google uses \ue033 (prohibited icon) for "No/Not available" vs \ue5ca (checkmark)
                     if (rawTxt.includes("\\ue033")) continue;
                     const aria = (li.getAttribute("aria-label") || "").toLowerCase();
                     const span = li.querySelector("span[aria-label]") || li;
@@ -556,7 +723,6 @@ class GMapsDeepEnricher:
 
             return { owner_description: ownerDesc, attributes };
         }""")
-        return about_data
 
     async def _extract_deep_reviews(self, page: Page) -> Dict[str, Any]:
         rev_tab = page.locator("button[role='tab'][aria-label*='Reviews' i], button[role='tab']:has-text('Reviews')").first
@@ -565,11 +731,11 @@ class GMapsDeepEnricher:
 
         try:
             await rev_tab.click(timeout=2500)
-            await asyncio.sleep(0.9)
+            await asyncio.sleep(1.0)
         except Exception:
             return {"review_topics": [], "reviews_deep": []}
 
-        # 1. Extract Review Topic Chips strictly inside main review panel (ignore top map filter bar!)
+        # 1. Extract Review Topic Chips strictly inside main review panel
         topics = await page.evaluate("""() => {
             const clean = (s) => (s || "").replace(/[\\ue000-\\uf8ff]/g, "").replace(/\\s+/g, " ").trim();
             const main = document.querySelector("div[role='main']") || document;
@@ -591,10 +757,10 @@ class GMapsDeepEnricher:
             return chips;
         }""")
 
-        # 2. Scroll the VISIBLE active Reviews pane until we reach max_reviews or end of list
+        # 2. Scroll the VISIBLE active Reviews pane until max_reviews or end of list
         prev_count = 0
         stagnant_rounds = 0
-        max_scrolls = max(6, self.max_reviews // 3 + 4)
+        max_scrolls = max(8, self.max_reviews // 2 + 6)
         for _ in range(max_scrolls):
             cur_count = await page.evaluate("""() => {
                 document.querySelectorAll("button.w8nwRe, button[aria-label='See more']").forEach(b => {
@@ -610,14 +776,14 @@ class GMapsDeepEnricher:
                 break
             if cur_count == prev_count:
                 stagnant_rounds += 1
-                if stagnant_rounds >= 2:
+                if stagnant_rounds >= (3 if self.is_authenticated else 2):
                     break
             else:
                 stagnant_rounds = 0
             prev_count = cur_count
-            await asyncio.sleep(0.45)
+            await asyncio.sleep(0.65 if self.is_authenticated else 0.4)
 
-        # Final expand + extraction with strict star parsing and modern div.MyEned text selector
+        # Final expand + extraction with strict star parsing and div.MyEned text selector
         reviews = await page.evaluate("""(maxRevs) => {
             document.querySelectorAll("button.w8nwRe, button[aria-label='See more']").forEach(b => {
                 try { b.click(); } catch(e) {}
@@ -630,7 +796,6 @@ class GMapsDeepEnricher:
                 const author = authorEl ? clean(authorEl.innerText) : "";
                 if (!author) continue;
 
-                // Strict star rating extraction (never fake 5.0 if missing!)
                 let rating = null;
                 const starEl = c.querySelector("span.kvMYJc[aria-label], span[role='img'][aria-label*='star' i]");
                 if (starEl) {
@@ -641,14 +806,12 @@ class GMapsDeepEnricher:
                 const dateEl = c.querySelector("span.rsqaWe");
                 const dateText = dateEl ? clean(dateEl.innerText) : "";
 
-                // Modern Google Maps uses div.MyEned (contains span.wiI7fc or direct text + optional Price assessment)
                 let text = "";
                 const textEl = c.querySelector("div.MyEned span.wiI7fc, span.wiI7fc, div.MyEned");
                 if (textEl) {
                     text = clean(textEl.innerText).replace(/\\s*More$/, "").trim();
                 }
 
-                // Clean owner response (strip "Response from the owner X ago")
                 let ownerResp = "";
                 const respBody = c.querySelector("div.CDe7pd div.wiI7fc, div.CDe7pd span.wiI7fc");
                 if (respBody) {
@@ -702,7 +865,6 @@ class GMapsDeepEnricher:
             about = await self._extract_about(page)
             rev_pack = await self._extract_deep_reviews(page)
 
-            # Prefer About description; fallback to Overview summary if About was empty
             if not about.get("owner_description") and overview.get("overview_summary"):
                 about["owner_description"] = overview["overview_summary"]
 
@@ -712,6 +874,7 @@ class GMapsDeepEnricher:
                 "city": item.get("city", ""),
                 "state": item.get("state", ""),
                 "maps_url": url,
+                "gm1_auth": self.is_authenticated,
                 "enriched_at": datetime.now(timezone.utc).isoformat(),
                 "elapsed_sec": round(time.time() - t0, 1),
                 "primary_category": overview["primary_category"],
@@ -736,6 +899,7 @@ class GMapsDeepEnricher:
                 "slug": slug,
                 "name": item.get("name", ""),
                 "maps_url": url,
+                "gm1_auth": self.is_authenticated,
                 "enriched_at": datetime.now(timezone.utc).isoformat(),
                 "elapsed_sec": round(time.time() - t0, 1),
                 "error": str(e),
@@ -794,13 +958,13 @@ async def run_pipeline(args):
     input_path = Path(args.input).resolve()
     output_path = Path(args.output).resolve()
     output_path.parent.mkdir(parents=True, exist_ok=True)
+    profile_dir = Path(args.profile).resolve()
 
     targets = load_targets(input_path)
     if args.slug:
         wanted = {s.strip() for s in args.slug.split(",") if s.strip()}
         targets = [t for t in targets if t["slug"] in wanted]
 
-    # Load existing results when resuming
     existing: Dict[str, Dict[str, Any]] = {}
     if args.resume and output_path.exists():
         try:
@@ -817,14 +981,21 @@ async def run_pipeline(args):
         pending = pending[: args.limit]
 
     print(
-        f"[gmaps_deep_enricher] Targets: {len(targets)} | Already done: {len(existing)} | "
-        f"Running now: {len(pending)} (max_reviews={args.max_reviews})"
+        f"[GM1] Targets: {len(targets)} | Already done: {len(existing)} | "
+        f"Running now: {len(pending)} (max_reviews={args.max_reviews}, auth={'OFF' if args.no_auth else 'AUTO'})",
+        flush=True,
     )
     if not pending:
-        print("[gmaps_deep_enricher] Nothing to process.")
+        print("[GM1] Nothing to process.", flush=True)
         return
 
-    enricher = GMapsDeepEnricher(headless=not args.headed, max_reviews=args.max_reviews)
+    enricher = GM1Enricher(
+        profile_dir=profile_dir,
+        headless=not args.headed,
+        max_reviews=args.max_reviews,
+        use_auth=not args.no_auth,
+        force_reauth=args.reauth,
+    )
     await enricher.start()
     results_map = dict(existing)
     try:
@@ -832,12 +1003,11 @@ async def run_pipeline(args):
             rec = await enricher.enrich_one(item)
             results_map[rec["slug"]] = rec
 
-            # Save incrementally after every contractor
             ordered = [results_map[t["slug"]] for t in targets if t["slug"] in results_map]
             output_path.write_text(json.dumps(ordered, ensure_ascii=False, indent=2), encoding="utf-8")
 
             if rec.get("error"):
-                print(f"  [{idx}/{len(pending)}] ERR {rec['slug']}: {rec['error']}")
+                print(f"  [{idx}/{len(pending)}] ERR {rec['slug']}: {rec['error']}", flush=True)
             else:
                 sigs = rec.get("signals", {})
                 active_sigs = [k for k, v in sigs.items() if isinstance(v, dict) and v.get("enabled")]
@@ -848,7 +1018,8 @@ async def run_pipeline(args):
                     f"cat='{rec['primary_category']}' | hrs={len(rec['hours']['schedule'])}d "
                     f"(24/7={rec['hours']['is_24_7']}) | about_attrs={attrs_cnt} | "
                     f"desc={len(rec['about']['owner_description'])}ch | topics={len(rec['review_topics'])} | "
-                    f"revs={rec['reviews_deep_count']} | profiles={profs} | signals={active_sigs}"
+                    f"revs={rec['reviews_deep_count']} | profiles={profs} | signals={active_sigs}",
+                    flush=True,
                 )
 
             if idx < len(pending):
@@ -856,20 +1027,23 @@ async def run_pipeline(args):
     finally:
         await enricher.close()
 
-    print(f"\n[gmaps_deep_enricher] Saved {len(results_map)} enriched records -> {output_path}")
+    print(f"\n[GM1] Saved {len(results_map)} enriched records -> {output_path}", flush=True)
 
 
 def main():
-    parser = argparse.ArgumentParser(description="gmaps_deep_enricher — Pass-2 Deep Google Maps Enricher")
+    parser = argparse.ArgumentParser(description="GM1 — Zonus Pass-2 Deep Google Maps Enricher (Auto-Auth)")
     parser.add_argument("--input", default="site_data/leads_150.json", help="Input JSON or SQLite DB path")
-    parser.add_argument("--output", default="site_data/enriched_deep.json", help="Output JSON path")
+    parser.add_argument("--output", default="site_data/gm1_enriched.json", help="Output JSON path")
+    parser.add_argument("--profile", default=str(DEFAULT_CHROME_PROFILE_DIR), help="Persistent Chrome profile dir for Google auth")
     parser.add_argument("--limit", type=int, default=0, help="Max companies to process in this run (0 = all)")
     parser.add_argument("--slug", default="", help="Comma-separated slug(s) to enrich")
     parser.add_argument("--resume", action="store_true", help="Skip slugs already present in output JSON")
-    parser.add_argument("--max-reviews", type=int, default=30, help="Target number of reviews to extract per company")
+    parser.add_argument("--max-reviews", type=int, default=35, help="Target number of reviews per company (default 35)")
+    parser.add_argument("--reauth", action="store_true", help="Force opening Google Chrome to sign in before scraping")
+    parser.add_argument("--no-auth", action="store_true", help="Skip Google login (guest mode: 5 reviews + all topic chips)")
     parser.add_argument("--delay-min", type=float, default=1.0, help="Min polite delay between profiles (sec)")
     parser.add_argument("--delay-max", type=float, default=2.2, help="Max polite delay between profiles (sec)")
-    parser.add_argument("--headed", action="store_true", help="Run Chromium visibly (non-headless)")
+    parser.add_argument("--headed", action="store_true", help="Run Playwright Chromium visibly (non-headless)")
     args = parser.parse_args()
     asyncio.run(run_pipeline(args))
 
