@@ -367,6 +367,204 @@ def find_unique_quote(
     return None
 
 
+def reconcile_lead_truth(lead: Dict[str, Any], gm1_rec: Optional[Dict[str, Any]], all_positive_pool: List[Dict[str, Any]]) -> None:
+    """
+    Single Source of Truth normalizer:
+    1. Reconciles services vs equipment so equipment NEVER claims machinery for an unoffered service.
+    2. Rebuilds offer.headlineEn/Ru & copy.heroSubEn/Ru strictly from verified services (Zero Fabrication).
+    """
+    svcs = lead.get("services") or []
+    svc_keys = {s["key"] for s in svcs}
+    rev_blob = " ".join((r.get("text") or "").lower() for r in all_positive_pool)
+
+    # If a company explicitly has sealcoating mentioned multiple times in deep reviews (e.g. rocky-mountain-asphalt-service)
+    # and already had sealcoating gear, ensure sealcoating is in services rather than contradicting equipment
+    if "sealcoating" not in svc_keys and re.search(r"\b(sealcoat|seal\s*coat|squeegee.*seal|sealed\s+(?:my|our|the)\s+(?:asphalt\s+)?driveway)\b", rev_blob):
+        svcs.append({
+            "key": "sealcoating",
+            "titleEn": "Asphalt Sealcoating",
+            "titleRu": "Силкоатинг (защитная герметизация асфальта)",
+            "specEn": "Surface prep + full protective coat",
+            "specRu": "Очистка основания + сплошной защитный слой",
+            "descEn": "Protective sealcoat application shielding driveways and paved areas from UV oxidation, moisture, oil spots, and freeze-thaw wear.",
+            "descRu": "Нанесение защитного покрытия на асфальт для защиты от влаги, ультрафиолета, масляных пятен и разрушения в холодный сезон.",
+        })
+        lead["services"] = svcs
+        svc_keys.add("sealcoating")
+
+    has_paving = bool(svc_keys & {"driveway_paving", "private_roads", "grading_drainage"})
+    has_patch = "patching_repair" in svc_keys
+    has_seal = "sealcoating" in svc_keys
+    has_crack = "crack_filling" in svc_keys
+    has_comm = "parking_lots" in svc_keys
+    has_stripe = "line_striping" in svc_keys
+    is_striping_only = svc_keys.issubset({"line_striping", "parking_lots"}) and not has_paving and not has_seal and not has_patch
+
+    # 1. Strictly gate equipment by verified services (zero contradictory machinery!)
+    clean_eq = []
+    for eq in (lead.get("equipment") or []):
+        et = ((eq.get("titleEn") or "") + " " + (eq.get("descEn") or "")).lower()
+        if re.search(r"paving\s*&\s*compaction|hot-mix\s+asphalt\s+placement|asphalt\s+paver|vibratory\s+roller", et):
+            if not (has_paving or has_patch):
+                continue
+        if re.search(r"sealcoat|squeegee|spray\s+tank", et):
+            if not has_seal:
+                continue
+        if re.search(r"crack\s+routing|hot-seal\s+gear|crack-fill", et):
+            if not (has_crack or has_seal):
+                continue
+        if re.search(r"airless\s+line\s+striping|stencil\s+kit", et):
+            if not has_stripe:
+                continue
+        clean_eq.append(eq)
+    lead["equipment"] = clean_eq
+
+    # 2. Strictly gate Standards (pains) descriptions against unoffered services
+    clean_pains = []
+    for p in (lead.get("pains") or []):
+        pc = dict(p)
+        if pc.get("key") == "drainage_grade" and not (has_paving or has_patch):
+            continue
+        if pc.get("key") == "clean_edges" and not has_seal:
+            # Keep clean_edges for paving/striping only with clean non-sealant copy
+            if re.search(r"overspray|sealant|sealer", (pc.get("descEn") or "").lower()):
+                pc["titleEn"] = "Clean Borders & Complete Site Cleanup"
+                pc["titleRu"] = "Аккуратные кромки и полная уборка участка"
+                pc["descEn"] = "Crisp, well-defined edges along concrete aprons, walkways, and lawns with full debris cleanup before the crew pulls out."
+                pc["descRu"] = "Ровные кромки вдоль бетонных примыканий, дорожек и газонов с полной уборкой мусора перед отъездом бригады."
+        clean_pains.append(pc)
+    lead["pains"] = clean_pains
+
+    # 3. Rebuild Hero Offer Headline strictly from verified services (NEVER say 'Paving' without paving!)
+    city = lead.get("city") or ""
+    loc_en = f"{city}, {lead['state']}" if city else lead["state"]
+    loc_ru = f"{city}, {lead['stateRu']}" if city else lead["stateRu"]
+
+    if is_striping_only:
+        h_en = f"Parking Lot Line Striping & Markings in {loc_en}"
+        h_ru = f"Разметка парковок и нанесение дорожных знаков в {loc_ru}"
+    elif has_paving and has_seal:
+        h_en = f"Asphalt Paving & Protective Sealcoating in {loc_en}"
+        h_ru = f"Асфальтирование и защитный силкоатинг в {loc_ru}"
+    elif has_paving and has_comm:
+        h_en = f"Driveway & Parking Lot Paving in {loc_en}"
+        h_ru = f"Асфальтирование заездов и парковок в {loc_ru}"
+    elif has_paving and has_patch:
+        h_en = f"Driveway Paving & Asphalt Repair in {loc_en}"
+        h_ru = f"Укладка и ремонт асфальта в {loc_ru}"
+    elif has_paving:
+        h_en = f"Asphalt Driveway Paving in {loc_en}"
+        h_ru = f"Асфальтирование заездов и площадок в {loc_ru}"
+    elif has_seal and has_crack:
+        h_en = f"Asphalt Sealcoating & Hot Crack Sealing in {loc_en}"
+        h_ru = f"Силкоатинг асфальта и герметизация трещин в {loc_ru}"
+    elif has_seal and has_stripe:
+        h_en = f"Asphalt Sealcoating & Line Striping in {loc_en}"
+        h_ru = f"Силкоатинг и разметка парковок в {loc_ru}"
+    elif has_seal and has_patch:
+        h_en = f"Asphalt Sealcoating & Surface Patching in {loc_en}"
+        h_ru = f"Силкоатинг и локальный ремонт асфальта в {loc_ru}"
+    elif has_seal and has_comm:
+        h_en = f"Driveway & Parking Lot Sealcoating in {loc_en}"
+        h_ru = f"Силкоатинг заездов и парковок в {loc_ru}"
+    elif has_seal:
+        h_en = f"Asphalt Sealcoating in {loc_en}"
+        h_ru = f"Силкоатинг асфальта в {loc_ru}"
+    elif has_patch and has_comm:
+        h_en = f"Parking Lot Maintenance & Asphalt Patching in {loc_en}"
+        h_ru = f"Обслуживание парковок и ремонт асфальта в {loc_ru}"
+    elif has_comm:
+        h_en = f"Commercial Parking Lot Maintenance in {loc_en}"
+        h_ru = f"Обслуживание коммерческих парковок в {loc_ru}"
+    else:
+        h_en = f"Asphalt Repair & Maintenance in {loc_en}"
+        h_ru = f"Ремонт и обслуживание асфальта в {loc_ru}"
+
+    lead.setdefault("offer", {})["headlineEn"] = h_en
+    lead["offer"]["headlineRu"] = h_ru
+
+    # 4. Rebuild Hero Subheadline & Services Lead strictly from verified services (Zero Fabrication!)
+    props_en, props_ru = [], []
+    if has_paving or has_seal or has_crack or has_patch or "driveway" in rev_blob:
+        if not is_striping_only:
+            props_en.append("residential driveways")
+            props_ru.append("частных подъездных путей")
+    if has_comm or has_stripe:
+        props_en.append("commercial parking lots")
+        props_ru.append("коммерческих парковок")
+    if "private_roads" in svc_keys:
+        props_en.append("private roads")
+        props_ru.append("частных дорог")
+    if not props_en:
+        props_en = ["paved driveways and lots"]
+        props_ru = ["подъездных путей и площадок"]
+
+    prop_en = " and ".join(props_en[:2]) if len(props_en) <= 2 else f"{props_en[0]}, {props_en[1]}, and {props_en[2]}"
+    prop_ru = " и ".join(props_ru[:2]) if len(props_ru) <= 2 else f"{props_ru[0]}, {props_ru[1]} и {props_ru[2]}"
+
+    is_family = bool(((gm1_rec or {}).get("signals") or {}).get("family_owned", {}).get("enabled"))
+    if is_striping_only:
+        sub_en = f"Crisp stall lines, ADA stencils, and lot layout updates for {prop_en} across {loc_en}."
+        sub_ru = f"Чёткая разметка парковочных мест, зон ADA и схем движения для {prop_ru} в {loc_ru}."
+        svc_lead_en = f"High-visibility layout and striping work scheduled around customer and tenant traffic in {city or lead['state']}."
+        svc_lead_ru = f"Парковочная разметка и обновление схем движения с удобным графиком работ в {city or lead['stateRu']}."
+    elif has_paving and has_seal:
+        sub_en = f"Asphalt paving, resurfacing, and protective sealcoating for {prop_en} across {loc_en}."
+        sub_ru = f"Укладка асфальта, обновление покрытия и защитный силкоатинг для {prop_ru} в {loc_ru}."
+        svc_lead_en = f"Complete asphalt installation and preventive maintenance tailored to property size in {city or lead['state']}."
+        svc_lead_ru = f"Асфальтирование и профилактическая защита покрытия с подбором технологии под объект в {city or lead['stateRu']}."
+    elif has_paving and "grading_drainage" in svc_keys:
+        sub_en = f"Hot-mix paving, slope grading, and base restoration for {prop_en} in {loc_en}."
+        sub_ru = f"Укладка горячего асфальта, планировка уклонов и восстановление основания для {prop_ru} в {loc_ru}."
+        svc_lead_en = f"New asphalt installations, grading, and structural repairs built for lasting base support in {city or lead['state']}."
+        svc_lead_ru = f"Новое асфальтирование, планировка уклонов и ремонт основания в {city or lead['stateRu']}."
+    elif has_paving:
+        sub_en = f"Full asphalt installation, resurfacing, and structural repairs for {prop_en} in {loc_en}."
+        sub_ru = f"Укладка, обновление и капитальный ремонт асфальта для {prop_ru} в {loc_ru}."
+        svc_lead_en = f"New asphalt installations, overlays, and durable surface work built for local weather in {city or lead['state']}."
+        svc_lead_ru = f"Укладка нового асфальта, обновление слоёв и надёжное основание для климата {city or lead['stateRu']}."
+    elif has_seal and has_stripe:
+        sub_en = f"Protective sealcoating{', hot crack sealing,' if has_crack else ''} and crisp lot striping for {prop_en} in {loc_en}."
+        sub_ru = f"Защитный силкоатинг{', герметизация трещин' if has_crack else ''} и чёткая разметка для {prop_ru} в {loc_ru}."
+        svc_lead_en = f"Preventive sealcoating and high-visibility lot markings built for local weather cycles in {city or lead['state']}."
+        svc_lead_ru = f"Защитный силкоатинг и чёткая парковочная разметка с учётом сезонных перепадов в {city or lead['stateRu']}."
+    elif has_seal and has_crack:
+        sub_en = f"Surface cleaning, hot crack sealing, and protective sealcoating for {prop_en} in {loc_en}."
+        sub_ru = f"Очистка основания, горячая герметизация трещин и защитный силкоатинг для {prop_ru} в {loc_ru}."
+        svc_lead_en = f"Preventive asphalt care and crack protection tailored to surface wear in {city or lead['state']}."
+        svc_lead_ru = f"Профилактическая защита асфальта и герметизация трещин с учётом состояния покрытия в {city or lead['stateRu']}."
+    elif has_seal:
+        sub_en = (
+            f"Family-operated crew handling protective sealcoating for {prop_en} across {loc_en}."
+            if is_family else
+            f"Thorough surface prep and protective sealcoating for {prop_en} across {loc_en}."
+        )
+        sub_ru = (
+            f"Семейная бригада в {loc_ru}: выполняем защитный силкоатинг для {prop_ru} с личным контролем."
+            if is_family else
+            f"Тщательная подготовка поверхности и защитный силкоатинг для {prop_ru} в {loc_ru}."
+        )
+        svc_lead_en = f"Preventive sealcoating and careful border edging built for local weather cycles in {city or lead['state']}."
+        svc_lead_ru = f"Профилактический силкоатинг и аккуратная обработка кромок для климата {city or lead['stateRu']}."
+    elif has_patch:
+        sub_en = f"Targeted asphalt patching and surface restoration for {prop_en} in {loc_en}."
+        sub_ru = f"Локальный ямочный ремонт и восстановление покрытия для {prop_ru} в {loc_ru}."
+        svc_lead_en = f"Durable asphalt patching and commercial surface upkeep tailored to property wear in {city or lead['state']}."
+        svc_lead_ru = f"Долговечный ямочный ремонт и обслуживание асфальтовых площадок в {city or lead['stateRu']}."
+    else:
+        sub_en = f"Scheduled surface care and maintenance for {prop_en} across {loc_en}."
+        sub_ru = f"Плановое обслуживание и уход за покрытием для {prop_ru} в {loc_ru}."
+        svc_lead_en = f"Scheduled commercial and property maintenance tailored to traffic flow in {city or lead['state']}."
+        svc_lead_ru = f"Плановое обслуживание объектов с удобной организацией работ в {city or lead['stateRu']}."
+
+    lead["copy"] = {
+        "heroSubEn": sub_en,
+        "heroSubRu": sub_ru,
+        "servicesLeadEn": svc_lead_en,
+        "servicesLeadRu": svc_lead_ru,
+    }
+
+
 def build_dynamic_modules(
     lead: Dict[str, Any],
     gm1_rec: Dict[str, Any],
@@ -376,12 +574,18 @@ def build_dynamic_modules(
 ) -> List[Dict[str, Any]]:
     """
     Build up to 3 strictly evidence-backed operational highlight modules.
-    Each module ONLY renders if backed by real GM1 signals/attributes.
-    ZERO fabrication, ZERO meta-copy, ZERO clichés.
+    Each module ONLY renders if backed by real GM1 signals/attributes AND
+    wording strictly matches THIS company's verified `services` (Single Source of Truth!).
     """
     sigs = gm1_rec.get("signals") or {}
     about_attrs = (gm1_rec.get("about") or {}).get("attributes") or {}
     service_opts = {x.lower() for x in (about_attrs.get("Service options") or [])}
+    svc_keys = {s["key"] for s in (lead.get("services") or [])}
+    has_paving = bool(svc_keys & {"driveway_paving", "private_roads", "grading_drainage"})
+    has_patch = "patching_repair" in svc_keys
+    has_seal = "sealcoating" in svc_keys
+    has_stripe = "line_striping" in svc_keys
+
     city = lead.get("city") or lead.get("state") or ""
     owner = (lead.get("ownerName") or "").strip()
     modules = []
@@ -391,6 +595,17 @@ def build_dynamic_modules(
     if comm_sig.get("enabled"):
         sched_en = "Weekend and off-hours scheduling keeps lots accessible for tenants, staff, and visitors." if (hours_pack["weekendHours"] or hours_pack["is247"]) else "Phased work zones keep business entrances and resident access moving smoothly."
         sched_ru = "Работаем по выходным и в нерабочие часы, чтобы не перекрывать доступ жильцам и клиентам." if (hours_pack["weekendHours"] or hours_pack["is247"]) else "Поэтапная организация работ сохраняет проезд для жильцов, сотрудников и посетителей."
+        if has_paving:
+            act_en, act_ru = "Scheduled paving and surface maintenance", "Плановое асфальтирование и обслуживание"
+        elif has_seal and has_stripe:
+            act_en, act_ru = "Scheduled sealcoating and line striping", "Плановый силкоатинг и разметка"
+        elif has_seal:
+            act_en, act_ru = "Scheduled sealcoating and protective maintenance", "Плановый силкоатинг и защитный уход"
+        elif has_stripe:
+            act_en, act_ru = "Scheduled lot striping and layout updates", "Плановая разметка и обновление схем"
+        else:
+            act_en, act_ru = "Scheduled surface maintenance and repairs", "Плановое обслуживание и ремонт"
+
         q = pick_sentence_for_signal(
             all_positive_pool,
             comm_sig.get("evidence") or [],
@@ -405,8 +620,8 @@ def build_dynamic_modules(
             "tagRu": "Коммерция и HOA",
             "titleEn": "Parking Lots, HOAs & Multi-Unit Properties",
             "titleRu": "Парковки, жилые комплексы (HOA) и бизнес-объекты",
-            "descEn": f"Scheduled maintenance and paving for commercial lots, churches, and community roads around {city}. {sched_en}",
-            "descRu": f"Плановое обслуживание и асфальтирование парковок, дорог HOA и коммерческих площадок в {city}. {sched_ru}",
+            "descEn": f"{act_en} for commercial lots, churches, and community properties around {city}. {sched_en}",
+            "descRu": f"{act_ru} для парковок, дорог HOA и коммерческих площадок в {city}. {sched_ru}",
             "quoteAuthor": q[0] if q else None,
             "quoteText": q[1] if q else None,
         })
@@ -420,14 +635,14 @@ def build_dynamic_modules(
             title_en = "Veteran-Owned Crew With Direct Accountability"
             title_ru = "Дисциплина и личная ответственность на каждом объекте"
             desc_en = (
-                f"Led directly by {owner} and crew — clear timelines, thorough site prep, and disciplined execution from first call to final walkthrough."
+                f"Led directly by {owner} and crew — clear timelines, thorough prep, and disciplined execution from first call to final walkthrough."
                 if owner else
-                "Clear timelines, thorough site prep, and disciplined execution from the initial walkthrough to final inspection."
+                "Clear timelines, thorough prep, and disciplined execution from the initial walkthrough to final inspection."
             )
             desc_ru = (
                 f"Бригадой лично руководит {owner}: чёткие сроки, аккуратная подготовка и контроль результата на каждом этапе."
                 if owner else
-                "Чёткие сроки, тщательная подготовка основания и личный контроль качества от замера до сдачи объекта."
+                "Чёткие сроки, тщательная подготовка и личный контроль качества от замера до сдачи объекта."
             )
             q = pick_sentence_for_signal(all_positive_pool, vet_sig.get("evidence") or [], ["veteran", "owner", "disciplin", "proud", "accountab"], used_authors)
         else:
@@ -437,7 +652,7 @@ def build_dynamic_modules(
             desc_en = (
                 f"You work directly with {owner} and the family crew — no handoffs to unknown subcontractors, just consistent care for your property."
                 if owner else
-                "You deal directly with the family crew doing the work — no handoffs to outside subcontractors and direct care for every driveway."
+                "You deal directly with the family crew doing the work — no handoffs to outside subcontractors and direct care for every job."
             )
             desc_ru = (
                 f"На объекте работает сама семейная бригада во главе с {owner} — без передачи заказа случайным субподрядчикам."
@@ -459,7 +674,7 @@ def build_dynamic_modules(
             "quoteText": q[1] if q else None,
         })
 
-    # Module 3: Backed Workmanship & Accountability
+    # Module 3: Backed Workmanship & Accountability (wording matched strictly to services!)
     war_sig = sigs.get("warranty_licensing") or {}
     if war_sig.get("enabled"):
         q = pick_sentence_for_signal(
@@ -470,19 +685,31 @@ def build_dynamic_modules(
         )
         if q:
             used_authors.add(q[0])
+        if has_paving or has_patch:
+            w_title_en = "Standing Behind Every Driveway & Repair"
+            w_desc_en = "Thorough prep, written scope, and real follow-through after the job is done — if an edge or seam needs attention, the crew comes back to make it right."
+            w_desc_ru = "Тщательная подготовка, зафиксированный объём работ и реальная поддержка после сдачи — бригада отвечает за свой результат."
+        elif has_seal:
+            w_title_en = "Standing Behind Every Sealcoating Job"
+            w_desc_en = "Thorough surface cleaning, neat edging, written scope, and real follow-through — if any spot needs touch-up after curing, the crew comes back to make it right."
+            w_desc_ru = "Тщательная очистка, аккуратные кромки, понятная смета и реальная поддержка — если после высыхания потребуется доработка, бригада всё исправит."
+        else:
+            w_title_en = "Standing Behind Every Completed Project"
+            w_desc_en = "Clear written scope, crisp execution, and accountable follow-through after completion so every client gets lasting value."
+            w_desc_ru = "Зафиксированный объём работ, аккуратное исполнение и личная ответственность бригады за результат после сдачи."
         modules.append({
             "key": "warranty_backed",
             "tagEn": "Backed Workmanship",
             "tagRu": "Ответственность за результат",
-            "titleEn": "Standing Behind Every Driveway & Patch",
+            "titleEn": w_title_en,
             "titleRu": "Поддержка после сдачи и гарантия качества работ",
-            "descEn": "Proper base prep, written scope, and real follow-through after the job is done — if an edge or seam needs attention, the crew comes back to make it right.",
-            "descRu": "Правильная подготовка основания, зафиксированный объём работ и реальная поддержка после сдачи — бригада отвечает за свой результат.",
+            "descEn": w_desc_en,
+            "descRu": w_desc_ru,
             "quoteAuthor": q[0] if q else None,
             "quoteText": q[1] if q else None,
         })
 
-    # Module 4: Fast Photo / Online Estimates OR 24/7 / Weekend Scheduling (only if < 3 modules so far)
+    # Module 4: Fast Photo / Online Estimates OR 24/7 / Weekend Scheduling
     est_sig = sigs.get("photo_online_estimates") or {}
     fast_sig = sigs.get("emergency_fast") or {}
     has_online_est = bool(est_sig.get("enabled")) or ("online estimates" in service_opts)
@@ -516,6 +743,16 @@ def build_dynamic_modules(
             )
             if q:
                 used_authors.add(q[0])
+            urgent_en = (
+                "Round-the-clock availability for urgent repairs, commercial lots, and tight property schedules."
+                if (has_paving or has_patch) else
+                "Round-the-clock availability for tight commercial schedules, weather windows, and quick turnarounds."
+            )
+            urgent_ru = (
+                "Круглосуточная готовность для срочного ремонта покрытия, коммерческих парковок и объектов с плотным графиком."
+                if (has_paving or has_patch) else
+                "Круглосуточная готовность для объектов с плотным графиком, ночных работ и быстрых сроков."
+            )
             modules.append({
                 "key": "fast_dispatch",
                 "tagEn": "24/7 Availability" if hours_pack["is247"] else "Fast Turnaround",
@@ -523,13 +760,11 @@ def build_dynamic_modules(
                 "titleEn": "Rapid Response & Flexible Scheduling",
                 "titleRu": "Быстрый отклик и удобное время проведения работ",
                 "descEn": (
-                    "Round-the-clock availability for urgent asphalt patching, commercial lots, and tight property schedules."
-                    if hours_pack["is247"] else
+                    urgent_en if hours_pack["is247"] else
                     "Prompt quote callbacks and flexible weekday or weekend scheduling to fit around weather windows and your routine."
                 ),
                 "descRu": (
-                    "Круглосуточная готовность для срочного ремонта покрытия, коммерческих парковок и объектов с плотным графиком."
-                    if hours_pack["is247"] else
+                    urgent_ru if hours_pack["is247"] else
                     "Быстрая обратная связь по заявкам и гибкий график с учётом погодных окон и вашего расписания."
                 ),
                 "quoteAuthor": q[0] if q else None,
@@ -689,6 +924,7 @@ def main():
 
         # 4. Re-assign strictly unique reviewer quotes for Band 4 (#standards) from FULL positive pool
         full_pool = main_revs + leftover_deep
+        reconcile_lead_truth(lead, gm1, full_pool)
         used_quote_authors = set()
         if hero_idx is not None and hero_idx < len(main_revs):
             used_quote_authors.add((main_revs[hero_idx].get("author") or "").strip())

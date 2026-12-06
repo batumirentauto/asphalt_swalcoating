@@ -1538,10 +1538,19 @@ SHARED_JS = r"""
     const state = { service: 'sealcoat', area: 'std', cond: 'good' };
     const labels = { service: '', area: '', cond: '' };
     const priceTable = {
-      sealcoat:  { small: [260, 420],  std: [450, 780],   large: [820, 1450],  comm: [1600, 3800] },
-      crackseal: { small: [380, 590],  std: [620, 1050],  large: [1100, 1950], comm: [2200, 4900] },
-      paving:    { small: [2400, 4200],std: [4500, 8200], large: [8500, 15500],comm: [16000, 38000] },
-      lot:       { small: [1400, 2600],std: [2800, 5400], large: [5800, 11500],comm: [12000, 28000] },
+      sealcoat:       { small: [260, 420],   std: [450, 780],    large: [820, 1450],   comm: [1600, 3800] },
+      sealcoat_2coat: { small: [360, 560],   std: [620, 1050],   large: [1150, 2050],  comm: [2300, 5200] },
+      crackseal:      { small: [380, 590],   std: [620, 1050],   large: [1100, 1950],  comm: [2200, 4900] },
+      crack_only:     { small: [180, 320],   std: [300, 540],    large: [550, 980],    comm: [1100, 2400] },
+      paving:         { small: [2400, 4200], std: [4500, 8200],  large: [8500, 15500], comm: [16000, 38000] },
+      patching:       { small: [650, 1250],  std: [1200, 2400],  large: [2500, 4800],  comm: [4800, 9500] },
+      lot_paving:     { small: [3200, 6200], std: [6500, 12500], large: [13000, 26000],comm: [26000, 58000] },
+      lot_seal:       { small: [1100, 2100], std: [2200, 4200],  large: [4500, 8800],  comm: [9000, 21000] },
+      striping:       { small: [450, 850],   std: [850, 1650],   large: [1700, 3400],  comm: [3500, 7500] },
+      striping_new:   { small: [650, 1200],  std: [1250, 2400],  large: [2500, 4900],  comm: [5000, 10500] },
+      grading:        { small: [1200, 2400], std: [2500, 4900],  large: [5000, 9500],  comm: [9500, 21000] },
+      road:           { small: [4500, 8500], std: [8800, 16500], large: [17000, 34000],comm: [34000, 75000] },
+      lot:            { small: [1400, 2600], std: [2800, 5400],  large: [5800, 11500], comm: [12000, 28000] },
     };
     const condMult = { good: 1.0, moderate: 1.15, heavy: 1.32 };
 
@@ -1783,14 +1792,177 @@ def render_contractor_page(lead: Dict[str, Any], css_v: str, js_v: str, is_ru: b
         </article>
         """)
 
-    # Band 5: Calculator default matched to THIS company's real primary service
+    # Band 5: 100% Dynamic Calculator strictly derived from THIS company's verified `services`!
     svc_keys = {s["key"] for s in lead["services"]}
-    if svc_keys.issubset({"line_striping", "parking_lots"}):
-        def_svc = "lot"
-    elif "driveway_paving" in svc_keys and "sealcoating" not in svc_keys:
-        def_svc = "paving"
+    has_paving = bool(svc_keys & {"driveway_paving", "private_roads", "grading_drainage"})
+    has_seal = "sealcoating" in svc_keys
+    has_crack = "crack_filling" in svc_keys
+    has_patch = "patching_repair" in svc_keys
+    has_comm = "parking_lots" in svc_keys
+    has_stripe = "line_striping" in svc_keys
+    is_striping_only = svc_keys.issubset({"line_striping", "parking_lots"}) and not has_paving and not has_seal and not has_patch
+    has_any_photos = any(bool(r.get("photos")) for r in all_revs)
+
+    # Step 01 · Service options (ONLY real services offered by this contractor — zero fabrication!)
+    calc_service_opts = []
+    if is_striping_only:
+        calc_service_opts = [
+            ("striping", "Парковочная разметка (обновление)" if is_ru else "Restripe Existing Lot"),
+            ("striping_new", "Новая разметка + зоны ADA" if is_ru else "New Layout + ADA Stencils"),
+        ]
     else:
-        def_svc = "sealcoat"
+        for s in lead["services"]:
+            sk = s["key"]
+            if sk == "sealcoating":
+                calc_service_opts.append(("sealcoat", "Силкоатинг заезда" if is_ru else "Driveway Sealcoating"))
+            elif sk == "crack_filling":
+                if has_seal:
+                    calc_service_opts.append(("crackseal", "Трещины + силкоатинг" if is_ru else "Crack Fill + Sealcoating"))
+                else:
+                    calc_service_opts.append(("crack_only", "Герметизация трещин" if is_ru else "Hot Crack Sealing"))
+            elif sk == "driveway_paving":
+                calc_service_opts.append(("paving", "Укладка / замена асфальта" if is_ru else "Driveway Paving / Resurfacing"))
+            elif sk == "patching_repair":
+                calc_service_opts.append(("patching", "Ямочный ремонт асфальта" if is_ru else "Asphalt Patching & Repair"))
+            elif sk == "parking_lots":
+                if has_paving:
+                    calc_service_opts.append(("lot_paving", "Коммерческая парковка" if is_ru else "Commercial Lot Paving"))
+                elif has_seal:
+                    calc_service_opts.append(("lot_seal", "Силкоатинг парковки" if is_ru else "Commercial Lot Sealcoating"))
+                else:
+                    calc_service_opts.append(("lot", "Обслуживание парковки" if is_ru else "Commercial Lot Maintenance"))
+            elif sk == "line_striping":
+                calc_service_opts.append(("striping", "Разметка парковки и ADA" if is_ru else "Parking Lot Striping & ADA"))
+            elif sk == "grading_drainage":
+                calc_service_opts.append(("grading", "Планировка и отвод воды" if is_ru else "Base Grading & Drainage"))
+            elif sk == "private_roads":
+                calc_service_opts.append(("road", "Асфальтирование дороги" if is_ru else "Private Road Paving"))
+
+        # Deduplicate & cap at 4 options
+        seen_c = set()
+        dedup_opts = []
+        for k, lbl in calc_service_opts:
+            if k not in seen_c:
+                seen_c.add(k)
+                dedup_opts.append((k, lbl))
+        calc_service_opts = dedup_opts[:4]
+
+        # If a contractor has strictly 1 service (e.g. sealcoating-only), offer 2 genuine scope tiers of that same service
+        if len(calc_service_opts) == 1:
+            only_k = calc_service_opts[0][0]
+            if only_k == "sealcoat":
+                calc_service_opts = [
+                    ("sealcoat", "Силкоатинг в 1 слой" if is_ru else "Standard Sealcoating (1 Coat)"),
+                    ("sealcoat_2coat", "Усиленный силкоатинг (2 слоя)" if is_ru else "Heavy-Duty Sealcoating (2 Coats)"),
+                ]
+            elif only_k == "paving":
+                calc_service_opts = [
+                    ("paving", "Замена / укладка заезда" if is_ru else "Full Driveway Replacement"),
+                    ("grading", "Укладка с выравниванием основания" if is_ru else "Paving + Base Prep"),
+                ]
+        if not calc_service_opts:
+            calc_service_opts = [("sealcoat", "Силкоатинг заезда" if is_ru else "Driveway Sealcoating")]
+
+    calc_svc_btns_html = "\n".join(
+        f'<button type="button" class="calc-btn {"active" if i == 0 else ""}" data-group="service" data-val="{esc(val)}">{esc(lbl)}</button>'
+        for i, (val, lbl) in enumerate(calc_service_opts)
+    )
+
+    # Step 02 · Area options (adapted to commercial vs residential vs striping-only)
+    if is_striping_only:
+        area_opts = [
+            ("small", "Малая (< 20 мест)" if is_ru else "Small (< 20 stalls)"),
+            ("std", "Стандарт (20–50 мест)" if is_ru else "Standard (20–50 stalls)"),
+            ("large", "Крупная (50–120 мест)" if is_ru else "Large (50–120 stalls)"),
+            ("comm", "Большой комплекс (120+)" if is_ru else "Large Complex (120+ stalls)"),
+        ]
+    elif has_comm or has_stripe:
+        area_opts = [
+            ("small", "Малая (< 1 000 sq ft)" if is_ru else "Compact (< 1,000 sq ft)"),
+            ("std", "Стандарт (1 000–2 500 sq ft)" if is_ru else "Standard (1,000–2,500 sq ft)"),
+            ("large", "Большая (2 500–5 000 sq ft)" if is_ru else "Large (2,500–5,000 sq ft)"),
+            ("comm", "Коммерческая (5 000+ sq ft)" if is_ru else "Commercial (5,000+ sq ft)"),
+        ]
+    else:
+        area_opts = [
+            ("small", "Малая (< 1 000 sq ft)" if is_ru else "Compact (< 1,000 sq ft)"),
+            ("std", "Стандарт (1 000–2 500 sq ft)" if is_ru else "Standard (1,000–2,500 sq ft)"),
+            ("large", "Большая (2 500–5 000 sq ft)" if is_ru else "Large (2,500–5,000 sq ft)"),
+            ("comm", "Длинный заезд (5 000+ sq ft)" if is_ru else "Long Driveway (5,000+ sq ft)"),
+        ]
+    calc_area_btns_html = "\n".join(
+        f'<button type="button" class="calc-btn {"active" if val == "std" else ""}" data-group="area" data-val="{esc(val)}">{esc(lbl)}</button>'
+        for val, lbl in area_opts
+    )
+
+    # Step 03 · Condition options (strictly aligned with company's real services!)
+    if is_striping_only:
+        cond_opts = [
+            ("good", "Обновление старых линий" if is_ru else "Restripe Existing Lines"),
+            ("moderate", "Частичная переразметка + ADA" if is_ru else "Layout Update + ADA Stencils"),
+            ("heavy", "Полная разметка + знаки/стрелки" if is_ru else "Full New Layout + Stencils"),
+        ]
+        receipt_note_txt = (
+            "Точная письменная смета подтверждается после замера парковки и согласования схемы разметки."
+            if is_ru else
+            "Final written pricing is confirmed after measuring the lot and reviewing stall & ADA layout."
+        )
+    elif has_paving or has_patch:
+        cond_opts = [
+            ("good", "Хорошее (плановый уход)" if is_ru else "Good (Routine Care)"),
+            ("moderate", "Есть трещины и износ" if is_ru else "Moderate Cracks & Wear"),
+            ("heavy", "Выбоины / ямочный ремонт" if is_ru else "Patching / Base Repair Needed"),
+        ]
+        receipt_note_txt = (
+            "Точная письменная смета подтверждается после замера площади и осмотра покрытия на участке."
+            if is_ru else
+            "Final written pricing is confirmed on-site after measuring square footage and inspecting the surface."
+        )
+    else:
+        cond_opts = [
+            ("good", "Хорошее (плановый уход)" if is_ru else "Good (Routine Sealcoat)"),
+            ("moderate", "Небольшие трещины и выцветание" if is_ru else "Light Cracks & Fading"),
+            ("heavy", "Много трещин / сильный износ" if is_ru else "Heavy Cracking / Weathered"),
+        ]
+        receipt_note_txt = (
+            "Точная письменная смета подтверждается после замера площади и оценки состояния покрытия."
+            if is_ru else
+            "Final written pricing is confirmed after measuring driveway area and checking surface condition."
+        )
+    calc_cond_btns_html = "\n".join(
+        f'<button type="button" class="calc-btn {"active" if val == "good" else ""}" data-group="cond" data-val="{esc(val)}">{esc(lbl)}</button>'
+        for val, lbl in cond_opts
+    )
+
+    # Dynamic Hero Footer scroll label (NEVER promises Equipment or Photos if not present!)
+    foot_parts_en = ["Services"]
+    foot_parts_ru = ["Услуги"]
+    if has_equipment:
+        foot_parts_en.append("Equipment")
+        foot_parts_ru.append("техника")
+    foot_parts_en.append("Standards")
+    foot_parts_ru.append("стандарты")
+    if has_any_photos:
+        foot_parts_en.append("Project Photos")
+        foot_parts_ru.append("фото работ")
+    else:
+        foot_parts_en.append("Reviews")
+        foot_parts_ru.append("отзывы")
+    hero_foot_label = (
+        f"{', '.join(foot_parts_ru[:-1])} и {foot_parts_ru[-1]} ↓"
+        if is_ru else
+        f"Scroll for {', '.join(foot_parts_en[:-1])} & {foot_parts_en[-1]} ↓"
+    )
+    reviews_eyebrow = (
+        ("Отзывы и фото работ" if has_any_photos else "Отзывы клиентов")
+        if is_ru else
+        ("Customer Reviews & Photos" if has_any_photos else "Customer Reviews")
+    )
+    reviews_heading = (
+        ("Реальные выполненные объекты" if has_any_photos else "Что говорят клиенты")
+        if is_ru else
+        ("Recent Jobs & Client Feedback" if has_any_photos else "What Local Clients Say")
+    )
 
     # GM1 Evidence-Backed Dynamic Data Pack (gracefully omitted when absent)
     gm1 = lead.get("gm1") or {}
@@ -2132,7 +2304,7 @@ def render_contractor_page(lead: Dict[str, Any], css_v: str, js_v: str, is_ru: b
       </div>
 
       <div class="wrap p-hero-foot">
-        <a href="#services">{'Услуги, техника, стандарты и фото работ ↓' if is_ru else 'Scroll for Services, Equipment & Project Photos ↓'}</a>
+        <a href="#services">{esc(hero_foot_label)}</a>
       </div>
     </section>
 
@@ -2185,29 +2357,21 @@ def render_contractor_page(lead: Dict[str, Any], css_v: str, js_v: str, is_ru: b
             <div class="calc-grp">
               <span class="calc-step-lbl">{'01 · Тип работ' if is_ru else '01 · Project Type'}</span>
               <div class="calc-opts">
-                <button type="button" class="calc-btn {'active' if def_svc == 'sealcoat' else ''}" data-group="service" data-val="sealcoat">{'Силкоатинг заезда' if is_ru else 'Driveway Sealcoating'}</button>
-                <button type="button" class="calc-btn" data-group="service" data-val="crackseal">{'Трещины + силкоатинг' if is_ru else 'Crack Fill + Sealcoating'}</button>
-                <button type="button" class="calc-btn {'active' if def_svc == 'paving' else ''}" data-group="service" data-val="paving">{'Укладка / ремонт асфальта' if is_ru else 'Paving / Resurfacing'}</button>
-                <button type="button" class="calc-btn {'active' if def_svc == 'lot' else ''}" data-group="service" data-val="lot">{'Коммерческая парковка' if is_ru else 'Commercial Lot / Striping'}</button>
+                {calc_svc_btns_html}
               </div>
             </div>
 
             <div class="calc-grp">
               <span class="calc-step-lbl">{'02 · Примерная площадь' if is_ru else '02 · Approximate Area'}</span>
               <div class="calc-opts">
-                <button type="button" class="calc-btn" data-group="area" data-val="small">{'Малая (< 1 000 sq ft)' if is_ru else 'Compact (< 1,000 sq ft)'}</button>
-                <button type="button" class="calc-btn active" data-group="area" data-val="std">{'Стандарт (1 000–2 500 sq ft)' if is_ru else 'Standard (1,000–2,500 sq ft)'}</button>
-                <button type="button" class="calc-btn" data-group="area" data-val="large">{'Большая (2 500–5 000 sq ft)' if is_ru else 'Large (2,500–5,000 sq ft)'}</button>
-                <button type="button" class="calc-btn" data-group="area" data-val="comm">{'Крупный объект (5 000+)' if is_ru else 'Commercial (5,000+ sq ft)'}</button>
+                {calc_area_btns_html}
               </div>
             </div>
 
             <div class="calc-grp">
               <span class="calc-step-lbl">{'03 · Состояние покрытия' if is_ru else '03 · Surface Condition'}</span>
               <div class="calc-opts">
-                <button type="button" class="calc-btn active" data-group="cond" data-val="good">{'Хорошее (плановый уход)' if is_ru else 'Good (Routine Care)'}</button>
-                <button type="button" class="calc-btn" data-group="cond" data-val="moderate">{'Есть трещины и износ' if is_ru else 'Moderate Cracks'}</button>
-                <button type="button" class="calc-btn" data-group="cond" data-val="heavy">{'Выбоины / ямочный ремонт' if is_ru else 'Patching Needed'}</button>
+                {calc_cond_btns_html}
               </div>
             </div>
           </div>
@@ -2225,7 +2389,7 @@ def render_contractor_page(lead: Dict[str, Any], css_v: str, js_v: str, is_ru: b
               {online_est_html}
             </div>
             <div>
-              <p class="receipt-note" style="margin-block-end:12px;">{'Точная письменная смета подтверждается после замера площади и осмотра покрытия на участке.' if is_ru else 'Final written pricing is confirmed on-site after measuring square footage and inspecting cracks.'}</p>
+              <p class="receipt-note" style="margin-block-end:12px;">{esc(receipt_note_txt)}</p>
               <a href="tel:{esc(lead['phoneE164'])}" class="p-btn-amber" style="inline-size:100%;">{'Уточнить смету: ' if is_ru else 'Confirm Quote: '}{esc(lead['phone'])}</a>
             </div>
           </div>
@@ -2238,8 +2402,8 @@ def render_contractor_page(lead: Dict[str, Any], css_v: str, js_v: str, is_ru: b
       <div class="wrap">
         <div class="rev-head-flex">
           <div>
-            <span class="eyebrow-dark">{'Отзывы и фото работ' if is_ru else 'Customer Reviews & Photos'}</span>
-            <h2 class="h2-dark">{'Реальные выполненные объекты' if is_ru else 'Recent Jobs & Client Feedback'}</h2>
+            <span class="eyebrow-dark">{esc(reviews_eyebrow)}</span>
+            <h2 class="h2-dark">{esc(reviews_heading)}</h2>
           </div>
           {f'<a href="{esc(lead["mapsUrl"])}" target="_blank" rel="noopener noreferrer" class="btn-ink">{"Все отзывы клиентов ↗" if is_ru else "Read More Reviews ↗"}</a>' if lead.get("mapsUrl") else ''}
         </div>

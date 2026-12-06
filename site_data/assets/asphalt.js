@@ -19,10 +19,19 @@
     const state = { service: 'sealcoat', area: 'std', cond: 'good' };
     const labels = { service: '', area: '', cond: '' };
     const priceTable = {
-      sealcoat:  { small: [260, 420],  std: [450, 780],   large: [820, 1450],  comm: [1600, 3800] },
-      crackseal: { small: [380, 590],  std: [620, 1050],  large: [1100, 1950], comm: [2200, 4900] },
-      paving:    { small: [2400, 4200],std: [4500, 8200], large: [8500, 15500],comm: [16000, 38000] },
-      lot:       { small: [1400, 2600],std: [2800, 5400], large: [5800, 11500],comm: [12000, 28000] },
+      sealcoat:       { small: [260, 420],   std: [450, 780],    large: [820, 1450],   comm: [1600, 3800] },
+      sealcoat_2coat: { small: [360, 560],   std: [620, 1050],   large: [1150, 2050],  comm: [2300, 5200] },
+      crackseal:      { small: [380, 590],   std: [620, 1050],   large: [1100, 1950],  comm: [2200, 4900] },
+      crack_only:     { small: [180, 320],   std: [300, 540],    large: [550, 980],    comm: [1100, 2400] },
+      paving:         { small: [2400, 4200], std: [4500, 8200],  large: [8500, 15500], comm: [16000, 38000] },
+      patching:       { small: [650, 1250],  std: [1200, 2400],  large: [2500, 4800],  comm: [4800, 9500] },
+      lot_paving:     { small: [3200, 6200], std: [6500, 12500], large: [13000, 26000],comm: [26000, 58000] },
+      lot_seal:       { small: [1100, 2100], std: [2200, 4200],  large: [4500, 8800],  comm: [9000, 21000] },
+      striping:       { small: [450, 850],   std: [850, 1650],   large: [1700, 3400],  comm: [3500, 7500] },
+      striping_new:   { small: [650, 1200],  std: [1250, 2400],  large: [2500, 4900],  comm: [5000, 10500] },
+      grading:        { small: [1200, 2400], std: [2500, 4900],  large: [5000, 9500],  comm: [9500, 21000] },
+      road:           { small: [4500, 8500], std: [8800, 16500], large: [17000, 34000],comm: [34000, 75000] },
+      lot:            { small: [1400, 2600], std: [2800, 5400],  large: [5800, 11500], comm: [12000, 28000] },
     };
     const condMult = { good: 1.0, moderate: 1.15, heavy: 1.32 };
 
