@@ -44,6 +44,15 @@ def pick_test_leads():
 
 
 def main():
+    # Step 0: Run mandatory Cross-Block Consistency Audit across ALL 300 EN+RU HTML pages
+    audit_script = ROOT / "scripts" / "audit_consistency.py"
+    if audit_script.exists():
+        print("Running Step 0: Cross-Block Consistency Audit (all EN+RU pages)...")
+        audit_res = subprocess.run([sys.executable, str(audit_script)], cwd=str(ROOT))
+        if audit_res.returncode != 0:
+            print("ABORTING QA: Cross-Block Consistency Audit failed!")
+            sys.exit(audit_res.returncode)
+
     env = os.environ.copy()
     env["PORT"] = "8788"
     env["AUTO_START"] = "false"
