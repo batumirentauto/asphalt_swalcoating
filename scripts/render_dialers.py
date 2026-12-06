@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 Generates standalone bilingual (EN/RU) Zadarma Cold-Calling Dialers for:
-  - Anna    (50 leads) -> site_data/dialers/anna.html
-  - Ainura  (50 leads) -> site_data/dialers/ainura.html
+  - Daria   (50 leads) -> site_data/dialers/daria.html
+  - Askar   (41 leads) -> site_data/dialers/askar.html
   - Natalia (50 leads) -> site_data/dialers/natalia.html
   - Index              -> site_data/dialers/index.html
 
@@ -33,15 +33,17 @@ MANAGERS = [
         "id": "daria",
         "nameEn": "Daria",
         "nameRu": "Дарья",
+        "icon": "👩‍💼",
         "tzIana": "Europe/Moscow",
         "tzFlag": "🇷🇺",
         "tzLabelRu": "По Москве (MSK)",
         "tzLabelEn": "Moscow Time (MSK)",
     },
     {
-        "id": "ainura",
-        "nameEn": "Ainura",
-        "nameRu": "Айнура",
+        "id": "askar",
+        "nameEn": "Askar",
+        "nameRu": "Аскар",
+        "icon": "👨‍💼",
         "tzIana": "Asia/Bishkek",
         "tzFlag": "🇰🇬",
         "tzLabelRu": "По Кыргызстану (Бишкек)",
@@ -51,6 +53,7 @@ MANAGERS = [
         "id": "natalia",
         "nameEn": "Natalia",
         "nameRu": "Наталья",
+        "icon": "👩‍💼",
         "tzIana": "Europe/Moscow",
         "tzFlag": "🇷🇺",
         "tzLabelRu": "По Москве (MSK)",
@@ -920,7 +923,7 @@ def render_dialer_html(mgr: dict, leads: list) -> str:
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <div class="mgr-pill">
           <span class="dot-live"></span>
-          <span id="mgrDisplayName">👩‍💼 {esc(mgr['nameRu'])}</span>
+          <span id="mgrDisplayName">{mgr['icon']} {esc(mgr['nameRu'])}</span>
           <span style="color:#fcd34d;font-size:11.5px;">({len(leads)})</span>
         </div>
 
@@ -1751,7 +1754,7 @@ ${{OUTGOING_PRETTY}}`,
     function renderLanguageChrome() {{
       const isEn = lang === "EN";
       document.documentElement.lang = isEn ? "en" : "ru";
-      document.getElementById("mgrDisplayName").textContent = "👩‍💼 " + (isEn ? MANAGER.nameEn : MANAGER.nameRu);
+      document.getElementById("mgrDisplayName").textContent = (MANAGER.icon || "👤") + " " + (isEn ? MANAGER.nameEn : MANAGER.nameRu);
       document.getElementById("lblOutbound").textContent = isEn ? "Our Zadarma Number:" : "Исходящий Zadarma:";
       document.getElementById("lblPdfGuide").textContent = isEn ? "PDF Guide" : "PDF-гайд";
       document.getElementById("lblHistoryBtn").textContent = isEn ? "Log" : "Журнал";
@@ -2054,12 +2057,14 @@ ${{OUTGOING_PRETTY}}`,
 
 def render_dialer_index(data: dict) -> str:
     cards = []
+    total_cnt = 0
     for mgr in MANAGERS:
         cnt = len(data.get(mgr["id"], []))
+        total_cnt += cnt
         cards.append(f"""
         <a class="mcard" href="/{mgr['id']}">
           <div class="mtop">
-            <span class="mname">👩‍💼 {esc(mgr['nameRu'])} / {esc(mgr['nameEn'])}</span>
+            <span class="mname">{mgr['icon']} {esc(mgr['nameRu'])} / {esc(mgr['nameEn'])}</span>
             <span class="mcnt">{cnt} контактов</span>
           </div>
           <div class="murl">https://zonus.co/{mgr['id']}</div>
@@ -2070,7 +2075,7 @@ def render_dialer_index(data: dict) -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zonus Asphalt Dialers — Дарья, Айнура, Наталья</title>
+  <title>Zonus Asphalt Dialers — Дарья, Аскар, Наталья</title>
   <style>
     *, *::before, *::after {{ box-sizing: border-box; }}
     body {{ margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; background: #090d16; color: #e2e8f0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }}
@@ -2088,7 +2093,7 @@ def render_dialer_index(data: dict) -> str:
 </head>
 <body>
   <div class="box">
-    <h1>Zonus Asphalt — Звонилки (150 контактов)</h1>
+    <h1>Zonus Asphalt — Звонилки ({total_cnt} контактов)</h1>
     <p>Исходящий номер Zadarma: <strong style="color:#fff;">{OUTGOING_PHONE_PRETTY}</strong> · Итоги звонков уходят в Telegram-бот.</p>
     <div class="list">{''.join(cards)}</div>
   </div>
@@ -2105,7 +2110,7 @@ def main():
         out_file = OUT_DIR / f"{mgr['id']}.html"
         out_file.write_text(render_dialer_html(mgr, leads), encoding="utf-8")
     (OUT_DIR / "index.html").write_text(render_dialer_index(data), encoding="utf-8")
-    print(f"SUCCESS: Rendered bilingual dialers for Anna, Ainura, Natalia in {OUT_DIR}")
+    print(f"SUCCESS: Rendered bilingual dialers for Daria, Askar, Natalia in {OUT_DIR}")
 
 
 if __name__ == "__main__":

@@ -66,13 +66,13 @@ OUTCOME_LABELS = {
 
 MANAGER_LABELS = {
     "daria": "Дарья (кандидат • 50 лидов)",
-    "ainura": "Айнура (кандидат • 50 лидов)",
+    "askar": "Аскар (кандидат • 41 лид)",
     "natalia": "Наталья (кандидат • 50 лидов)",
 }
 
 CANDIDATE_ASSIGNED_COUNTS = {
     "daria": 50,
-    "ainura": 50,
+    "askar": 41,
     "natalia": 50,
 }
 
@@ -723,7 +723,7 @@ async def handle_api_calls_post(request: web.Request) -> web.Response:
         f"🎯 <b>Итог:</b> <b>{html.escape(status_label)}</b>\n"
         + (f"📝 <b>Заметка:</b> <i>{html.escape(note)}</i>\n" if note else "")
         + (f"🔗 <b>Витрина:</b> {html.escape(zonus_url)}\n" if zonus_url else "")
-        + f"\n📊 <b>Сводка ({html.escape(mgr_label)} — {ms['total']}/50):</b>\n"
+        + f"\n📊 <b>Сводка ({html.escape(mgr_label)} — {ms['total']}/{CANDIDATE_ASSIGNED_COUNTS.get(manager, 50)}):</b>\n"
         f"• 🟢 Согласились на SMS: <b>{ms['AGREED_SMS']}</b>\n"
         f"• 📧 Попросили на Email: <b>{ms['REQUESTED_EMAIL']}</b>\n"
         f"• 📞 Перезвонить: <b>{ms['CALLBACK']}</b>\n"
@@ -820,7 +820,9 @@ async def handle_dialer_manager(request: web.Request) -> web.Response:
     mgr = (request.match_info.get("manager") or "").strip().lower()
     if mgr == "anna":
         raise web.HTTPFound("/daria")
-    if mgr not in ("daria", "ainura", "natalia"):
+    if mgr == "ainura":
+        raise web.HTTPFound("/askar")
+    if mgr not in ("daria", "askar", "natalia"):
         raise web.HTTPNotFound()
     target = SITE_DIALERS_DIR / f"{mgr}.html"
     if not target.is_file():
@@ -832,7 +834,9 @@ async def handle_contractor_page(request: web.Request) -> web.Response:
     slug = (request.match_info.get("slug") or "").strip().lower()
     if slug == "anna":
         raise web.HTTPFound("/daria")
-    if slug in ("daria", "ainura", "natalia"):
+    if slug == "ainura":
+        raise web.HTTPFound("/askar")
+    if slug in ("daria", "askar", "natalia"):
         target = SITE_DIALERS_DIR / f"{slug}.html"
         if target.is_file():
             return web.FileResponse(target, headers={"Cache-Control": "no-cache"})

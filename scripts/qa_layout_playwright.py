@@ -176,7 +176,8 @@ def main():
                     print(f"  Checked {'RU' if is_ru else 'EN'} /{lead['slug']} (name len={len(lead['name'])}, heroBottom@1440={metrics['heroBottom']}px)")
 
             # 2. Test All 3 Dialers across Mobile, iPad, Desktop (RU & EN modes)
-            for mgr in ("daria", "ainura", "natalia"):
+            expected_counts = {"daria": 50, "askar": 41, "natalia": 50}
+            for mgr, exp_cnt in expected_counts.items():
                 url = f"http://127.0.0.1:8788/{mgr}"
                 for vp_name, w, h in [("mobile_375", 375, 812), ("ipad_768", 768, 1024), ("desktop_1280", 1280, 800)]:
                     page.set_viewport_size({"width": w, "height": h})
@@ -206,9 +207,9 @@ def main():
                             failures.append(f"[{vp_name}] {url} ({test_lang}): MISSING 'Who I'm talking with?' TABOO")
                         if dm["outcomeBtns"] != 7:
                             failures.append(f"[{vp_name}] {url} ({test_lang}): EXPECTED 7 OUTCOME BUTTONS, GOT {dm['outcomeBtns']}")
-                        if dm["leadCountOption"] != 50:
-                            failures.append(f"[{vp_name}] {url} ({test_lang}): EXPECTED 50 LEADS, GOT {dm['leadCountOption']}")
-                print(f"  Checked Dialer /{mgr} (50 leads, 7 outcomes, EN/RU, Mobile/iPad/Desktop)")
+                        if dm["leadCountOption"] != exp_cnt:
+                            failures.append(f"[{vp_name}] {url} ({test_lang}): EXPECTED {exp_cnt} LEADS, GOT {dm['leadCountOption']}")
+                print(f"  Checked Dialer /{mgr} ({exp_cnt} leads, 7 outcomes, EN/RU, Mobile/iPad/Desktop)")
 
             browser.close()
     finally:
