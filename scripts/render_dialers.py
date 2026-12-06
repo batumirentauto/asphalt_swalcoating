@@ -1248,10 +1248,65 @@ def render_dialer_html(mgr: dict, leads: list) -> str:
     async function syncServerLogs() {{
       try {{
         const res = await fetch("/api/calls?manager=" + encodeURIComponent(MANAGER.id));
-        if (!res.ok) return;
-        const data = await res.json();
-        if (data && data.calls) {{
-          loggedCalls = Object.assign({{}}, data.calls, loggedCalls);
+        if (res.ok) {{
+          const data = await res.json();
+          const serverCalls = (data && data.calls) ? data.calls : {{}};
+
+          // 1. Find any local outcomes missing on server (e.g. after a server redeploy) or newer locally
+          const leadByPhone = {{}};
+          for (const l of LEADS) leadByPhone[l.phoneE164] = l;
+          const toPush = {{}};
+          let pushCount = 0;
+          for (const [phoneKey, localRec] of Object.entries(loggedCalls || {{}})) {{
+            if (!localRec || !localRec.status) continue;
+            const srvRec = serverCalls[phoneKey];
+            const localTs = localRec.updatedAt || "";
+            const srvTs = (srvRec && srvRec.updatedAt) ? srvRec.updatedAt : "";
+            if (!srvRec || (localTs && localTs > srvTs)) {{
+              const ld = leadByPhone[phoneKey] || {{}};
+              toPush[phoneKey] = {{
+                manager: MANAGER.id,
+                phone: localRec.phone || ld.phone || phoneKey,
+                phoneE164: phoneKey,
+                company: localRec.company || ld.company || "",
+                owner: localRec.owner || ld.owner || "",
+                city: localRec.city || ld.city || "",
+                state: localRec.state || ld.state || "",
+                slug: localRec.slug || ld.slug || "",
+                status: localRec.status,
+                note: localRec.note || "",
+                updatedAt: localTs || new Date().toISOString()
+              }};
+              pushCount++;
+            }}
+          }}
+
+          // 2. Silently push missing local logs to server (no duplicate Telegram spam)
+          if (pushCount > 0) {{
+            try {{
+              const syncRes = await fetch("/api/calls/sync", {{
+                method: "POST",
+                headers: {{ "Content-Type": "application/json" }},
+                body: JSON.stringify({{ manager: MANAGER.id, calls: toPush }})
+              }});
+              if (syncRes.ok) {{
+                const syncData = await syncRes.json();
+                if (syncData && syncData.calls) {{
+                  Object.assign(serverCalls, syncData.calls);
+                }}
+              }}
+            }} catch {{}}
+          }}
+
+          // 3. Merge server + local (keeping whichever timestamp is newer)
+          const merged = Object.assign({{}}, serverCalls);
+          for (const [phoneKey, localRec] of Object.entries(loggedCalls || {{}})) {{
+            const srvRec = merged[phoneKey];
+            if (!srvRec || ((localRec.updatedAt || "") >= (srvRec.updatedAt || ""))) {{
+              merged[phoneKey] = Object.assign({{}}, srvRec || {{}}, localRec);
+            }}
+          }}
+          loggedCalls = merged;
           saveLocalLogs();
         }}
       }} catch {{}}
@@ -1259,6 +1314,8 @@ def render_dialer_html(mgr: dict, leads: list) -> str:
       if (firstUncalled !== -1) currentIdx = firstUncalled;
       renderAll();
     }}
+
+    window.addEventListener("online", () => {{ syncServerLogs(); }});
 
     function getTzOffsetMinutes(date, timeZone) {{
       const parts = new Intl.DateTimeFormat("en-US", {{

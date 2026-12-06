@@ -20,7 +20,16 @@ from aiohttp import web
 from loguru import logger
 
 from config import IS_RAILWAY, scraper_settings
-from db import get_db_backend_name, get_db_stats, get_qualified_companies, init_db, is_postgres
+from db import (
+    get_db_backend_name,
+    get_db_stats,
+    get_qualified_companies,
+    init_db,
+    is_postgres,
+    load_dialer_calls,
+    upsert_dialer_call,
+    upsert_dialer_calls_batch,
+)
 from exporter import build_excel_bytes, build_json_bytes
 from locations import generate_search_targets
 from main import run_scraper
@@ -56,9 +65,15 @@ OUTCOME_LABELS = {
 }
 
 MANAGER_LABELS = {
-    "daria": "Дарья (Asphalt • 50 лидов)",
-    "ainura": "Айнура (Asphalt • 50 лидов)",
-    "natalia": "Наталья (Asphalt • 50 лидов)",
+    "daria": "Дарья (кандидат • 50 лидов)",
+    "ainura": "Айнура (кандидат • 50 лидов)",
+    "natalia": "Наталья (кандидат • 50 лидов)",
+}
+
+CANDIDATE_ASSIGNED_COUNTS = {
+    "daria": 50,
+    "ainura": 50,
+    "natalia": 50,
 }
 
 SAFE_SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9\-]{0,80}$")
@@ -491,13 +506,58 @@ async def handle_dashboard(request: web.Request) -> web.Response:
     return web.Response(text=page, content_type="text/html")
 
 
+def _compute_manager_stats_and_progress(calls: Dict[str, Any]):
+    mgr_stats: Dict[str, Dict[str, int]] = {}
+    for rec in calls.values():
+        m = (rec.get("manager") or "unassigned").lower()
+        st = rec.get("status") or ""
+        s = mgr_stats.setdefault(m, {
+            "total": 0, "AGREED_SMS": 0, "REQUESTED_EMAIL": 0, "CALLBACK": 0,
+            "GATEKEEPER": 0, "VOICEMAIL": 0, "NO_ANSWER": 0, "DECLINED": 0,
+        })
+        s["total"] += 1
+        if st in s:
+            s[st] += 1
+
+    candidate_progress: Dict[str, Dict[str, Any]] = {}
+    for cid, assigned in CANDIDATE_ASSIGNED_COUNTS.items():
+        processed = mgr_stats.get(cid, {}).get("total", 0)
+        candidate_progress[cid] = {
+            "role": "candidate",
+            "label": MANAGER_LABELS.get(cid, cid),
+            "assigned": assigned,
+            "processed": processed,
+            "remaining": max(0, assigned - processed),
+        }
+    return mgr_stats, candidate_progress
+
+
 def _read_call_log() -> Dict[str, Any]:
+    merged: Dict[str, Dict[str, Any]] = {}
+    # 1. File backup (if present)
     try:
         if CALL_LOG_PATH.exists():
-            return json.loads(CALL_LOG_PATH.read_text(encoding="utf-8"))
+            raw = json.loads(CALL_LOG_PATH.read_text(encoding="utf-8"))
+            for k, v in (raw.get("calls") or {}).items():
+                if isinstance(v, dict):
+                    merged[k] = v
     except Exception as exc:
-        logger.warning(f"Failed reading call log: {exc}")
-    return {"calls": {}, "managerStats": {}}
+        logger.warning(f"Failed reading call log file: {exc}")
+
+    # 2. Database (PostgreSQL via DATABASE_URL or SQLite) takes precedence on newer timestamps
+    db_calls = load_dialer_calls()
+    for k, v in db_calls.items():
+        prev = merged.get(k)
+        if not prev or (v.get("updatedAt") or "") >= (prev.get("updatedAt") or ""):
+            merged[k] = v
+
+    mgr_stats, candidate_progress = _compute_manager_stats_and_progress(merged)
+    return {
+        "calls": merged,
+        "managerStats": mgr_stats,
+        "candidateProgress": candidate_progress,
+        "storageBackend": get_db_backend_name(),
+    }
 
 
 def _write_call_log(data: Dict[str, Any]) -> None:
@@ -535,8 +595,63 @@ async def handle_api_calls_get(request: web.Request) -> web.Response:
     mgr = (request.query.get("manager") or "").strip().lower()
     if mgr:
         filtered = {k: v for k, v in data.get("calls", {}).items() if (v.get("manager") or "").lower() == mgr}
-        return web.json_response({"calls": filtered, "managerStats": data.get("managerStats", {}).get(mgr, {})})
+        return web.json_response({
+            "calls": filtered,
+            "managerStats": data.get("managerStats", {}).get(mgr, {}),
+            "candidateProgress": data.get("candidateProgress", {}).get(mgr, {}),
+            "storageBackend": data.get("storageBackend", ""),
+        })
     return web.json_response(data)
+
+
+async def handle_api_calls_sync(request: web.Request) -> web.Response:
+    """Silent two-way sync from a candidate's browser localStorage -> DB/JSON (NO Telegram spam)."""
+    try:
+        body = await request.json()
+    except Exception:
+        return web.json_response({"ok": False, "error": "Invalid JSON"}, status=400)
+
+    manager = str(body.get("manager") or "").strip().lower()
+    raw_calls = body.get("calls") or {}
+    if not manager or not isinstance(raw_calls, dict):
+        return web.json_response({"ok": False, "error": "manager and calls dict are required"}, status=400)
+
+    batch: List[Dict[str, Any]] = []
+    now_iso = datetime.now(timezone.utc).isoformat()
+    for phone_key, rec in raw_calls.items():
+        if not isinstance(rec, dict):
+            continue
+        status = str(rec.get("status") or "").strip()
+        p_key = str(rec.get("phoneE164") or phone_key or "").strip()
+        if not p_key or not status:
+            continue
+        batch.append({
+            "manager": manager,
+            "company": str(rec.get("company") or ""),
+            "owner": str(rec.get("owner") or ""),
+            "phone": str(rec.get("phone") or p_key),
+            "phoneE164": p_key,
+            "city": str(rec.get("city") or ""),
+            "state": str(rec.get("state") or ""),
+            "slug": str(rec.get("slug") or ""),
+            "status": status,
+            "note": str(rec.get("note") or ""),
+            "updatedAt": str(rec.get("updatedAt") or now_iso),
+        })
+
+    synced_count = upsert_dialer_calls_batch(batch)
+    data = _read_call_log()
+    _write_call_log(data)
+
+    filtered = {k: v for k, v in data.get("calls", {}).items() if (v.get("manager") or "").lower() == manager}
+    logger.info(f"[CALL SYNC] Candidate '{manager}': silently synced {synced_count} call(s) (total={len(filtered)})")
+    return web.json_response({
+        "ok": True,
+        "synced": synced_count,
+        "calls": filtered,
+        "managerStats": data.get("managerStats", {}).get(manager, {}),
+        "candidateProgress": data.get("candidateProgress", {}).get(manager, {}),
+    })
 
 
 async def handle_api_calls_post(request: web.Request) -> web.Response:
@@ -564,34 +679,26 @@ async def handle_api_calls_post(request: web.Request) -> web.Response:
 
     data = _read_call_log()
     calls = data.setdefault("calls", {})
+    rec_obj = {
+        "manager": manager,
+        "company": company,
+        "owner": owner,
+        "phone": str(body.get("phone") or phone_key),
+        "phoneE164": phone_key,
+        "city": city,
+        "state": state,
+        "slug": slug,
+        "status": status,
+        "note": note,
+        "updatedAt": datetime.now(timezone.utc).isoformat(),
+    }
     if not is_test:
-        calls[phone_key] = {
-            "manager": manager,
-            "company": company,
-            "owner": owner,
-            "phone": str(body.get("phone") or phone_key),
-            "phoneE164": phone_key,
-            "city": city,
-            "state": state,
-            "slug": slug,
-            "status": status,
-            "note": note,
-            "updatedAt": datetime.now(timezone.utc).isoformat(),
-        }
+        calls[phone_key] = rec_obj
+        upsert_dialer_call(rec_obj)
 
-    # Recompute stats per manager
-    mgr_stats: Dict[str, Dict[str, int]] = {}
-    for rec in calls.values():
-        m = (rec.get("manager") or "unassigned").lower()
-        st = rec.get("status") or ""
-        s = mgr_stats.setdefault(m, {
-            "total": 0, "AGREED_SMS": 0, "REQUESTED_EMAIL": 0, "CALLBACK": 0,
-            "GATEKEEPER": 0, "VOICEMAIL": 0, "NO_ANSWER": 0, "DECLINED": 0,
-        })
-        s["total"] += 1
-        if st in s:
-            s[st] += 1
+    mgr_stats, candidate_progress = _compute_manager_stats_and_progress(calls)
     data["managerStats"] = mgr_stats
+    data["candidateProgress"] = candidate_progress
     data["lastUpdated"] = datetime.now(timezone.utc).isoformat()
     if not is_test:
         _write_call_log(data)
@@ -781,9 +888,10 @@ def create_app() -> web.Application:
     app.router.add_post("/api/start", handle_start)
     app.router.add_post("/api/stop", handle_stop)
 
-    # Dialer & Visitor Radar APIs (Telegram wired)
+    # Dialer & Visitor Radar APIs (Telegram wired + silent two-way sync)
     app.router.add_get("/api/calls", handle_api_calls_get)
     app.router.add_post("/api/calls", handle_api_calls_post)
+    app.router.add_post("/api/calls/sync", handle_api_calls_sync)
     app.router.add_post("/api/radar", handle_api_radar_post)
 
     # Static assets & review photos

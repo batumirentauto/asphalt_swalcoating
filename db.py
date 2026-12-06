@@ -226,10 +226,27 @@ def init_db():
             );
             """)
 
+            cursor.execute("""
+            CREATE TABLE IF NOT EXISTS dialer_calls (
+                phone_e164 TEXT PRIMARY KEY,
+                manager TEXT NOT NULL,
+                company TEXT,
+                owner TEXT,
+                phone TEXT,
+                city TEXT,
+                state TEXT,
+                slug TEXT,
+                status TEXT NOT NULL,
+                note TEXT,
+                updated_at TEXT NOT NULL
+            );
+            """)
+
             cursor.execute("CREATE INDEX IF NOT EXISTS idx_companies_qualified ON companies(is_qualified);")
             cursor.execute("CREATE INDEX IF NOT EXISTS idx_companies_state ON companies(state);")
             cursor.execute("CREATE INDEX IF NOT EXISTS idx_reviews_company ON reviews(company_id);")
             cursor.execute("CREATE INDEX IF NOT EXISTS idx_photos_company ON photos(company_id);")
+            cursor.execute("CREATE INDEX IF NOT EXISTS idx_dialer_calls_manager ON dialer_calls(manager);")
         else:
             cursor.execute("""
             CREATE TABLE IF NOT EXISTS companies (
@@ -320,6 +337,23 @@ def init_db():
                 completed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             );
             """)
+
+            cursor.execute("""
+            CREATE TABLE IF NOT EXISTS dialer_calls (
+                phone_e164 TEXT PRIMARY KEY,
+                manager TEXT NOT NULL,
+                company TEXT,
+                owner TEXT,
+                phone TEXT,
+                city TEXT,
+                state TEXT,
+                slug TEXT,
+                status TEXT NOT NULL,
+                note TEXT,
+                updated_at TEXT NOT NULL
+            );
+            """)
+            cursor.execute("CREATE INDEX IF NOT EXISTS idx_dialer_calls_manager ON dialer_calls(manager);")
 
 
 def save_company(data: Dict[str, Any]) -> int:
@@ -556,3 +590,126 @@ def get_db_stats() -> Dict[str, Any]:
         "completed_queries": int(completed_queries or 0),
         "top_states": top_states,
     }
+
+
+def upsert_dialer_call(rec: Dict[str, Any]) -> None:
+    """Persists a single dialer call outcome in PostgreSQL (if DATABASE_URL is set) or SQLite."""
+    phone_e164 = str(rec.get("phoneE164") or rec.get("phone") or "").strip()
+    status = str(rec.get("status") or "").strip()
+    if not phone_e164 or not status:
+        return
+    with get_db_connection() as conn:
+        cursor = conn.cursor()
+        cursor.execute(
+            """
+            INSERT INTO dialer_calls (
+                phone_e164, manager, company, owner, phone, city, state, slug, status, note, updated_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(phone_e164) DO UPDATE SET
+                manager = excluded.manager,
+                company = excluded.company,
+                owner = excluded.owner,
+                phone = excluded.phone,
+                city = excluded.city,
+                state = excluded.state,
+                slug = excluded.slug,
+                status = excluded.status,
+                note = excluded.note,
+                updated_at = excluded.updated_at
+            """,
+            (
+                phone_e164,
+                str(rec.get("manager") or "unassigned").strip().lower(),
+                str(rec.get("company") or ""),
+                str(rec.get("owner") or ""),
+                str(rec.get("phone") or phone_e164),
+                str(rec.get("city") or ""),
+                str(rec.get("state") or ""),
+                str(rec.get("slug") or ""),
+                status,
+                str(rec.get("note") or ""),
+                str(rec.get("updatedAt") or ""),
+            ),
+        )
+
+
+def upsert_dialer_calls_batch(records: List[Dict[str, Any]]) -> int:
+    """Silently merges a batch of dialer call records into PostgreSQL/SQLite without overwriting newer rows."""
+    if not records:
+        return 0
+    existing = load_dialer_calls()
+    synced = 0
+    with get_db_connection() as conn:
+        cursor = conn.cursor()
+        for rec in records:
+            phone_e164 = str(rec.get("phoneE164") or rec.get("phone") or "").strip()
+            status = str(rec.get("status") or "").strip()
+            if not phone_e164 or not status:
+                continue
+            incoming_ts = str(rec.get("updatedAt") or "")
+            prev = existing.get(phone_e164)
+            if prev and (prev.get("updatedAt") or "") > incoming_ts and incoming_ts:
+                continue
+            cursor.execute(
+                """
+                INSERT INTO dialer_calls (
+                    phone_e164, manager, company, owner, phone, city, state, slug, status, note, updated_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(phone_e164) DO UPDATE SET
+                    manager = excluded.manager,
+                    company = CASE WHEN excluded.company != '' THEN excluded.company ELSE dialer_calls.company END,
+                    owner = CASE WHEN excluded.owner != '' THEN excluded.owner ELSE dialer_calls.owner END,
+                    phone = CASE WHEN excluded.phone != '' THEN excluded.phone ELSE dialer_calls.phone END,
+                    city = CASE WHEN excluded.city != '' THEN excluded.city ELSE dialer_calls.city END,
+                    state = CASE WHEN excluded.state != '' THEN excluded.state ELSE dialer_calls.state END,
+                    slug = CASE WHEN excluded.slug != '' THEN excluded.slug ELSE dialer_calls.slug END,
+                    status = excluded.status,
+                    note = excluded.note,
+                    updated_at = excluded.updated_at
+                """,
+                (
+                    phone_e164,
+                    str(rec.get("manager") or "unassigned").strip().lower(),
+                    str(rec.get("company") or ""),
+                    str(rec.get("owner") or ""),
+                    str(rec.get("phone") or phone_e164),
+                    str(rec.get("city") or ""),
+                    str(rec.get("state") or ""),
+                    str(rec.get("slug") or ""),
+                    status,
+                    str(rec.get("note") or ""),
+                    incoming_ts,
+                ),
+            )
+            synced += 1
+    return synced
+
+
+def load_dialer_calls() -> Dict[str, Dict[str, Any]]:
+    """Loads all persisted dialer call outcomes keyed by phone_e164."""
+    try:
+        with get_db_connection() as conn:
+            cursor = conn.cursor()
+            cursor.execute("SELECT * FROM dialer_calls")
+            rows = cursor.fetchall()
+        out: Dict[str, Dict[str, Any]] = {}
+        for r in rows:
+            d = dict(r)
+            key = d["phone_e164"]
+            out[key] = {
+                "manager": d.get("manager") or "unassigned",
+                "company": d.get("company") or "",
+                "owner": d.get("owner") or "",
+                "phone": d.get("phone") or key,
+                "phoneE164": key,
+                "city": d.get("city") or "",
+                "state": d.get("state") or "",
+                "slug": d.get("slug") or "",
+                "status": d.get("status") or "",
+                "note": d.get("note") or "",
+                "updatedAt": d.get("updated_at") or "",
+            }
+        return out
+    except Exception as exc:
+        logger.warning(f"Failed loading dialer_calls from DB: {exc}")
+        return {}
