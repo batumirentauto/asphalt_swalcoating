@@ -389,6 +389,7 @@ class GM1Enricher:
                     "--enable-automation",
                 ],
                 args=[
+                    *(["--headless=new"] if self.headless else []),
                     "--disable-blink-features=AutomationControlled",
                     "--no-sandbox",
                     "--disable-dev-shm-usage",
@@ -435,6 +436,13 @@ class GM1Enricher:
 
     async def _verify_google_signed_in(self) -> bool:
         """Open Google Maps briefly and verify whether a Google Account is signed in."""
+        try:
+            cookies = await self.context.cookies("https://www.google.com")
+            cookie_names = {c.get("name") for c in cookies}
+            if cookie_names & {"SID", "SAPISID", "__Secure-1PSID", "__Secure-3PSID"}:
+                return True
+        except Exception:
+            pass
         page = await self.context.new_page()
         try:
             if HAS_STEALTH:
@@ -869,6 +877,7 @@ class GM1Enricher:
                 about["owner_description"] = overview["overview_summary"]
 
             record = {
+                "company_id": item.get("company_id"),
                 "slug": slug,
                 "name": item.get("name", ""),
                 "city": item.get("city", ""),
@@ -937,19 +946,28 @@ def load_targets(input_path: Path) -> List[Dict[str, Any]]:
         conn = sqlite3.connect(input_path)
         conn.row_factory = sqlite3.Row
         rows = conn.execute(
-            "SELECT name, city, state, maps_url FROM companies WHERE coalesce(maps_url, '') LIKE 'http%' ORDER BY id"
+            "SELECT id, name, city, state, maps_url FROM companies WHERE coalesce(maps_url, '') LIKE 'http%' ORDER BY id"
         ).fetchall()
         conn.close()
-        return [
-            {
-                "slug": re.sub(r"[^a-z0-9]+", "-", (r["name"] or "").lower()).strip("-"),
+        seen_slugs: Dict[str, int] = {}
+        targets = []
+        for r in rows:
+            base = re.sub(r"[^a-z0-9]+", "-", (r["name"] or "").lower()).strip("-") or f"company-{r['id']}"
+            slug = base
+            if slug in seen_slugs:
+                st = re.sub(r"[^a-z0-9]+", "", (r["state"] or "").lower())
+                cand = f"{base}-{st}" if st else f"{base}-{r['id']}"
+                slug = cand if cand not in seen_slugs else f"{base}-{r['id']}"
+            seen_slugs[slug] = r["id"]
+            targets.append({
+                "company_id": r["id"],
+                "slug": slug,
                 "name": r["name"],
                 "city": r["city"] or "",
                 "state": r["state"] or "",
                 "maps_url": r["maps_url"],
-            }
-            for r in rows
-        ]
+            })
+        return targets
 
     raise ValueError(f"Unsupported input format: {input_path}")
 

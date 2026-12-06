@@ -90,6 +90,38 @@
     }
   }
 
+  // Interactive Topic Chips (highlight matching reviews & auto-open extra reviews if matched there)
+  const topicPills = Array.from(document.querySelectorAll('.topic-pill[data-topic]'));
+  if (topicPills.length > 0) {
+    const revCards = Array.from(document.querySelectorAll('#reviews .rev-spotlight, #reviews .rev-card'));
+    const moreDisc = document.querySelector('#reviews details.gm1-disclosure');
+    let activeTopic = '';
+    topicPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const topic = (pill.getAttribute('data-topic') || '').toLowerCase();
+        activeTopic = activeTopic === topic ? '' : topic;
+        topicPills.forEach((p) => {
+          const isAct = activeTopic !== '' && (p.getAttribute('data-topic') || '').toLowerCase() === activeTopic;
+          p.classList.toggle('active', isAct);
+          p.setAttribute('aria-pressed', String(isAct));
+        });
+        let matchedInMore = false;
+        const words = activeTopic ? activeTopic.split(/\s+/).filter((w) => w.length >= 3) : [];
+        revCards.forEach((card) => {
+          if (!activeTopic) {
+            card.classList.remove('topic-match');
+            return;
+          }
+          const txt = (card.textContent || '').toLowerCase();
+          const hit = txt.includes(activeTopic) || (words.length > 0 && words.every((w) => txt.includes(w)));
+          card.classList.toggle('topic-match', hit);
+          if (hit && moreDisc && moreDisc.contains(card)) matchedInMore = true;
+        });
+        if (matchedInMore && moreDisc && !moreDisc.open) moreDisc.open = true;
+      });
+    });
+  }
+
   // Silent Visitor Radar (English showcase pages only)
   const slug = document.body.getAttribute('data-radar-slug');
   const lang = document.body.getAttribute('data-page-lang');

@@ -1217,6 +1217,303 @@ dialog.lightbox-dialog::backdrop {
   background: #020617;
 }
 .lightbox-caption { margin: 10px 0 0; font-size: 13px; color: #94a3b8; }
+
+/* =========================================================
+   GM1 DYNAMIC EVIDENCE-BACKED BLOCKS
+   ========================================================= */
+
+/* Compact Verified Identity Badges in Hero Dossier */
+.p-dossier-badges {
+  display: flex;
+  flex-wrap: wrap;
+  flex-wrap: balance;
+  gap: 6px;
+  margin-block-start: -6px;
+}
+.p-trust-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #0f172a;
+  background: #ede9df;
+  border: 1px solid #d6d0c2;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.p-trust-dot {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--accent-dark);
+  flex-shrink: 0;
+}
+
+/* Dynamic Band 4.5: Operational Highlights (Dark Industrial Slate) */
+.band-highlights {
+  background-color: #111723;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+  background-size: 36px 36px;
+  color: #f8fafc;
+  padding-block: 60px;
+  border-block-end: 1px solid #1e293b;
+}
+.hl-head {
+  max-inline-size: 680px;
+  margin-block-end: 28px;
+}
+.hl-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+@media (min-width: 768px) {
+  .hl-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hl-grid.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .hl-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.hl-card {
+  min-inline-size: 0;
+  background: rgba(15, 22, 35, 0.9);
+  border: 1px solid #263348;
+  border-block-start: 3px solid var(--accent);
+  border-radius: 14px;
+  padding: 22px 22px 20px;
+  grid-row: span 3;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-rows: subgrid;
+  gap: 12px;
+}
+.hl-tag {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-kicker);
+  margin-block-end: 6px;
+}
+.hl-title {
+  font-size: 17.5px;
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.25;
+}
+.hl-desc {
+  margin: 0;
+  font-size: 13.8px;
+  color: #cbd5e1;
+  line-height: 1.58;
+}
+.hl-quote {
+  margin: 0;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border-inline-start: 2px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  font-size: 12.5px;
+  color: #e2e8f0;
+  font-style: italic;
+  line-height: 1.48;
+}
+.hl-quote strong { font-style: normal; color: var(--accent-kicker); }
+
+/* Calculator Dynamic Online Estimate Strip */
+.receipt-online-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: #ede9df;
+  border: 1px solid #d6d0c2;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.4;
+}
+
+/* Band 6: Craft Topic Chips */
+.topic-bar {
+  display: flex;
+  flex-wrap: wrap;
+  flex-wrap: balance;
+  gap: 8px;
+  margin-block: -10px 22px;
+}
+.topic-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #d7d2c6;
+  color: #1e293b;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.topic-pill:hover { border-color: #0c1017; }
+.topic-pill.active {
+  background: #0c1017;
+  border-color: #0c1017;
+  color: #ffffff;
+}
+.topic-cnt {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--accent-dark);
+  background: #f5f3ee;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+.topic-pill.active .topic-cnt {
+  background: var(--accent);
+  color: var(--accent-cta-text);
+}
+.rev-card.topic-match,
+.rev-spotlight.topic-match {
+  border-color: var(--accent-dark);
+  box-shadow: 0 0 0 2px var(--accent-glow), 0 10px 24px rgba(12, 16, 23, 0.08);
+}
+
+/* Owner Reply Block inside Reviews */
+.owner-reply {
+  margin-block-start: 10px;
+  padding: 10px 13px;
+  background: var(--stone);
+  border-inline-start: 3px solid var(--accent-dark);
+  border-radius: 0 8px 8px 0;
+  font-size: 12.5px;
+  color: #334155;
+  line-height: 1.5;
+}
+.owner-reply-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-dark);
+  margin-block-end: 3px;
+}
+
+/* Native <details> Disclosures (More Reviews & Weekly Hours) */
+details.gm1-disclosure {
+  margin-block-start: 22px;
+}
+details.gm1-disclosure > summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 9px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #0c1017;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+details.gm1-disclosure > summary::-webkit-details-marker { display: none; }
+details.gm1-disclosure > summary:hover { border-color: #0c1017; background: var(--paper-warm); }
+details.gm1-disclosure > summary::before {
+  content: "▸";
+  display: inline-block;
+  font-size: 13px;
+  color: var(--accent-dark);
+  transform: rotate(0deg);
+}
+details.gm1-disclosure[open] > summary::before { transform: rotate(90deg); }
+@media (prefers-reduced-motion: no-preference) {
+  details.gm1-disclosure > summary::before { transition: transform 0.2s ease; }
+  details.gm1-disclosure::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+    transition: block-size 0.28s ease-in-out, content-visibility 0.28s ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+  details.gm1-disclosure:not([open])::details-content { block-size: 0; }
+}
+.more-rev-wrap {
+  padding-block-start: 18px;
+}
+
+/* Contact Hours Disclosure & Social Links */
+.contact-hours-line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #e2e8f0;
+  font-weight: 700;
+}
+details.hours-disclosure {
+  margin-block-start: 2px;
+}
+details.hours-disclosure > summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent-kicker);
+  cursor: pointer;
+}
+details.hours-disclosure > summary::-webkit-details-marker { display: none; }
+details.hours-disclosure > summary::before {
+  content: "▸";
+  display: inline-block;
+  font-size: 11px;
+  transform: rotate(0deg);
+}
+details.hours-disclosure[open] > summary::before { transform: rotate(90deg); }
+@media (prefers-reduced-motion: no-preference) {
+  details.hours-disclosure > summary::before { transition: transform 0.2s ease; }
+}
+.hours-table {
+  margin-block-start: 8px;
+  padding-block-start: 8px;
+  border-block-start: 1px solid #263348;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12.5px;
+}
+.hours-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #cbd5e1;
+}
+.hours-row.is-closed span:last-child { color: #64748b; }
+.contact-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-block-start: 4px;
+}
+.contact-links-row a {
+  color: var(--accent-kicker);
+  font-weight: 800;
+  font-size: 13px;
+}
+.contact-links-row a:hover { text-decoration: underline; }
 """.strip()
 
 SHARED_JS = r"""
@@ -1310,6 +1607,38 @@ SHARED_JS = r"""
       dialog.addEventListener('pointerdown', (e) => { pressedOutside = outside(e); });
       dialog.addEventListener('pointerup', (e) => { if (pressedOutside && outside(e)) dialog.close(); });
     }
+  }
+
+  // Interactive Topic Chips (highlight matching reviews & auto-open extra reviews if matched there)
+  const topicPills = Array.from(document.querySelectorAll('.topic-pill[data-topic]'));
+  if (topicPills.length > 0) {
+    const revCards = Array.from(document.querySelectorAll('#reviews .rev-spotlight, #reviews .rev-card'));
+    const moreDisc = document.querySelector('#reviews details.gm1-disclosure');
+    let activeTopic = '';
+    topicPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const topic = (pill.getAttribute('data-topic') || '').toLowerCase();
+        activeTopic = activeTopic === topic ? '' : topic;
+        topicPills.forEach((p) => {
+          const isAct = activeTopic !== '' && (p.getAttribute('data-topic') || '').toLowerCase() === activeTopic;
+          p.classList.toggle('active', isAct);
+          p.setAttribute('aria-pressed', String(isAct));
+        });
+        let matchedInMore = false;
+        const words = activeTopic ? activeTopic.split(/\s+/).filter((w) => w.length >= 3) : [];
+        revCards.forEach((card) => {
+          if (!activeTopic) {
+            card.classList.remove('topic-match');
+            return;
+          }
+          const txt = (card.textContent || '').toLowerCase();
+          const hit = txt.includes(activeTopic) || (words.length > 0 && words.every((w) => txt.includes(w)));
+          card.classList.toggle('topic-match', hit);
+          if (hit && moreDisc && moreDisc.contains(card)) matchedInMore = true;
+        });
+        if (matchedInMore && moreDisc && !moreDisc.open) moreDisc.open = true;
+      });
+    });
   }
 
   // Silent Visitor Radar (English showcase pages only)
@@ -1463,6 +1792,103 @@ def render_contractor_page(lead: Dict[str, Any], css_v: str, js_v: str, is_ru: b
     else:
         def_svc = "sealcoat"
 
+    # GM1 Evidence-Backed Dynamic Data Pack (gracefully omitted when absent)
+    gm1 = lead.get("gm1") or {}
+    gm1_badges = gm1.get("badges") or []
+    gm1_modules = gm1.get("modules") or []
+    gm1_topics = gm1.get("topics") or []
+    gm1_hours = gm1.get("hours") or {}
+    gm1_more_revs = gm1.get("moreReviews") or []
+    gm1_payments = (gm1.get("paymentsRu") if is_ru else gm1.get("paymentsEn")) or []
+    gm1_profiles = gm1.get("profiles") or []
+    gm1_online_est = bool(gm1.get("hasOnlineEstimates"))
+
+    # Hero compact verified badges (max 3 pills, zero bloat)
+    hero_badges_html = ""
+    if gm1_badges:
+        pills = "".join(
+            f'<span class="p-trust-pill"><span class="p-trust-dot" aria-hidden="true"></span>{esc(b["ru"] if is_ru else b["en"])}</span>'
+            for b in gm1_badges[:3]
+        )
+        hero_badges_html = f'<div class="p-dossier-badges">{pills}</div>'
+
+    # Dynamic Band 4.5: Operational Highlights (renders ONLY when >= 2 verified GM1 modules exist)
+    highlights_section_html = ""
+    if len(gm1_modules) >= 2:
+        hl_cards = []
+        for m in gm1_modules[:3]:
+            q_html = ""
+            if m.get("quoteText") and m.get("quoteAuthor"):
+                q_html = f'<blockquote class="hl-quote">“{esc(m["quoteText"])}” — <strong>{esc(m["quoteAuthor"])}</strong></blockquote>'
+            else:
+                q_html = "<div></div>"
+            hl_cards.append(f"""
+            <article class="hl-card">
+              <div>
+                <span class="hl-tag">{esc(m['tagRu'] if is_ru else m['tagEn'])}</span>
+                <h3 class="hl-title">{esc(m['titleRu'] if is_ru else m['titleEn'])}</h3>
+              </div>
+              <p class="hl-desc">{esc(m['descRu'] if is_ru else m['descEn'])}</p>
+              {q_html}
+            </article>
+            """)
+        cols_cls = "cols-3" if len(gm1_modules) >= 3 else "cols-2"
+        highlights_section_html = f"""
+        <section id="highlights" class="band-highlights">
+          <div class="wrap">
+            <div class="hl-head">
+              <span class="eyebrow-amber">{'Специализация и график' if is_ru else 'Crew Profile & Scheduling'}</span>
+              <h2 class="h2-light">{'Как мы работаем с объектами в регионе' if is_ru else f'Built for {loc} Property Owners'}</h2>
+            </div>
+            <div class="hl-grid {cols_cls}">
+              {''.join(hl_cards)}
+            </div>
+          </div>
+        </section>
+        """
+
+    # Calculator dynamic accepted payments + online estimates callout
+    payments_line_html = ""
+    if gm1_payments:
+        payments_line_html = f'<div class="receipt-line"><span>{"Способы оплаты" if is_ru else "Payments"}</span><strong>{esc(", ".join(gm1_payments[:3]))}</strong></div>'
+    online_est_html = ""
+    if gm1_online_est:
+        online_est_html = (
+            '<div class="receipt-online-badge">'
+            '<span class="p-trust-dot" aria-hidden="true"></span>'
+            f'<span>{"Доступен предварительный онлайн-расчёт — позвоните или отправьте размеры участка." if is_ru else "Online & quick remote estimates available — call to share dimensions."}</span>'
+            '</div>'
+        )
+
+    # Helper to render an Owner Reply cleanly beneath a review (only when present!)
+    owner_reply_title = (
+        f"Ответ · {lead['ownerName']}" if (is_ru and lead.get("ownerName"))
+        else ("Ответ компании" if is_ru
+              else (f"Response from {lead['ownerName']}" if lead.get("ownerName") else "Owner response"))
+    )
+
+    def render_owner_reply(resp_text: str) -> str:
+        if not resp_text:
+            return ""
+        return (
+            '<div class="owner-reply">'
+            f'<span class="owner-reply-label">{esc(owner_reply_title)}</span>'
+            f'{esc(resp_text)}'
+            '</div>'
+        )
+
+    # Band 6: Craft Topic Chips bar (renders ONLY when real craft topics exist)
+    topic_bar_html = ""
+    if gm1_topics:
+        t_btns = "".join(
+            f'<button type="button" class="topic-pill" data-topic="{esc(t["topic"])}" aria-pressed="false">'
+            f'<span>{esc(t["labelRu"] if is_ru else t["labelEn"])}</span>'
+            f'<span class="topic-cnt">{int(t["count"])}</span>'
+            f'</button>'
+            for t in gm1_topics[:6]
+        )
+        topic_bar_html = f'<div class="topic-bar" role="group" aria-label="{"Часто отмечают в отзывах" if is_ru else "Commonly mentioned in reviews"}">{t_btns}</div>'
+
     # Band 6: Featured Photo Review Spotlight + Balanced Subgrid Remaining Reviews
     spotlight_html = ""
     if featured_rev:
@@ -1493,6 +1919,7 @@ def render_contractor_page(lead: Dict[str, Any], css_v: str, js_v: str, is_ru: b
             </div>
             <p class="spot-quote">“{esc(featured_rev['text'])}”</p>
             <div class="rev-author">— {esc(featured_rev['author'])}</div>
+            {render_owner_reply(featured_rev.get('ownerResponse') or '')}
           </div>
           {spot_photos_html}
         </article>
@@ -1512,8 +1939,7 @@ def render_contractor_page(lead: Dict[str, Any], css_v: str, js_v: str, is_ru: b
         other_revs = raw_other
         rev_grid_cls = "rev-grid"
 
-    other_cards = []
-    for r in other_revs:
+    def build_rev_card(r: Dict[str, Any]) -> str:
         photos_strip = ""
         if r.get("photos"):
             btns = []
@@ -1530,7 +1956,7 @@ def render_contractor_page(lead: Dict[str, Any], css_v: str, js_v: str, is_ru: b
                 </button>
                 """)
             photos_strip = f'<div class="rev-thumb-strip">{"".join(btns)}</div>'
-        other_cards.append(f"""
+        return f"""
         <article class="rev-card">
           <div class="rev-card-head">
             {render_stars_svg(r['rating'], 14)}
@@ -1539,12 +1965,60 @@ def render_contractor_page(lead: Dict[str, Any], css_v: str, js_v: str, is_ru: b
           <div class="rev-body-col">
             <p class="rev-text">“{esc(r['text'])}”</p>
             {photos_strip}
+            {render_owner_reply(r.get('ownerResponse') or '')}
           </div>
           <div class="rev-card-foot">
             <span class="rev-author">{esc(r['author'])}</span>
           </div>
         </article>
-        """)
+        """
+
+    other_cards = [build_rev_card(r) for r in other_revs]
+
+    # Native <details> Disclosure for Additional Deep Reviews (4-6 more verified 5-star reviews)
+    more_reviews_html = ""
+    if gm1_more_revs:
+        m_cards = [build_rev_card(r) for r in gm1_more_revs[:6]]
+        m_cnt = len(m_cards)
+        m_cls = "rev-grid cols-3" if m_cnt in (3, 6) else "rev-grid"
+        m_lbl = f"Показать ещё {m_cnt} отзывов клиентов" if is_ru else f"Read {m_cnt} more customer reviews"
+        more_reviews_html = f"""
+        <details class="gm1-disclosure">
+          <summary>{esc(m_lbl)}</summary>
+          <div class="more-rev-wrap">
+            <div class="{m_cls}">{"".join(m_cards)}</div>
+          </div>
+        </details>
+        """
+
+    # Band 7: Dynamic Weekly Hours Disclosure + Verified Social Profiles
+    contact_hours_html = ""
+    hrs_sum = (gm1_hours.get("summaryRu") if is_ru else gm1_hours.get("summaryEn")) or ""
+    hrs_rows = gm1_hours.get("rows") or []
+    if hrs_sum:
+        rows_markup = ""
+        if len(hrs_rows) >= 5:
+            h_items = "".join(
+                f'<div class="hours-row{" is-closed" if hr.get("isClosed") else ""}">'
+                f'<span>{esc(hr["dayRu"] if is_ru else hr["dayEn"])}</span>'
+                f'<span>{esc(hr["hoursRu"] if is_ru else hr["hoursEn"])}</span>'
+                f'</div>'
+                for hr in hrs_rows
+            )
+            rows_markup = f"""
+            <details class="hours-disclosure">
+              <summary>{'Расписание на неделю' if is_ru else 'Full 7-day hours'}</summary>
+              <div class="hours-table">{h_items}</div>
+            </details>
+            """
+        contact_hours_html = f'<div class="contact-hours-line">🕒 {esc(hrs_sum)}</div>{rows_markup}'
+
+    contact_links_items = []
+    if lead.get("mapsUrl"):
+        contact_links_items.append(f'<a href="{esc(lead["mapsUrl"])}" target="_blank" rel="noopener noreferrer">{"Построить маршрут ↗" if is_ru else "Get Directions ↗"}</a>')
+    for prof in gm1_profiles:
+        contact_links_items.append(f'<a href="{esc(prof["url"])}" target="_blank" rel="noopener noreferrer">{esc(prof["network"])} ↗</a>')
+    contact_links_html = f'<div class="contact-links-row">{"".join(contact_links_items)}</div>' if contact_links_items else ""
 
     page_title = f"{lead['name']} — {headline}"
     return f"""<!doctype html>
@@ -1641,6 +2115,8 @@ def render_contractor_page(lead: Dict[str, Any], css_v: str, js_v: str, is_ru: b
               </div>
             </div>
 
+            {hero_badges_html}
+
             {f'<blockquote class="p-dossier-quote">{esc(hero_quote_text)}</blockquote><div class="p-dossier-author">— {esc(hero_rev["author"])}</div>' if hero_rev else ''}
 
             <div class="p-dossier-rows">
@@ -1693,6 +2169,9 @@ def render_contractor_page(lead: Dict[str, Any], css_v: str, js_v: str, is_ru: b
       </div>
     </section>
 
+    <!-- DYNAMIC BAND 4.5: GM1 EVIDENCE-BACKED OPERATIONAL HIGHLIGHTS -->
+    {highlights_section_html}
+
     <!-- BAND 5: FLOATING DARK ESTIMATING CONSOLE + LIVE PAPER RECEIPT -->
     <section id="calculator" class="band-calc">
       <div class="wrap">
@@ -1741,7 +2220,9 @@ def render_contractor_page(lead: Dict[str, Any], css_v: str, js_v: str, is_ru: b
                 <div class="receipt-line"><span>{'Услуга' if is_ru else 'Scope'}</span><strong id="rcptSvc">—</strong></div>
                 <div class="receipt-line"><span>{'Площадь' if is_ru else 'Area'}</span><strong id="rcptArea">—</strong></div>
                 <div class="receipt-line"><span>{'Состояние' if is_ru else 'Condition'}</span><strong id="rcptCond">—</strong></div>
+                {payments_line_html}
               </div>
+              {online_est_html}
             </div>
             <div>
               <p class="receipt-note" style="margin-block-end:12px;">{'Точная письменная смета подтверждается после замера площади и осмотра покрытия на участке.' if is_ru else 'Final written pricing is confirmed on-site after measuring square footage and inspecting cracks.'}</p>
@@ -1763,9 +2244,13 @@ def render_contractor_page(lead: Dict[str, Any], css_v: str, js_v: str, is_ru: b
           {f'<a href="{esc(lead["mapsUrl"])}" target="_blank" rel="noopener noreferrer" class="btn-ink">{"Все отзывы клиентов ↗" if is_ru else "Read More Reviews ↗"}</a>' if lead.get("mapsUrl") else ''}
         </div>
 
+        {topic_bar_html}
+
         {spotlight_html}
 
         {f'<div class="{rev_grid_cls}">{"".join(other_cards)}</div>' if other_cards else ''}
+
+        {more_reviews_html}
       </div>
     </section>
 
@@ -1782,7 +2267,8 @@ def render_contractor_page(lead: Dict[str, Any], css_v: str, js_v: str, is_ru: b
           <div class="contact-box">
             <div style="font-size:18px;font-weight:900;color:#ffffff;">{esc(lead['name'])}</div>
             <div>📍 {esc(lead['address'])}</div>
-            {f'<a href="{esc(lead["mapsUrl"])}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-kicker);font-weight:800;margin-block-start:4px;">{"Построить маршрут ↗" if is_ru else "Get Directions ↗"}</a>' if lead.get("mapsUrl") else ''}
+            {contact_hours_html}
+            {contact_links_html}
           </div>
         </div>
 
