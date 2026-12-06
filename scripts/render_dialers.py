@@ -44,10 +44,11 @@ MANAGERS = [
         "nameEn": "Askar",
         "nameRu": "Аскар",
         "icon": "👨‍💼",
-        "tzIana": "Asia/Bishkek",
-        "tzFlag": "🇰🇬",
-        "tzLabelRu": "По Кыргызстану (Бишкек)",
-        "tzLabelEn": "Kyrgyzstan Time (Bishkek)",
+        "tzIana": "auto",
+        "tzFlag": "🇺🇸",
+        "tzLabelRu": "По вашему времени (США)",
+        "tzLabelEn": "Your Local Time (US)",
+        "use12h": True,
     },
     {
         "id": "natalia",
@@ -1344,14 +1345,34 @@ def render_dialer_html(mgr: dict, leads: list) -> str:
       return `${{hh}}:${{mm}}`;
     }}
 
+    function fmt12(totalMinutes) {{
+      const m = ((totalMinutes % 1440) + 1440) % 1440;
+      const h24 = Math.floor(m / 60);
+      const mm = String(m % 60).padStart(2, "0");
+      const suffix = h24 >= 12 ? "PM" : "AM";
+      const h12 = (h24 % 12) || 12;
+      return `${{h12}}:${{mm}} ${{suffix}}`;
+    }}
+
+    function resolveManagerTz() {{
+      if (MANAGER.tzIana && MANAGER.tzIana !== "auto") return MANAGER.tzIana;
+      try {{
+        return Intl.DateTimeFormat().resolvedOptions().timeZone || "America/New_York";
+      }} catch {{
+        return "America/New_York";
+      }}
+    }}
+
     function getCallingWindow(leadIana) {{
       try {{
         const now = new Date();
+        const mgrTz = resolveManagerTz();
+        const use12h = Boolean(MANAGER.use12h);
         const timeStr = new Intl.DateTimeFormat("en-US", {{
           timeZone: leadIana, hour: "numeric", minute: "2-digit", hour12: true
         }}).format(now);
-        const mgrTimeStr = new Intl.DateTimeFormat("en-GB", {{
-          timeZone: MANAGER.tzIana, hour: "2-digit", minute: "2-digit", hour12: false
+        const mgrTimeStr = new Intl.DateTimeFormat(use12h ? "en-US" : "en-GB", {{
+          timeZone: mgrTz, hour: use12h ? "numeric" : "2-digit", minute: "2-digit", hour12: use12h
         }}).format(now);
         const hr = Number(new Intl.DateTimeFormat("en-US", {{
           timeZone: leadIana, hour: "numeric", hourCycle: "h23"
@@ -1365,10 +1386,11 @@ def render_dialer_html(mgr: dict, leads: list) -> str:
         else if (dec > 12 && dec < 16) state = "yellow";
 
         // Exact DST-aware difference between candidate's timezone and lead's US timezone
-        const diffMin = getTzOffsetMinutes(now, MANAGER.tzIana) - getTzOffsetMinutes(now, leadIana);
+        const diffMin = getTzOffsetMinutes(now, mgrTz) - getTzOffsetMinutes(now, leadIana);
+        const fmt = use12h ? fmt12 : fmt24;
         // US prime windows: 9:00–11:30 AM (540..690) and 4:30–6:30 PM (990..1110)
-        const mgrMorning = `${{fmt24(540 + diffMin)}} – ${{fmt24(690 + diffMin)}}`;
-        const mgrEvening = `${{fmt24(990 + diffMin)}} – ${{fmt24(1110 + diffMin)}}`;
+        const mgrMorning = `${{fmt(540 + diffMin)}} – ${{fmt(690 + diffMin)}}`;
+        const mgrEvening = `${{fmt(990 + diffMin)}} – ${{fmt(1110 + diffMin)}}`;
         const crossesMidnight = (990 + diffMin) >= 1440 || (1110 + diffMin) >= 1440;
 
         return {{ timeStr, mgrTimeStr, state, mgrMorning, mgrEvening, crossesMidnight }};
