@@ -184,8 +184,8 @@ def main():
 
                     print(f"  Checked {'RU' if is_ru else 'EN'} /{lead['slug']} (name len={len(lead['name'])}, heroBottom@1440={metrics['heroBottom']}px)")
 
-            # 2. Test All 3 Dialers across Mobile, iPad, Desktop (RU & EN modes)
-            expected_counts = {"daria": 50, "askar": 41, "natalia": 50}
+            # 2. Test Both Active Dialers across Mobile, iPad, Desktop (RU & EN modes)
+            expected_counts = {"daria": 50, "ruslan": 50}
             for mgr, exp_cnt in expected_counts.items():
                 url = f"http://127.0.0.1:8788/{mgr}"
                 for vp_name, w, h in [("mobile_375", 375, 812), ("ipad_768", 768, 1024), ("desktop_1280", 1280, 800)]:

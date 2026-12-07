@@ -32,7 +32,9 @@
       ],
       "topReviewAuthor": "Lindsay Delviscio",
       "topReviewText": "These guys did a great job all around. From the fast returned call, affordable quote, and integrity during execution it was a great experience. I would highly recommend them to anyone who needs patching or sealing done. …",
-      "spokenName": "G&L Sealcoating"
+      "spokenName": "G&L Sealcoating",
+      "manager": "daria",
+      "index": 1
     },
     {
       "num": 2,
@@ -68,7 +70,9 @@
       ],
       "topReviewAuthor": "Mary Hale",
       "topReviewText": "We had some work done at our home and in doing so our driveway was damaged beyond repair. We reached out to 5 different paving companies. We met with each one and decided to chose Jim Zweemer. He came to our home and wen…",
-      "spokenName": "Zweemer's Paving"
+      "spokenName": "Zweemer's Paving",
+      "manager": "daria",
+      "index": 2
     },
     {
       "num": 3,
@@ -102,7 +106,9 @@
       ],
       "topReviewAuthor": "Michael Morse",
       "topReviewText": "We had the pleasure of having “America’s Paver Sealer” pressure wash and seal our driveway, lanai and clean our roof. We’ve used other contractors in the past, but Greg was unequivocally the best. He did a magnificent jo…",
-      "spokenName": "America's Paver Sealer Sarasota"
+      "spokenName": "America's Paver Sealer Sarasota",
+      "manager": "daria",
+      "index": 3
     },
     {
       "num": 4,
@@ -140,7 +146,9 @@
       ],
       "topReviewAuthor": "Joe Jacovino",
       "topReviewText": "Can't say enough good things about Tampa Asphalt Kings! A friend who had an excellent experience with them recommended them to me. I reached out for a quote and was pleasantly surprised when their team got back to me wit…",
-      "spokenName": "Tampa Asphalt Kings"
+      "spokenName": "Tampa Asphalt Kings",
+      "manager": "daria",
+      "index": 4
     },
     {
       "num": 5,
@@ -178,7 +186,9 @@
       ],
       "topReviewAuthor": "Dale Knouse",
       "topReviewText": "Brian and his team did a wonderful job on sealing and striping our new parking lot at Cutler Funeral Home and Cremation Center, La Porte, IN. They worked around our 24/7 schedule, helping us to not interrupt our flow of …",
-      "spokenName": "Pro Drive Asphalt Maintenance"
+      "spokenName": "Pro Drive Asphalt Maintenance",
+      "manager": "daria",
+      "index": 5
     },
     {
       "num": 6,
@@ -212,7 +222,9 @@
       ],
       "topReviewAuthor": "Jeremy Abner",
       "topReviewText": "These guys are top-notch! They do what they say they’re going to do. They showed up on time and got the job done. They went above and beyond to make sure everything was done right, and they treated our property with resp…",
-      "spokenName": "Affordable Asphalt"
+      "spokenName": "Affordable Asphalt",
+      "manager": "daria",
+      "index": 6
     },
     {
       "num": 7,
@@ -246,79 +258,9 @@
       ],
       "topReviewAuthor": "Guy Engler",
       "topReviewText": "Mark Green’s Sealcoat Kings did a super job today on my large driveway. In addition to the professional work, Mark is the kind of honest, conscientious and respectful business man all of us are looking for. The attached …",
-      "spokenName": "Green's Sealcoat Kings"
-    },
-    {
-      "num": 8,
-      "slug": "american-pride-sealcoating-llc",
-      "company": "American Pride Sealcoating LLC",
-      "owner": "Jeff",
-      "phone": "+1 (508) 320-8511",
-      "phoneE164": "+15083208511",
-      "city": "Worcester",
-      "state": "MA",
-      "address": "Worcester, MA",
-      "rating": 4.8,
-      "reviewCount": 91,
-      "mapsUrl": "https://www.google.com/maps/place/American+Pride+Sealcoating+LLC/data=!4m7!3m6!1s0x89e4060c47ef0b91:0x18eab868442a9ddd!8m2!3d42.2290685!4d-71.3919415!16s%2Fg%2F11bbw_rtq8!19sChIJkQvvRwwG5IkR3Z0qRGi46hg?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "http://americanpridesealcoating.com/",
-      "websiteStatus": "broken",
-      "websiteIssueEn": "Current website link fails to open",
-      "websiteIssueRu": "Текущий сайт не открывается",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/american-pride-sealcoating-llc",
-      "zonusRuUrl": "https://zonus.co/american-pride-sealcoating-llc/ru",
-      "servicesEn": [
-        "Asphalt Sealcoating",
-        "Commercial & HOA Parking Lot Work"
-      ],
-      "servicesRu": [
-        "Силкоатинг (защитная герметизация асфальта)",
-        "Обслуживание коммерческих и жилых парковок"
-      ],
-      "topReviewAuthor": "D Gauv",
-      "topReviewText": "This company lives up to its name \"American Pride\". They do a fantastic job, are extremely thorough, and provide a very high quality/professional product and application. Jim and Nicole are the utmost professionals, coul…",
-      "spokenName": "American Pride Sealcoating"
-    },
-    {
-      "num": 9,
-      "slug": "smart-corp-paving-and-excavation",
-      "company": "SMART CORP - PAVING & EXCAVATION",
-      "owner": "Roberto",
-      "phone": "+1 (781) 373-5281",
-      "phoneE164": "+17813735281",
-      "city": "Newton",
-      "state": "MA",
-      "address": "80 Francis St, Waltham, MA 02451, United States",
-      "rating": 5.0,
-      "reviewCount": 36,
-      "mapsUrl": "https://www.google.com/maps/place/SMART+CORP+-+PAVING+%26+EXCAVATION/data=!4m7!3m6!1s0x89e383cd1d2f4703:0x504f730b99a4d12d!8m2!3d42.3790896!4d-71.2458596!16s%2Fg%2F11j2y2bj0h!19sChIJA0cvHc2D44kRLdGkmQtzT1A?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "https://smartcorp2010.com/",
-      "websiteStatus": "broken",
-      "websiteIssueEn": "Current website link fails to open",
-      "websiteIssueRu": "Текущий сайт не открывается",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/smart-corp-paving-and-excavation",
-      "zonusRuUrl": "https://zonus.co/smart-corp-paving-and-excavation/ru",
-      "servicesEn": [
-        "Asphalt Driveway Paving & Resurfacing",
-        "Commercial & HOA Parking Lot Work",
-        "Asphalt Patching & Pothole Repair",
-        "Grading, Slope & Base Preparation"
-      ],
-      "servicesRu": [
-        "Асфальтирование и обновление подъездных путей",
-        "Обслуживание коммерческих и жилых парковок",
-        "Ямочный ремонт и восстановление участков",
-        "Планировка уклонов, дренаж и подготовка основания"
-      ],
-      "topReviewAuthor": "Tanya Fenestor",
-      "topReviewText": "It's been a pleasure working with Roberto and the team at Smart Corp. Landscaping. They did a fantastic job cleaning up our Condo Association's property and were prompt, professional, and detail-oriented throughout the p…",
-      "spokenName": "Smart Paving"
+      "spokenName": "Green's Sealcoat Kings",
+      "manager": "daria",
+      "index": 7
     },
     {
       "num": 10,
@@ -356,7 +298,85 @@
       ],
       "topReviewAuthor": "Lisa",
       "topReviewText": "You won't find a more honest, professional, and high quality work and service than K Patterson Paving. This is truly a family owned business of over 100 years, whotake pride in their work and reputation. My husband and I…",
-      "spokenName": "US Asphalt Paving"
+      "spokenName": "US Asphalt Paving",
+      "manager": "daria",
+      "index": 8
+    },
+    {
+      "num": 9,
+      "slug": "smart-corp-paving-and-excavation",
+      "company": "SMART CORP - PAVING & EXCAVATION",
+      "owner": "Roberto",
+      "phone": "+1 (781) 373-5281",
+      "phoneE164": "+17813735281",
+      "city": "Newton",
+      "state": "MA",
+      "address": "80 Francis St, Waltham, MA 02451, United States",
+      "rating": 5.0,
+      "reviewCount": 36,
+      "mapsUrl": "https://www.google.com/maps/place/SMART+CORP+-+PAVING+%26+EXCAVATION/data=!4m7!3m6!1s0x89e383cd1d2f4703:0x504f730b99a4d12d!8m2!3d42.3790896!4d-71.2458596!16s%2Fg%2F11j2y2bj0h!19sChIJA0cvHc2D44kRLdGkmQtzT1A?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
+      "website": "https://smartcorp2010.com/",
+      "websiteStatus": "broken",
+      "websiteIssueEn": "Current website link fails to open",
+      "websiteIssueRu": "Текущий сайт не открывается",
+      "timezone": "ET",
+      "tzIana": "America/New_York",
+      "tzOffset": "UTC-5",
+      "zonusUrl": "https://zonus.co/smart-corp-paving-and-excavation",
+      "zonusRuUrl": "https://zonus.co/smart-corp-paving-and-excavation/ru",
+      "servicesEn": [
+        "Asphalt Driveway Paving & Resurfacing",
+        "Commercial & HOA Parking Lot Work",
+        "Asphalt Patching & Pothole Repair",
+        "Grading, Slope & Base Preparation"
+      ],
+      "servicesRu": [
+        "Асфальтирование и обновление подъездных путей",
+        "Обслуживание коммерческих и жилых парковок",
+        "Ямочный ремонт и восстановление участков",
+        "Планировка уклонов, дренаж и подготовка основания"
+      ],
+      "topReviewAuthor": "Tanya Fenestor",
+      "topReviewText": "It's been a pleasure working with Roberto and the team at Smart Corp. Landscaping. They did a fantastic job cleaning up our Condo Association's property and were prompt, professional, and detail-oriented throughout the p…",
+      "spokenName": "Smart Paving",
+      "manager": "daria",
+      "index": 9
+    },
+    {
+      "num": 8,
+      "slug": "american-pride-sealcoating-llc",
+      "company": "American Pride Sealcoating LLC",
+      "owner": "Jeff",
+      "phone": "+1 (508) 320-8511",
+      "phoneE164": "+15083208511",
+      "city": "Worcester",
+      "state": "MA",
+      "address": "Worcester, MA",
+      "rating": 4.8,
+      "reviewCount": 91,
+      "mapsUrl": "https://www.google.com/maps/place/American+Pride+Sealcoating+LLC/data=!4m7!3m6!1s0x89e4060c47ef0b91:0x18eab868442a9ddd!8m2!3d42.2290685!4d-71.3919415!16s%2Fg%2F11bbw_rtq8!19sChIJkQvvRwwG5IkR3Z0qRGi46hg?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
+      "website": "http://americanpridesealcoating.com/",
+      "websiteStatus": "broken",
+      "websiteIssueEn": "Current website link fails to open",
+      "websiteIssueRu": "Текущий сайт не открывается",
+      "timezone": "ET",
+      "tzIana": "America/New_York",
+      "tzOffset": "UTC-5",
+      "zonusUrl": "https://zonus.co/american-pride-sealcoating-llc",
+      "zonusRuUrl": "https://zonus.co/american-pride-sealcoating-llc/ru",
+      "servicesEn": [
+        "Asphalt Sealcoating",
+        "Commercial & HOA Parking Lot Work"
+      ],
+      "servicesRu": [
+        "Силкоатинг (защитная герметизация асфальта)",
+        "Обслуживание коммерческих и жилых парковок"
+      ],
+      "topReviewAuthor": "D Gauv",
+      "topReviewText": "This company lives up to its name \"American Pride\". They do a fantastic job, are extremely thorough, and provide a very high quality/professional product and application. Jim and Nicole are the utmost professionals, coul…",
+      "spokenName": "American Pride Sealcoating",
+      "manager": "daria",
+      "index": 10
     },
     {
       "num": 11,
@@ -394,7 +414,47 @@
       ],
       "topReviewAuthor": "Brian Moore",
       "topReviewText": "Excellent work. Exceeded my expectations, very good attention to details (grading and prep, the edges of the parking area, correct thickness, compacted well)\nReasonable price compared to other local contractors. Ernie qu…",
-      "spokenName": "ES Paving Construction"
+      "spokenName": "ES Paving Construction",
+      "manager": "daria",
+      "index": 11
+    },
+    {
+      "num": 13,
+      "slug": "xsealer-asphalt-maintenance-llc",
+      "company": "Xsealer Asphalt Maintenance LLC",
+      "owner": "",
+      "phone": "+1 (443) 732-5669",
+      "phoneE164": "+14437325669",
+      "city": "Baltimore",
+      "state": "MD",
+      "address": "1341 Crows Foot Rd, Marriottsville, MD 21104, United States",
+      "rating": 4.9,
+      "reviewCount": 151,
+      "mapsUrl": "https://www.google.com/maps/place/Xsealer+Asphalt+Maintenance+LLC/data=!4m7!3m6!1s0x89b7e17403c13761:0x213c0a264963383c!8m2!3d39.3338417!4d-76.9344962!16s%2Fg%2F1pp2vblpy!19sChIJYTfBA3Tht4kRPDhjSSYKPCE?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
+      "website": "https://xsealer.com/contact/",
+      "websiteStatus": "broken",
+      "websiteIssueEn": "Current website link fails to open",
+      "websiteIssueRu": "Текущий сайт не открывается",
+      "timezone": "ET",
+      "tzIana": "America/New_York",
+      "tzOffset": "UTC-5",
+      "zonusUrl": "https://zonus.co/xsealer-asphalt-maintenance-llc",
+      "zonusRuUrl": "https://zonus.co/xsealer-asphalt-maintenance-llc/ru",
+      "servicesEn": [
+        "Asphalt Sealcoating",
+        "Asphalt Driveway Paving & Resurfacing",
+        "Hot Crack Cleaning & Sealing"
+      ],
+      "servicesRu": [
+        "Силкоатинг (защитная герметизация асфальта)",
+        "Асфальтирование и обновление подъездных путей",
+        "Очистка и герметизация трещин"
+      ],
+      "topReviewAuthor": "Deborah Kessler",
+      "topReviewText": "Good service all the way around. Great front office, competent and courteous service workers, full service (preparing driveway prior to application), and reasonable price.",
+      "spokenName": "Xsealer Asphalt Maintenance",
+      "manager": "daria",
+      "index": 12
     },
     {
       "num": 12,
@@ -432,43 +492,9 @@
       ],
       "topReviewAuthor": "Antonio Bouza",
       "topReviewText": "M&D Paving did a phenomenal job on our asphalt driveway. The owner, Dillen, was great to work with, a professional. He was able to fit us into his schedule quickly and provided a very fair and reasonable quote. The crew …",
-      "spokenName": "M&D Paving"
-    },
-    {
-      "num": 13,
-      "slug": "xsealer-asphalt-maintenance-llc",
-      "company": "Xsealer Asphalt Maintenance LLC",
-      "owner": "",
-      "phone": "+1 (443) 732-5669",
-      "phoneE164": "+14437325669",
-      "city": "Baltimore",
-      "state": "MD",
-      "address": "1341 Crows Foot Rd, Marriottsville, MD 21104, United States",
-      "rating": 4.9,
-      "reviewCount": 151,
-      "mapsUrl": "https://www.google.com/maps/place/Xsealer+Asphalt+Maintenance+LLC/data=!4m7!3m6!1s0x89b7e17403c13761:0x213c0a264963383c!8m2!3d39.3338417!4d-76.9344962!16s%2Fg%2F1pp2vblpy!19sChIJYTfBA3Tht4kRPDhjSSYKPCE?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "https://xsealer.com/contact/",
-      "websiteStatus": "broken",
-      "websiteIssueEn": "Current website link fails to open",
-      "websiteIssueRu": "Текущий сайт не открывается",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/xsealer-asphalt-maintenance-llc",
-      "zonusRuUrl": "https://zonus.co/xsealer-asphalt-maintenance-llc/ru",
-      "servicesEn": [
-        "Asphalt Sealcoating",
-        "Asphalt Driveway Paving & Resurfacing",
-        "Hot Crack Cleaning & Sealing"
-      ],
-      "servicesRu": [
-        "Силкоатинг (защитная герметизация асфальта)",
-        "Асфальтирование и обновление подъездных путей",
-        "Очистка и герметизация трещин"
-      ],
-      "topReviewAuthor": "Deborah Kessler",
-      "topReviewText": "Good service all the way around. Great front office, competent and courteous service workers, full service (preparing driveway prior to application), and reasonable price.",
-      "spokenName": "Xsealer Asphalt Maintenance"
+      "spokenName": "M&D Paving",
+      "manager": "daria",
+      "index": 13
     },
     {
       "num": 14,
@@ -504,43 +530,9 @@
       ],
       "topReviewAuthor": "Scott Salka",
       "topReviewText": "Allan Rose and his team are FANTASTIC! True asphalt artists. They tore out 200 feet of old asphalt road, re-bedded the road, laid the asphalt and crafted two beautiful driveway aprons in ONE DAY. All the dips in the old …",
-      "spokenName": "Rose Paving"
-    },
-    {
-      "num": 15,
-      "slug": "preferred-asphalt-maintenance-and-seal-coating",
-      "company": "Preferred Asphalt Maintenance & seal coating",
-      "owner": "Wade",
-      "phone": "+1 (616) 644-0616",
-      "phoneE164": "+16166440616",
-      "city": "Grand Rapids",
-      "state": "MI",
-      "address": "12010 Edgerton Ave NE, Cedar Springs, MI 49319, United States",
-      "rating": 5.0,
-      "reviewCount": 31,
-      "mapsUrl": "https://www.google.com/maps/place/Preferred+Asphalt+Maintenance+%26+seal+coating/data=!4m7!3m6!1s0x8818fdc1b9c0da39:0x2629fce6bf27ff7b!8m2!3d43.1832562!4d-85.5803872!16s%2Fg%2F11ckky5cz7!19sChIJOdrAucH9GIgRe_8nv-b8KSY?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "",
-      "websiteStatus": "no_website",
-      "websiteIssueEn": "No website listed on Google Maps",
-      "websiteIssueRu": "Нет сайта в Google Maps",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/preferred-asphalt-maintenance-and-seal-coating",
-      "zonusRuUrl": "https://zonus.co/preferred-asphalt-maintenance-and-seal-coating/ru",
-      "servicesEn": [
-        "Asphalt Sealcoating",
-        "Asphalt Driveway Paving & Resurfacing",
-        "Commercial & HOA Parking Lot Work"
-      ],
-      "servicesRu": [
-        "Силкоатинг (защитная герметизация асфальта)",
-        "Асфальтирование и обновление подъездных путей",
-        "Обслуживание коммерческих и жилых парковок"
-      ],
-      "topReviewAuthor": "Rebecca Robinson",
-      "topReviewText": "Preferred did a nice job sealing our driveway today! It looks great. Wade and crew were a pleasure to work with. I’d recommend them if you’re looking to have your driveway sealed.",
-      "spokenName": "Preferred Asphalt Maintenance"
+      "spokenName": "Rose Paving",
+      "manager": "daria",
+      "index": 14
     },
     {
       "num": 16,
@@ -576,7 +568,123 @@
       ],
       "topReviewAuthor": "Karen Call",
       "topReviewText": "As the owner of a house in a country setting, we didn’t need a fancy concrete or true asphalt driveway, we had millings laid down. After doing some research we found Statewide Asphalt company. Made the phone call, talked…",
-      "spokenName": "Statewide Asphalt Paving"
+      "spokenName": "Statewide Asphalt Paving",
+      "manager": "daria",
+      "index": 15
+    },
+    {
+      "num": 15,
+      "slug": "preferred-asphalt-maintenance-and-seal-coating",
+      "company": "Preferred Asphalt Maintenance & seal coating",
+      "owner": "Wade",
+      "phone": "+1 (616) 644-0616",
+      "phoneE164": "+16166440616",
+      "city": "Grand Rapids",
+      "state": "MI",
+      "address": "12010 Edgerton Ave NE, Cedar Springs, MI 49319, United States",
+      "rating": 5.0,
+      "reviewCount": 31,
+      "mapsUrl": "https://www.google.com/maps/place/Preferred+Asphalt+Maintenance+%26+seal+coating/data=!4m7!3m6!1s0x8818fdc1b9c0da39:0x2629fce6bf27ff7b!8m2!3d43.1832562!4d-85.5803872!16s%2Fg%2F11ckky5cz7!19sChIJOdrAucH9GIgRe_8nv-b8KSY?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
+      "website": "",
+      "websiteStatus": "no_website",
+      "websiteIssueEn": "No website listed on Google Maps",
+      "websiteIssueRu": "Нет сайта в Google Maps",
+      "timezone": "ET",
+      "tzIana": "America/New_York",
+      "tzOffset": "UTC-5",
+      "zonusUrl": "https://zonus.co/preferred-asphalt-maintenance-and-seal-coating",
+      "zonusRuUrl": "https://zonus.co/preferred-asphalt-maintenance-and-seal-coating/ru",
+      "servicesEn": [
+        "Asphalt Sealcoating",
+        "Asphalt Driveway Paving & Resurfacing",
+        "Commercial & HOA Parking Lot Work"
+      ],
+      "servicesRu": [
+        "Силкоатинг (защитная герметизация асфальта)",
+        "Асфальтирование и обновление подъездных путей",
+        "Обслуживание коммерческих и жилых парковок"
+      ],
+      "topReviewAuthor": "Rebecca Robinson",
+      "topReviewText": "Preferred did a nice job sealing our driveway today! It looks great. Wade and crew were a pleasure to work with. I’d recommend them if you’re looking to have your driveway sealed.",
+      "spokenName": "Preferred Asphalt Maintenance",
+      "manager": "daria",
+      "index": 16
+    },
+    {
+      "num": 19,
+      "slug": "road-one-paving-llc",
+      "company": "Road One Paving LLC",
+      "owner": "Joe",
+      "phone": "+1 (603) 942-5999",
+      "phoneE164": "+16039425999",
+      "city": "Concord",
+      "state": "NH",
+      "address": "1254 1st New Hampshire Turnpike, Northwood, NH 03261, United States",
+      "rating": 4.6,
+      "reviewCount": 65,
+      "mapsUrl": "https://www.google.com/maps/place/Road+One+Paving+LLC/data=!4m7!3m6!1s0x89e28bbceccd9ae9:0x4814e2f7750b2254!8m2!3d43.2221116!4d-71.2420577!16s%2Fg%2F11j63b9g8x!19sChIJ6ZrN7LyL4okRVCILdffiFEg?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
+      "website": "https://www.roadonepavingnh.net/",
+      "websiteStatus": "broken",
+      "websiteIssueEn": "Current website link fails to open",
+      "websiteIssueRu": "Текущий сайт не открывается",
+      "timezone": "ET",
+      "tzIana": "America/New_York",
+      "tzOffset": "UTC-5",
+      "zonusUrl": "https://zonus.co/road-one-paving-llc",
+      "zonusRuUrl": "https://zonus.co/road-one-paving-llc/ru",
+      "servicesEn": [
+        "Asphalt Sealcoating",
+        "Asphalt Driveway Paving & Resurfacing",
+        "Commercial & HOA Parking Lot Work"
+      ],
+      "servicesRu": [
+        "Силкоатинг (защитная герметизация асфальта)",
+        "Асфальтирование и обновление подъездных путей",
+        "Обслуживание коммерческих и жилых парковок"
+      ],
+      "topReviewAuthor": "Dan Toof",
+      "topReviewText": "I met Lucky this morning from Road One Paving in our neighborhood as they were in the process of doing a new driveway. I stopped, Lucky introduced himself. I asked how many driveways he could do in one day. Driveways are…",
+      "spokenName": "Road One Paving",
+      "manager": "daria",
+      "index": 17
+    },
+    {
+      "num": 18,
+      "slug": "pave-it-asphalt-services",
+      "company": "Pave It Asphalt Services",
+      "owner": "Bobby",
+      "phone": "+1 (978) 201-0634",
+      "phoneE164": "+19782010634",
+      "city": "Manchester",
+      "state": "NH",
+      "address": "Manchester, NH",
+      "rating": 5.0,
+      "reviewCount": 56,
+      "mapsUrl": "https://www.google.com/maps/place/Pave+It+Asphalt+Services/data=!4m7!3m6!1s0x62bbe6af713e77b7:0x621bebd0afef70ad!8m2!3d42.971089!4d-71.444101!16s%2Fg%2F11lmhx8dn5!19sChIJt3c-ca_mu2IRrXDvr9DrG2I?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
+      "website": "https://paveitas.com/",
+      "websiteStatus": "broken",
+      "websiteIssueEn": "Current website link fails to open",
+      "websiteIssueRu": "Текущий сайт не открывается",
+      "timezone": "ET",
+      "tzIana": "America/New_York",
+      "tzOffset": "UTC-5",
+      "zonusUrl": "https://zonus.co/pave-it-asphalt-services",
+      "zonusRuUrl": "https://zonus.co/pave-it-asphalt-services/ru",
+      "servicesEn": [
+        "Asphalt Sealcoating",
+        "Asphalt Driveway Paving & Resurfacing",
+        "Asphalt Patching & Pothole Repair"
+      ],
+      "servicesRu": [
+        "Силкоатинг (защитная герметизация асфальта)",
+        "Асфальтирование и обновление подъездных путей",
+        "Ямочный ремонт и восстановление участков"
+      ],
+      "topReviewAuthor": "Dennis Richards",
+      "topReviewText": "I have a long driveway and a short walkway. Both are asphalt. Driveway needed sealing. Walkway needed replacing. I spoke with three contractors about the work and requested quotes. All quotes were comparable. Bobby’s pre…",
+      "spokenName": "Pave It Asphalt Services",
+      "manager": "daria",
+      "index": 18
     },
     {
       "num": 17,
@@ -614,79 +722,9 @@
       ],
       "topReviewAuthor": "Tim Moran",
       "topReviewText": "Matt and his crew did an excellent job. They took care to neatly edge the driveway, fully fill the cracks, and tape off the walkway and garage to prevent any residual staining. Much better than other companies I have use…",
-      "spokenName": "M&K Sealcoating"
-    },
-    {
-      "num": 18,
-      "slug": "pave-it-asphalt-services",
-      "company": "Pave It Asphalt Services",
-      "owner": "Bobby",
-      "phone": "+1 (978) 201-0634",
-      "phoneE164": "+19782010634",
-      "city": "Manchester",
-      "state": "NH",
-      "address": "Manchester, NH",
-      "rating": 5.0,
-      "reviewCount": 56,
-      "mapsUrl": "https://www.google.com/maps/place/Pave+It+Asphalt+Services/data=!4m7!3m6!1s0x62bbe6af713e77b7:0x621bebd0afef70ad!8m2!3d42.971089!4d-71.444101!16s%2Fg%2F11lmhx8dn5!19sChIJt3c-ca_mu2IRrXDvr9DrG2I?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "https://paveitas.com/",
-      "websiteStatus": "broken",
-      "websiteIssueEn": "Current website link fails to open",
-      "websiteIssueRu": "Текущий сайт не открывается",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/pave-it-asphalt-services",
-      "zonusRuUrl": "https://zonus.co/pave-it-asphalt-services/ru",
-      "servicesEn": [
-        "Asphalt Sealcoating",
-        "Asphalt Driveway Paving & Resurfacing",
-        "Asphalt Patching & Pothole Repair"
-      ],
-      "servicesRu": [
-        "Силкоатинг (защитная герметизация асфальта)",
-        "Асфальтирование и обновление подъездных путей",
-        "Ямочный ремонт и восстановление участков"
-      ],
-      "topReviewAuthor": "Dennis Richards",
-      "topReviewText": "I have a long driveway and a short walkway. Both are asphalt. Driveway needed sealing. Walkway needed replacing. I spoke with three contractors about the work and requested quotes. All quotes were comparable. Bobby’s pre…",
-      "spokenName": "Pave It Asphalt Services"
-    },
-    {
-      "num": 19,
-      "slug": "road-one-paving-llc",
-      "company": "Road One Paving LLC",
-      "owner": "Joe",
-      "phone": "+1 (603) 942-5999",
-      "phoneE164": "+16039425999",
-      "city": "Concord",
-      "state": "NH",
-      "address": "1254 1st New Hampshire Turnpike, Northwood, NH 03261, United States",
-      "rating": 4.6,
-      "reviewCount": 65,
-      "mapsUrl": "https://www.google.com/maps/place/Road+One+Paving+LLC/data=!4m7!3m6!1s0x89e28bbceccd9ae9:0x4814e2f7750b2254!8m2!3d43.2221116!4d-71.2420577!16s%2Fg%2F11j63b9g8x!19sChIJ6ZrN7LyL4okRVCILdffiFEg?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "https://www.roadonepavingnh.net/",
-      "websiteStatus": "broken",
-      "websiteIssueEn": "Current website link fails to open",
-      "websiteIssueRu": "Текущий сайт не открывается",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/road-one-paving-llc",
-      "zonusRuUrl": "https://zonus.co/road-one-paving-llc/ru",
-      "servicesEn": [
-        "Asphalt Sealcoating",
-        "Asphalt Driveway Paving & Resurfacing",
-        "Commercial & HOA Parking Lot Work"
-      ],
-      "servicesRu": [
-        "Силкоатинг (защитная герметизация асфальта)",
-        "Асфальтирование и обновление подъездных путей",
-        "Обслуживание коммерческих и жилых парковок"
-      ],
-      "topReviewAuthor": "Dan Toof",
-      "topReviewText": "I met Lucky this morning from Road One Paving in our neighborhood as they were in the process of doing a new driveway. I stopped, Lucky introduced himself. I asked how many driveways he could do in one day. Driveways are…",
-      "spokenName": "Road One Paving"
+      "spokenName": "M&K Sealcoating",
+      "manager": "daria",
+      "index": 19
     },
     {
       "num": 20,
@@ -724,7 +762,9 @@
       ],
       "topReviewAuthor": "alexander",
       "topReviewText": "I was referred to Affordable Pavement Maintenance by a friend after I received a skyrocketing price from another company that I used to sealcoat my driveway in the past. I reached out to Mark and within the same day he m…",
-      "spokenName": "Affordable Pavement Maintenance"
+      "spokenName": "Affordable Pavement Maintenance",
+      "manager": "daria",
+      "index": 20
     },
     {
       "num": 21,
@@ -758,7 +798,9 @@
       ],
       "topReviewAuthor": "Jake Taylor",
       "topReviewText": "Mike from Best Blacktop recently resurfaced my driveway. My previous driveway was falling apart and needed to be done asap,\nHe came out and gave me the best quote. I highly recommend Mike and his crew very respectful and…",
-      "spokenName": "Best Blacktop"
+      "spokenName": "Best Blacktop",
+      "manager": "daria",
+      "index": 21
     },
     {
       "num": 22,
@@ -790,7 +832,47 @@
       ],
       "topReviewAuthor": "Natasha Wong",
       "topReviewText": "Highly recommend. The owner James is very pleasant to work with, as well as his workers. They are professional and did a fantastic job removing our old patio and installing a new one. James was always available to answer…",
-      "spokenName": "Marshalls Paving"
+      "spokenName": "Marshalls Paving",
+      "manager": "daria",
+      "index": 22
+    },
+    {
+      "num": 24,
+      "slug": "williams-paving",
+      "company": "Williams Paving",
+      "owner": "William",
+      "phone": "+1 (716) 392-5639",
+      "phoneE164": "+17163925639",
+      "city": "Buffalo",
+      "state": "NY",
+      "address": "8139 Sheridan Dr Bay #2, Williamsville, NY 14221, United States",
+      "rating": 4.8,
+      "reviewCount": 136,
+      "mapsUrl": "https://www.google.com/maps/place/Williams+Paving/data=!4m7!3m6!1s0x89d39e2358ea51f7:0x77e1c9d19ac94072!8m2!3d42.9764952!4d-78.6916115!16s%2Fg%2F1hm55r3nh!19sChIJ91HqWCOe04kRckDJmtHJ4Xc?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
+      "website": "https://williamspavingny.com/?utm_source=google&utm_medium=organic&utm_campaign=gmb-listing",
+      "websiteStatus": "broken",
+      "websiteIssueEn": "Current website link fails to open",
+      "websiteIssueRu": "Текущий сайт не открывается",
+      "timezone": "ET",
+      "tzIana": "America/New_York",
+      "tzOffset": "UTC-5",
+      "zonusUrl": "https://zonus.co/williams-paving",
+      "zonusRuUrl": "https://zonus.co/williams-paving/ru",
+      "servicesEn": [
+        "Asphalt Driveway Paving & Resurfacing",
+        "Commercial & HOA Parking Lot Work",
+        "Asphalt Patching & Pothole Repair"
+      ],
+      "servicesRu": [
+        "Асфальтирование и обновление подъездных путей",
+        "Обслуживание коммерческих и жилых парковок",
+        "Ямочный ремонт и восстановление участков"
+      ],
+      "topReviewAuthor": "David Mazur",
+      "topReviewText": "Had a great experience with Williams Paving. I had contacted Seitz and Autumn paving for quotes first. After 3 months neither company had given me a quote. Williams Paving was very responsive. Came out the next day after…",
+      "spokenName": "Williams Paving",
+      "manager": "daria",
+      "index": 23
     },
     {
       "num": 23,
@@ -828,43 +910,9 @@
       ],
       "topReviewAuthor": "CE. Watkins",
       "topReviewText": "Anthony, Matt, Ron and Rebecca completed an amazing job on my driveway; from communicating to set up the date/time of my service to Anthony explaining the job, length of time required, all the Guys as a “Team”, finished …",
-      "spokenName": "The Blacktop Doc"
-    },
-    {
-      "num": 24,
-      "slug": "williams-paving",
-      "company": "Williams Paving",
-      "owner": "William",
-      "phone": "+1 (716) 392-5639",
-      "phoneE164": "+17163925639",
-      "city": "Buffalo",
-      "state": "NY",
-      "address": "8139 Sheridan Dr Bay #2, Williamsville, NY 14221, United States",
-      "rating": 4.8,
-      "reviewCount": 136,
-      "mapsUrl": "https://www.google.com/maps/place/Williams+Paving/data=!4m7!3m6!1s0x89d39e2358ea51f7:0x77e1c9d19ac94072!8m2!3d42.9764952!4d-78.6916115!16s%2Fg%2F1hm55r3nh!19sChIJ91HqWCOe04kRckDJmtHJ4Xc?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "https://williamspavingny.com/?utm_source=google&utm_medium=organic&utm_campaign=gmb-listing",
-      "websiteStatus": "broken",
-      "websiteIssueEn": "Current website link fails to open",
-      "websiteIssueRu": "Текущий сайт не открывается",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/williams-paving",
-      "zonusRuUrl": "https://zonus.co/williams-paving/ru",
-      "servicesEn": [
-        "Asphalt Driveway Paving & Resurfacing",
-        "Commercial & HOA Parking Lot Work",
-        "Asphalt Patching & Pothole Repair"
-      ],
-      "servicesRu": [
-        "Асфальтирование и обновление подъездных путей",
-        "Обслуживание коммерческих и жилых парковок",
-        "Ямочный ремонт и восстановление участков"
-      ],
-      "topReviewAuthor": "David Mazur",
-      "topReviewText": "Had a great experience with Williams Paving. I had contacted Seitz and Autumn paving for quotes first. After 3 months neither company had given me a quote. Williams Paving was very responsive. Came out the next day after…",
-      "spokenName": "Williams Paving"
+      "spokenName": "The Blacktop Doc",
+      "manager": "daria",
+      "index": 24
     },
     {
       "num": 25,
@@ -898,155 +946,9 @@
       ],
       "topReviewAuthor": "C F",
       "topReviewText": "I've been been getting my driveway sealed by different people for decades. I want to say that this company is by far the most thorough of them all and honest too. So why am I giving such high praise? Let's start with hon…",
-      "spokenName": "WM Quality Sealcoating"
-    },
-    {
-      "num": 26,
-      "slug": "abc-sealcoating-llc",
-      "company": "Abc sealcoating llc",
-      "owner": "Santiago",
-      "phone": "+1 (267) 252-3529",
-      "phoneE164": "+12672523529",
-      "city": "Philadelphia",
-      "state": "PA",
-      "address": "30 Acres Dr, Ridley Park, PA 19078, United States",
-      "rating": 5.0,
-      "reviewCount": 70,
-      "mapsUrl": "https://www.google.com/maps/place/Abc+sealcoating+llc/data=!4m7!3m6!1s0x89c6c35f9061ce9f:0x81eb39df9455c8a4!8m2!3d39.8767513!4d-75.3160178!16s%2Fg%2F11rzfg5qpc!19sChIJn85hkF_DxokRpMhVlN8564E?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "http://www.abcsealcoatingllc.com/",
-      "websiteStatus": "broken",
-      "websiteIssueEn": "Current website link fails to open",
-      "websiteIssueRu": "Текущий сайт не открывается",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/abc-sealcoating-llc",
-      "zonusRuUrl": "https://zonus.co/abc-sealcoating-llc/ru",
-      "servicesEn": [
-        "Asphalt Sealcoating",
-        "Asphalt Driveway Paving & Resurfacing",
-        "Hot Crack Cleaning & Sealing",
-        "Asphalt Patching & Pothole Repair"
-      ],
-      "servicesRu": [
-        "Силкоатинг (защитная герметизация асфальта)",
-        "Асфальтирование и обновление подъездных путей",
-        "Очистка и герметизация трещин",
-        "Ямочный ремонт и восстановление участков"
-      ],
-      "topReviewAuthor": "Joan Park",
-      "topReviewText": "The men from ABC were right on time and prepped my driveway like no one had ever done then proceeded to the actual coating and did a fantastic job. I will definitely be calling them every 2 years to keep it looking like …",
-      "spokenName": "Abc sealcoating"
-    },
-    {
-      "num": 27,
-      "slug": "elite-paving-and-concrete",
-      "company": "Elite Paving & Concrete",
-      "owner": "",
-      "phone": "+1 (610) 551-6866",
-      "phoneE164": "+16105516866",
-      "city": "Philadelphia",
-      "state": "PA",
-      "address": "600 W Germantown Pike, Plymouth Meeting, PA 19462, United States",
-      "rating": 4.7,
-      "reviewCount": 79,
-      "mapsUrl": "https://www.google.com/maps/place/Elite+Paving+%26+Concrete/data=!4m7!3m6!1s0x89c6bc48fa37a089:0xedbd755e7a3e8843!8m2!3d40.1184549!4d-75.2852666!16s%2Fg%2F11f2qms34c!19sChIJiaA3-ki8xokRQ4g-el51ve0?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "http://elitepavingconcrete.com/",
-      "websiteStatus": "broken",
-      "websiteIssueEn": "Current website link fails to open",
-      "websiteIssueRu": "Текущий сайт не открывается",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/elite-paving-and-concrete",
-      "zonusRuUrl": "https://zonus.co/elite-paving-and-concrete/ru",
-      "servicesEn": [
-        "Asphalt Driveway Paving & Resurfacing",
-        "Commercial & HOA Parking Lot Work"
-      ],
-      "servicesRu": [
-        "Асфальтирование и обновление подъездных путей",
-        "Обслуживание коммерческих и жилых парковок"
-      ],
-      "topReviewAuthor": "Gregory Miller",
-      "topReviewText": "Elite was doing work on my street already when I hired them. They offered a great price to redo my driveway. They also straightened my retaining wall. The work was done in one business day. Very happy with the results. I…",
-      "spokenName": "Elite Paving"
-    },
-    {
-      "num": 28,
-      "slug": "go-direct-paving-asphalt-paving-and-parking-lots",
-      "company": "Go Direct Paving | Asphalt Paving & Parking Lots",
-      "owner": "",
-      "phone": "+1 (610) 714-1439",
-      "phoneE164": "+16107141439",
-      "city": "Philadelphia",
-      "state": "PA",
-      "address": "Philadelphia, PA",
-      "rating": 4.9,
-      "reviewCount": 126,
-      "mapsUrl": "https://www.google.com/maps/place/Go+Direct+Paving+%7C+Asphalt+Paving+%26+Parking+Lots/data=!4m7!3m6!1s0x89c6b7d07511c58b:0xe57f268e98e4484!8m2!3d40.2120255!4d-75.3537109!16s%2Fg%2F11t27mxy5q!19sChIJi8URddC3xokRhESO6WjyVw4?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "https://godirectpaving.com/?utm_source=google&utm_medium=gmb&utm_campaign=seo",
-      "websiteStatus": "broken",
-      "websiteIssueEn": "Current website link fails to open",
-      "websiteIssueRu": "Текущий сайт не открывается",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/go-direct-paving-asphalt-paving-and-parking-lots",
-      "zonusRuUrl": "https://zonus.co/go-direct-paving-asphalt-paving-and-parking-lots/ru",
-      "servicesEn": [
-        "Asphalt Sealcoating",
-        "Asphalt Driveway Paving & Resurfacing",
-        "Hot Crack Cleaning & Sealing",
-        "Commercial & HOA Parking Lot Work"
-      ],
-      "servicesRu": [
-        "Силкоатинг (защитная герметизация асфальта)",
-        "Асфальтирование и обновление подъездных путей",
-        "Очистка и герметизация трещин",
-        "Обслуживание коммерческих и жилых парковок"
-      ],
-      "topReviewAuthor": "Faye Riccitelli",
-      "topReviewText": "I am more than pleased with the finished product! I called John for an estimate to repave my driveway, as weeds were growing through the cracks and the asphalt was chipping and deteriorating at the corner. His price was …",
-      "spokenName": "Go Direct Paving"
-    },
-    {
-      "num": 29,
-      "slug": "jms-sealcoating-and-asphalt-llc",
-      "company": "JMS SEALCOATING & ASPHALT LLC.",
-      "owner": "Josh",
-      "phone": "+1 (412) 704-7118",
-      "phoneE164": "+14127047118",
-      "city": "Pittsburgh",
-      "state": "PA",
-      "address": "9911 Saltsburg Rd, Plum, PA 15239, United States",
-      "rating": 4.8,
-      "reviewCount": 41,
-      "mapsUrl": "https://www.google.com/maps/place/JMS+SEALCOATING+%26+ASPHALT+LLC./data=!4m7!3m6!1s0x8834c06e0c4522c1:0x41bcb69ffbd16fed!8m2!3d40.4883388!4d-79.711468!16s%2Fg%2F11c74grgtg!19sChIJwSJFDG7ANIgR7W_R-5-2vEE?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "",
-      "websiteStatus": "no_website",
-      "websiteIssueEn": "No website listed on Google Maps",
-      "websiteIssueRu": "Нет сайта в Google Maps",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/jms-sealcoating-and-asphalt-llc",
-      "zonusRuUrl": "https://zonus.co/jms-sealcoating-and-asphalt-llc/ru",
-      "servicesEn": [
-        "Asphalt Sealcoating",
-        "Asphalt Driveway Paving & Resurfacing",
-        "Commercial & HOA Parking Lot Work",
-        "Asphalt Patching & Pothole Repair"
-      ],
-      "servicesRu": [
-        "Силкоатинг (защитная герметизация асфальта)",
-        "Асфальтирование и обновление подъездных путей",
-        "Обслуживание коммерческих и жилых парковок",
-        "Ямочный ремонт и восстановление участков"
-      ],
-      "topReviewAuthor": "Lori Cerniglia",
-      "topReviewText": "They did a beautiful job putting in my asphalt driveway and seal coating it! Very professional and reasonably priced! Extremely happy with their work! Highly recommend them!!",
-      "spokenName": "JMS SEALCOATING"
+      "spokenName": "WM Quality Sealcoating",
+      "manager": "daria",
+      "index": 25
     },
     {
       "num": 30,
@@ -1084,7 +986,165 @@
       ],
       "topReviewAuthor": "Joan Fontana",
       "topReviewText": "They not only had to grind up my old driveway, they also had to raise it a few inches so my car would not bottom out. The employees that work for this company are kind and knowledgeable . I can not say enough about this …",
-      "spokenName": "S & G Asphalt Service"
+      "spokenName": "S & G Asphalt Service",
+      "manager": "daria",
+      "index": 26
+    },
+    {
+      "num": 26,
+      "slug": "abc-sealcoating-llc",
+      "company": "Abc sealcoating llc",
+      "owner": "Santiago",
+      "phone": "+1 (267) 252-3529",
+      "phoneE164": "+12672523529",
+      "city": "Philadelphia",
+      "state": "PA",
+      "address": "30 Acres Dr, Ridley Park, PA 19078, United States",
+      "rating": 5.0,
+      "reviewCount": 70,
+      "mapsUrl": "https://www.google.com/maps/place/Abc+sealcoating+llc/data=!4m7!3m6!1s0x89c6c35f9061ce9f:0x81eb39df9455c8a4!8m2!3d39.8767513!4d-75.3160178!16s%2Fg%2F11rzfg5qpc!19sChIJn85hkF_DxokRpMhVlN8564E?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
+      "website": "http://www.abcsealcoatingllc.com/",
+      "websiteStatus": "broken",
+      "websiteIssueEn": "Current website link fails to open",
+      "websiteIssueRu": "Текущий сайт не открывается",
+      "timezone": "ET",
+      "tzIana": "America/New_York",
+      "tzOffset": "UTC-5",
+      "zonusUrl": "https://zonus.co/abc-sealcoating-llc",
+      "zonusRuUrl": "https://zonus.co/abc-sealcoating-llc/ru",
+      "servicesEn": [
+        "Asphalt Sealcoating",
+        "Asphalt Driveway Paving & Resurfacing",
+        "Hot Crack Cleaning & Sealing",
+        "Asphalt Patching & Pothole Repair"
+      ],
+      "servicesRu": [
+        "Силкоатинг (защитная герметизация асфальта)",
+        "Асфальтирование и обновление подъездных путей",
+        "Очистка и герметизация трещин",
+        "Ямочный ремонт и восстановление участков"
+      ],
+      "topReviewAuthor": "Joan Park",
+      "topReviewText": "The men from ABC were right on time and prepped my driveway like no one had ever done then proceeded to the actual coating and did a fantastic job. I will definitely be calling them every 2 years to keep it looking like …",
+      "spokenName": "Abc sealcoating",
+      "manager": "daria",
+      "index": 27
+    },
+    {
+      "num": 27,
+      "slug": "elite-paving-and-concrete",
+      "company": "Elite Paving & Concrete",
+      "owner": "",
+      "phone": "+1 (610) 551-6866",
+      "phoneE164": "+16105516866",
+      "city": "Philadelphia",
+      "state": "PA",
+      "address": "600 W Germantown Pike, Plymouth Meeting, PA 19462, United States",
+      "rating": 4.7,
+      "reviewCount": 79,
+      "mapsUrl": "https://www.google.com/maps/place/Elite+Paving+%26+Concrete/data=!4m7!3m6!1s0x89c6bc48fa37a089:0xedbd755e7a3e8843!8m2!3d40.1184549!4d-75.2852666!16s%2Fg%2F11f2qms34c!19sChIJiaA3-ki8xokRQ4g-el51ve0?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
+      "website": "http://elitepavingconcrete.com/",
+      "websiteStatus": "broken",
+      "websiteIssueEn": "Current website link fails to open",
+      "websiteIssueRu": "Текущий сайт не открывается",
+      "timezone": "ET",
+      "tzIana": "America/New_York",
+      "tzOffset": "UTC-5",
+      "zonusUrl": "https://zonus.co/elite-paving-and-concrete",
+      "zonusRuUrl": "https://zonus.co/elite-paving-and-concrete/ru",
+      "servicesEn": [
+        "Asphalt Driveway Paving & Resurfacing",
+        "Commercial & HOA Parking Lot Work"
+      ],
+      "servicesRu": [
+        "Асфальтирование и обновление подъездных путей",
+        "Обслуживание коммерческих и жилых парковок"
+      ],
+      "topReviewAuthor": "Gregory Miller",
+      "topReviewText": "Elite was doing work on my street already when I hired them. They offered a great price to redo my driveway. They also straightened my retaining wall. The work was done in one business day. Very happy with the results. I…",
+      "spokenName": "Elite Paving",
+      "manager": "daria",
+      "index": 28
+    },
+    {
+      "num": 28,
+      "slug": "go-direct-paving-asphalt-paving-and-parking-lots",
+      "company": "Go Direct Paving | Asphalt Paving & Parking Lots",
+      "owner": "",
+      "phone": "+1 (610) 714-1439",
+      "phoneE164": "+16107141439",
+      "city": "Philadelphia",
+      "state": "PA",
+      "address": "Philadelphia, PA",
+      "rating": 4.9,
+      "reviewCount": 126,
+      "mapsUrl": "https://www.google.com/maps/place/Go+Direct+Paving+%7C+Asphalt+Paving+%26+Parking+Lots/data=!4m7!3m6!1s0x89c6b7d07511c58b:0xe57f268e98e4484!8m2!3d40.2120255!4d-75.3537109!16s%2Fg%2F11t27mxy5q!19sChIJi8URddC3xokRhESO6WjyVw4?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
+      "website": "https://godirectpaving.com/?utm_source=google&utm_medium=gmb&utm_campaign=seo",
+      "websiteStatus": "broken",
+      "websiteIssueEn": "Current website link fails to open",
+      "websiteIssueRu": "Текущий сайт не открывается",
+      "timezone": "ET",
+      "tzIana": "America/New_York",
+      "tzOffset": "UTC-5",
+      "zonusUrl": "https://zonus.co/go-direct-paving-asphalt-paving-and-parking-lots",
+      "zonusRuUrl": "https://zonus.co/go-direct-paving-asphalt-paving-and-parking-lots/ru",
+      "servicesEn": [
+        "Asphalt Sealcoating",
+        "Asphalt Driveway Paving & Resurfacing",
+        "Hot Crack Cleaning & Sealing",
+        "Commercial & HOA Parking Lot Work"
+      ],
+      "servicesRu": [
+        "Силкоатинг (защитная герметизация асфальта)",
+        "Асфальтирование и обновление подъездных путей",
+        "Очистка и герметизация трещин",
+        "Обслуживание коммерческих и жилых парковок"
+      ],
+      "topReviewAuthor": "Faye Riccitelli",
+      "topReviewText": "I am more than pleased with the finished product! I called John for an estimate to repave my driveway, as weeds were growing through the cracks and the asphalt was chipping and deteriorating at the corner. His price was …",
+      "spokenName": "Go Direct Paving",
+      "manager": "daria",
+      "index": 29
+    },
+    {
+      "num": 29,
+      "slug": "jms-sealcoating-and-asphalt-llc",
+      "company": "JMS SEALCOATING & ASPHALT LLC.",
+      "owner": "Josh",
+      "phone": "+1 (412) 704-7118",
+      "phoneE164": "+14127047118",
+      "city": "Pittsburgh",
+      "state": "PA",
+      "address": "9911 Saltsburg Rd, Plum, PA 15239, United States",
+      "rating": 4.8,
+      "reviewCount": 41,
+      "mapsUrl": "https://www.google.com/maps/place/JMS+SEALCOATING+%26+ASPHALT+LLC./data=!4m7!3m6!1s0x8834c06e0c4522c1:0x41bcb69ffbd16fed!8m2!3d40.4883388!4d-79.711468!16s%2Fg%2F11c74grgtg!19sChIJwSJFDG7ANIgR7W_R-5-2vEE?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
+      "website": "",
+      "websiteStatus": "no_website",
+      "websiteIssueEn": "No website listed on Google Maps",
+      "websiteIssueRu": "Нет сайта в Google Maps",
+      "timezone": "ET",
+      "tzIana": "America/New_York",
+      "tzOffset": "UTC-5",
+      "zonusUrl": "https://zonus.co/jms-sealcoating-and-asphalt-llc",
+      "zonusRuUrl": "https://zonus.co/jms-sealcoating-and-asphalt-llc/ru",
+      "servicesEn": [
+        "Asphalt Sealcoating",
+        "Asphalt Driveway Paving & Resurfacing",
+        "Commercial & HOA Parking Lot Work",
+        "Asphalt Patching & Pothole Repair"
+      ],
+      "servicesRu": [
+        "Силкоатинг (защитная герметизация асфальта)",
+        "Асфальтирование и обновление подъездных путей",
+        "Обслуживание коммерческих и жилых парковок",
+        "Ямочный ремонт и восстановление участков"
+      ],
+      "topReviewAuthor": "Lori Cerniglia",
+      "topReviewText": "They did a beautiful job putting in my asphalt driveway and seal coating it! Very professional and reasonably priced! Extremely happy with their work! Highly recommend them!!",
+      "spokenName": "JMS SEALCOATING",
+      "manager": "daria",
+      "index": 30
     },
     {
       "num": 31,
@@ -1118,7 +1178,9 @@
       ],
       "topReviewAuthor": "William Depa",
       "topReviewText": "Timely, responsive, respectful with competitive pricing. This is my second time sealing and Gian and the team were absolutely meticulous they edged and blew the driveway with incredible detail which wasn't done by thier …",
-      "spokenName": "Blackedout Sealcoating"
+      "spokenName": "Blackedout Sealcoating",
+      "manager": "daria",
+      "index": 31
     },
     {
       "num": 32,
@@ -1156,39 +1218,9 @@
       ],
       "topReviewAuthor": "Leah Floer",
       "topReviewText": "They just finished our driveway and did an excellent job!! Fair and reasonable pricing, would HIGHLY RECOMMEND!! The entie team was respectful and professional!! It was a pleasure doing business with them!!!",
-      "spokenName": "Brats paving and sealing"
-    },
-    {
-      "num": 33,
-      "slug": "capital-paving",
-      "company": "Capital Paving",
-      "owner": "",
-      "phone": "+1 (804) 704-3233",
-      "phoneE164": "+18047043233",
-      "city": "Chesapeake",
-      "state": "VA",
-      "address": "Chesapeake, VA",
-      "rating": 4.9,
-      "reviewCount": 156,
-      "mapsUrl": "https://www.google.com/maps/place/Capital+Paving/data=!4m7!3m6!1s0x89b11d742a36b96b:0x7614c542bf148fac!8m2!3d38.003432!4d-79.420915!16s%2Fg%2F11cspx02rb!19sChIJa7k2KnQdsYkRrI8Uv0LFFHY?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "https://capitalpavingrva.com/",
-      "websiteStatus": "broken",
-      "websiteIssueEn": "Current website link fails to open",
-      "websiteIssueRu": "Текущий сайт не открывается",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/capital-paving",
-      "zonusRuUrl": "https://zonus.co/capital-paving/ru",
-      "servicesEn": [
-        "Asphalt Driveway Paving & Resurfacing"
-      ],
-      "servicesRu": [
-        "Асфальтирование и обновление подъездных путей"
-      ],
-      "topReviewAuthor": "Becky Sterner",
-      "topReviewText": "I highly recommend Capital Paving! Robert gave me a thorough estimate that was extremely reasonable for the driveway and walkway. Robert and team did an excellent job of getting everything done in one day. They made sure…",
-      "spokenName": "Capital Paving"
+      "spokenName": "Brats paving and sealing",
+      "manager": "daria",
+      "index": 32
     },
     {
       "num": 34,
@@ -1226,7 +1258,43 @@
       ],
       "topReviewAuthor": "Edward Bucaj",
       "topReviewText": "Top notch from start to finish Danny & Finley deliver…“Kudos to you and the HOA board on all the pre-planning for the recent pavement repairs and repaving. It was really well organized and the communication was great! A …",
-      "spokenName": "Finley Asphalt"
+      "spokenName": "Finley Asphalt",
+      "manager": "daria",
+      "index": 33
+    },
+    {
+      "num": 33,
+      "slug": "capital-paving",
+      "company": "Capital Paving",
+      "owner": "",
+      "phone": "+1 (804) 704-3233",
+      "phoneE164": "+18047043233",
+      "city": "Chesapeake",
+      "state": "VA",
+      "address": "Chesapeake, VA",
+      "rating": 4.9,
+      "reviewCount": 156,
+      "mapsUrl": "https://www.google.com/maps/place/Capital+Paving/data=!4m7!3m6!1s0x89b11d742a36b96b:0x7614c542bf148fac!8m2!3d38.003432!4d-79.420915!16s%2Fg%2F11cspx02rb!19sChIJa7k2KnQdsYkRrI8Uv0LFFHY?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
+      "website": "https://capitalpavingrva.com/",
+      "websiteStatus": "broken",
+      "websiteIssueEn": "Current website link fails to open",
+      "websiteIssueRu": "Текущий сайт не открывается",
+      "timezone": "ET",
+      "tzIana": "America/New_York",
+      "tzOffset": "UTC-5",
+      "zonusUrl": "https://zonus.co/capital-paving",
+      "zonusRuUrl": "https://zonus.co/capital-paving/ru",
+      "servicesEn": [
+        "Asphalt Driveway Paving & Resurfacing"
+      ],
+      "servicesRu": [
+        "Асфальтирование и обновление подъездных путей"
+      ],
+      "topReviewAuthor": "Becky Sterner",
+      "topReviewText": "I highly recommend Capital Paving! Robert gave me a thorough estimate that was extremely reasonable for the driveway and walkway. Robert and team did an excellent job of getting everything done in one day. They made sure…",
+      "spokenName": "Capital Paving",
+      "manager": "daria",
+      "index": 34
     },
     {
       "num": 35,
@@ -1264,7 +1332,9 @@
       ],
       "topReviewAuthor": "Blake Youngblood",
       "topReviewText": "Harry and his crew at Arkansas’ Asphaltman LLC were super friendly and professional. They were actually doing a job for my neighbor. I called and was able to schedule an estimate the very next day. The crew was able to m…",
-      "spokenName": "Arkansas Asphalt Man"
+      "spokenName": "Arkansas Asphalt Man",
+      "manager": "daria",
+      "index": 35
     },
     {
       "num": 36,
@@ -1300,7 +1370,9 @@
       ],
       "topReviewAuthor": "Dan Garza",
       "topReviewText": "Great pricing and very satisfied with the quality of work. My driveway looks like new and they patched the holes. Scheduling was easy, accommodating and I would definitely recommend them to friends and family. Thank you!…",
-      "spokenName": "Midwest Asphalt Sealcoating"
+      "spokenName": "Midwest Asphalt Sealcoating",
+      "manager": "daria",
+      "index": 36
     },
     {
       "num": 37,
@@ -1338,41 +1410,9 @@
       ],
       "topReviewAuthor": "John Allen",
       "topReviewText": "Shaun and his dad are friendly, professional and do what they say they are going to do it in a timely manner. Their work is high quality and price is fair.\nPositive\nResponsiveness, Punctuality, Quality, Professionalism, …",
-      "spokenName": "General Asphalt"
-    },
-    {
-      "num": 38,
-      "slug": "blacktop-central",
-      "company": "Blacktop Central",
-      "owner": "",
-      "phone": "+1 (651) 505-5314",
-      "phoneE164": "+16515055314",
-      "city": "St. Paul",
-      "state": "MN",
-      "address": "Vallium, 1100 Concord St S, South St Paul, MN 55075, United States",
-      "rating": 4.6,
-      "reviewCount": 75,
-      "mapsUrl": "https://www.google.com/maps/place/Blacktop+Central/data=!4m7!3m6!1s0x52b2c7a5e063ab91:0x85f133b106ef2976!8m2!3d44.8759802!4d-93.0275802!16s%2Fg%2F11gbfd856k!19sChIJkatj4KXHslIRdinvBrEz8YU?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "http://blacktopcentral.com/?utm_source=GoogleBusinessProfile&utm_medium=organic",
-      "websiteStatus": "broken",
-      "websiteIssueEn": "Current website link fails to open",
-      "websiteIssueRu": "Текущий сайт не открывается",
-      "timezone": "CT",
-      "tzIana": "America/Chicago",
-      "tzOffset": "UTC-6",
-      "zonusUrl": "https://zonus.co/blacktop-central",
-      "zonusRuUrl": "https://zonus.co/blacktop-central/ru",
-      "servicesEn": [
-        "Asphalt Driveway Paving & Resurfacing",
-        "Hot Crack Cleaning & Sealing"
-      ],
-      "servicesRu": [
-        "Асфальтирование и обновление подъездных путей",
-        "Очистка и герметизация трещин"
-      ],
-      "topReviewAuthor": "Steve Muyskens",
-      "topReviewText": "Blacktop Central worked well with us on several unique aspects of our driveway project, including coming back to fill in and compact an area where an old tree stump was discovered during their initial excavation. Even th…",
-      "spokenName": "Blacktop Central"
+      "spokenName": "General Asphalt",
+      "manager": "daria",
+      "index": 37
     },
     {
       "num": 39,
@@ -1408,7 +1448,45 @@
       ],
       "topReviewAuthor": "Tasha Guswiler",
       "topReviewText": "Happen to be at the right place at the right time! Brandon, Patrick, Gino, and Tommy stopped by after sealing our neighbor’s driveway.\nThe team swept and cleaned up the driveway, sprayed the sealant, leveled it out, and …",
-      "spokenName": "Superior Sealcoating"
+      "spokenName": "Superior Sealcoating",
+      "manager": "daria",
+      "index": 38
+    },
+    {
+      "num": 38,
+      "slug": "blacktop-central",
+      "company": "Blacktop Central",
+      "owner": "",
+      "phone": "+1 (651) 505-5314",
+      "phoneE164": "+16515055314",
+      "city": "St. Paul",
+      "state": "MN",
+      "address": "Vallium, 1100 Concord St S, South St Paul, MN 55075, United States",
+      "rating": 4.6,
+      "reviewCount": 75,
+      "mapsUrl": "https://www.google.com/maps/place/Blacktop+Central/data=!4m7!3m6!1s0x52b2c7a5e063ab91:0x85f133b106ef2976!8m2!3d44.8759802!4d-93.0275802!16s%2Fg%2F11gbfd856k!19sChIJkatj4KXHslIRdinvBrEz8YU?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
+      "website": "http://blacktopcentral.com/?utm_source=GoogleBusinessProfile&utm_medium=organic",
+      "websiteStatus": "broken",
+      "websiteIssueEn": "Current website link fails to open",
+      "websiteIssueRu": "Текущий сайт не открывается",
+      "timezone": "CT",
+      "tzIana": "America/Chicago",
+      "tzOffset": "UTC-6",
+      "zonusUrl": "https://zonus.co/blacktop-central",
+      "zonusRuUrl": "https://zonus.co/blacktop-central/ru",
+      "servicesEn": [
+        "Asphalt Driveway Paving & Resurfacing",
+        "Hot Crack Cleaning & Sealing"
+      ],
+      "servicesRu": [
+        "Асфальтирование и обновление подъездных путей",
+        "Очистка и герметизация трещин"
+      ],
+      "topReviewAuthor": "Steve Muyskens",
+      "topReviewText": "Blacktop Central worked well with us on several unique aspects of our driveway project, including coming back to fill in and compact an area where an old tree stump was discovered during their initial excavation. Even th…",
+      "spokenName": "Blacktop Central",
+      "manager": "daria",
+      "index": 39
     },
     {
       "num": 40,
@@ -1442,7 +1520,9 @@
       ],
       "topReviewAuthor": "Forrest Edwards",
       "topReviewText": "Had the opportunity to see Darrion and the Legacy Striping Services crew in action on a large commercial lot at the Hickory Hill Community Center. Their precision, line straightness, and attention to detail on stalls, cu…",
-      "spokenName": "Legacy Striping Services"
+      "spokenName": "Legacy Striping Services",
+      "manager": "daria",
+      "index": 40
     },
     {
       "num": 41,
@@ -1476,39 +1556,9 @@
       ],
       "topReviewAuthor": "Brad Smith",
       "topReviewText": "We hired A to Z to do our driveway. They agreed to do it on Monday and they showed up on Tuesday. They completed 6000 sq ft in the one day. I was there during the whole thing. They brought in a load of gravel because one…",
-      "spokenName": "A to Z Asphalt Construction"
-    },
-    {
-      "num": 42,
-      "slug": "all-asphalt-paving-and-concrete-llc",
-      "company": "All Asphalt Paving & Concrete LLC",
-      "owner": "Peter",
-      "phone": "+1 (214) 649-3129",
-      "phoneE164": "+12146493129",
-      "city": "Dallas",
-      "state": "TX",
-      "address": "4245 N Central Expy Suite 490, Dallas, TX 75205, United States",
-      "rating": 4.9,
-      "reviewCount": 49,
-      "mapsUrl": "https://www.google.com/maps/place/All+Asphalt+Paving+%26+Concrete+LLC/data=!4m7!3m6!1s0x864ea96e01fb69ad:0x5d66e38ed7cf67b4!8m2!3d32.8170471!4d-96.7893277!16s%2Fg%2F11m9wcqxfs!19sChIJrWn7AW6pToYRtGfP147jZl0?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "https://allasphaltpavingconcrete.com/",
-      "websiteStatus": "broken",
-      "websiteIssueEn": "Current website link fails to open",
-      "websiteIssueRu": "Текущий сайт не открывается",
-      "timezone": "CT",
-      "tzIana": "America/Chicago",
-      "tzOffset": "UTC-6",
-      "zonusUrl": "https://zonus.co/all-asphalt-paving-and-concrete-llc",
-      "zonusRuUrl": "https://zonus.co/all-asphalt-paving-and-concrete-llc/ru",
-      "servicesEn": [
-        "Parking Lot Line Striping & Markings"
-      ],
-      "servicesRu": [
-        "Разметка парковок и дорожные знаки"
-      ],
-      "topReviewAuthor": "Robert Gotcher",
-      "topReviewText": "I reached out to Alpha Paving to evaluate our property for a brand new drive up to our out building. Alpha Rep, Justin L. was extremely responsive, punctual, and professional. He also spoke to some of the challenges of t…",
-      "spokenName": "All Asphalt Paving"
+      "spokenName": "A to Z Asphalt Construction",
+      "manager": "daria",
+      "index": 41
     },
     {
       "num": 43,
@@ -1546,7 +1596,43 @@
       ],
       "topReviewAuthor": "DP",
       "topReviewText": "Paul and his team poured a long concrete driveway and boat ramp for us several months ago. Drainage was tricky and he worked through the complications. Honest, timely communication, performed on schedule, fair pricing an…",
-      "spokenName": "Apex Paving"
+      "spokenName": "Apex Paving",
+      "manager": "daria",
+      "index": 42
+    },
+    {
+      "num": 42,
+      "slug": "all-asphalt-paving-and-concrete-llc",
+      "company": "All Asphalt Paving & Concrete LLC",
+      "owner": "Peter",
+      "phone": "+1 (214) 649-3129",
+      "phoneE164": "+12146493129",
+      "city": "Dallas",
+      "state": "TX",
+      "address": "4245 N Central Expy Suite 490, Dallas, TX 75205, United States",
+      "rating": 4.9,
+      "reviewCount": 49,
+      "mapsUrl": "https://www.google.com/maps/place/All+Asphalt+Paving+%26+Concrete+LLC/data=!4m7!3m6!1s0x864ea96e01fb69ad:0x5d66e38ed7cf67b4!8m2!3d32.8170471!4d-96.7893277!16s%2Fg%2F11m9wcqxfs!19sChIJrWn7AW6pToYRtGfP147jZl0?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
+      "website": "https://allasphaltpavingconcrete.com/",
+      "websiteStatus": "broken",
+      "websiteIssueEn": "Current website link fails to open",
+      "websiteIssueRu": "Текущий сайт не открывается",
+      "timezone": "CT",
+      "tzIana": "America/Chicago",
+      "tzOffset": "UTC-6",
+      "zonusUrl": "https://zonus.co/all-asphalt-paving-and-concrete-llc",
+      "zonusRuUrl": "https://zonus.co/all-asphalt-paving-and-concrete-llc/ru",
+      "servicesEn": [
+        "Parking Lot Line Striping & Markings"
+      ],
+      "servicesRu": [
+        "Разметка парковок и дорожные знаки"
+      ],
+      "topReviewAuthor": "Robert Gotcher",
+      "topReviewText": "I reached out to Alpha Paving to evaluate our property for a brand new drive up to our out building. Alpha Rep, Justin L. was extremely responsive, punctual, and professional. He also spoke to some of the challenges of t…",
+      "spokenName": "All Asphalt Paving",
+      "manager": "daria",
+      "index": 43
     },
     {
       "num": 44,
@@ -1582,7 +1668,9 @@
       ],
       "topReviewAuthor": "Debra Etrio",
       "topReviewText": "The Tarmax team asphalted our driveway today — and did a fantastic job! Jessie, the owner, was present during all phases of the job and his team were all hard working, prompt, pleasant and professional. They accommodated…",
-      "spokenName": "TARMAX Asphalt Services"
+      "spokenName": "TARMAX Asphalt Services",
+      "manager": "daria",
+      "index": 44
     },
     {
       "num": 45,
@@ -1618,7 +1706,9 @@
       ],
       "topReviewAuthor": "Madeline Kaufman",
       "topReviewText": "Posting on behalf of my father in law: We’ve used this company twice now to seal and maintain the driveway, and the experience has been top-notch both times. Sean is professional, thorough, and genuinely cares about the …",
-      "spokenName": "ProGrade Asphalt"
+      "spokenName": "ProGrade Asphalt",
+      "manager": "daria",
+      "index": 45
     },
     {
       "num": 46,
@@ -1656,7 +1746,9 @@
       ],
       "topReviewAuthor": "Elaine Mustard",
       "topReviewText": "Our asphalt driveway put in 2 years ago began to degrade and was looking terrible, so we looked for a company to reseal/seal coat the driveway. One contractor just wanted to spray the sealer on and some of the informatio…",
-      "spokenName": "Cornerstone Paving"
+      "spokenName": "Cornerstone Paving",
+      "manager": "daria",
+      "index": 46
     },
     {
       "num": 47,
@@ -1692,7 +1784,9 @@
       ],
       "topReviewAuthor": "Paul Stringham",
       "topReviewText": "Post Asphalt was absolutely the best! They were everything I hoped they’d be; efficient, helpful, thorough, and reasonably priced! There was weather coming and they went out of their way to start and compete the job befo…",
-      "spokenName": "Post Asphalt Paving"
+      "spokenName": "Post Asphalt Paving",
+      "manager": "daria",
+      "index": 47
     },
     {
       "num": 48,
@@ -1730,7 +1824,9 @@
       ],
       "topReviewAuthor": "jesse cisneros",
       "topReviewText": "We recently had our parking lot redone by this company, and they did an excellent job from start to finish. They leveled out our handicap parking area properly, sealed all the cracks throughout the lot, resealed the asph…",
-      "spokenName": "Enviro Striping"
+      "spokenName": "Enviro Striping",
+      "manager": "daria",
+      "index": 48
     },
     {
       "num": 49,
@@ -1766,7 +1862,9 @@
       ],
       "topReviewAuthor": "Ben Sanders-Pugh",
       "topReviewText": "What a great experience we had with All Cities Asphalt Paving. I had been waiting for years to pave my driveway, so when it finally happened, I am so glad we went with these guys. A great crew who prepped the site proper…",
-      "spokenName": "All Cities Asphalt Paving"
+      "spokenName": "All Cities Asphalt Paving",
+      "manager": "daria",
+      "index": 49
     },
     {
       "num": 50,
@@ -1804,1512 +1902,12 @@
       ],
       "topReviewAuthor": "Lance Evans",
       "topReviewText": "Nick and his team did a terrific job. He came quickly to do the estimate and did the job the following week. Some other bidders did not even contact me to do the work. The price was very fair and he did a great job seali…",
-      "spokenName": "Sealcoat Express"
+      "spokenName": "Sealcoat Express",
+      "manager": "daria",
+      "index": 50
     }
   ],
-  "askar": [
-    {
-      "num": 10,
-      "slug": "vaillancourt-sealcoating-llc",
-      "company": "Vaillancourt Sealcoating LLC",
-      "owner": "",
-      "phone": "+1 (603) 718-0215",
-      "phoneE164": "+16037180215",
-      "city": "Lowell",
-      "state": "MA",
-      "address": "Lowell, MA",
-      "rating": 5.0,
-      "reviewCount": 189,
-      "mapsUrl": "https://www.google.com/maps/place/Vaillancourt+Sealcoating+LLC/data=!4m7!3m6!1s0x89e3b1b8aae80325:0x699b5456eb139043!8m2!3d42.755536!4d-71.3640306!16s%2Fg%2F11r7f6r23c!19sChIJJQPoqrix44kRQ5AT61ZUm2k?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "",
-      "websiteStatus": "no_website",
-      "websiteIssueEn": "No website listed on Google Maps",
-      "websiteIssueRu": "Нет сайта в Google Maps",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/vaillancourt-sealcoating-llc",
-      "zonusRuUrl": "https://zonus.co/vaillancourt-sealcoating-llc/ru",
-      "servicesEn": [
-        "Asphalt Sealcoating",
-        "Hot Crack Cleaning & Sealing"
-      ],
-      "servicesRu": [
-        "Силкоатинг (защитная герметизация асфальта)",
-        "Очистка и герметизация трещин"
-      ],
-      "topReviewAuthor": "Kumar Subramaniam",
-      "topReviewText": "I hired Vaillancourt Sealcoating to sealcoat my driveway (~3600 sft, ~250 linear feet) in July 2026. Cody was very professional all throughout. The quoting process was quick and simple. Scheduling was timely. The work wa…",
-      "spokenName": "Vaillancourt Sealcoating"
-    },
-    {
-      "num": 11,
-      "slug": "all-state-paving-llc",
-      "company": "All State Paving, LLC",
-      "owner": "Adam",
-      "phone": "+1 (443) 810-0461",
-      "phoneE164": "+14438100461",
-      "city": "Baltimore",
-      "state": "MD",
-      "address": "1715 Edmondson Ave, Catonsville, MD 21228, United States",
-      "rating": 4.9,
-      "reviewCount": 60,
-      "mapsUrl": "https://www.google.com/maps/place/All+State+Paving,+LLC/data=!4m7!3m6!1s0x89b7e3ee798e2a5b:0xfb6e368ac3857199!8m2!3d39.2731488!4d-76.7542181!16s%2Fg%2F1v76_kh9!19sChIJWyqOee7jt4kRmXGFw4o2bvs?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "http://allstatepavingmd.com/",
-      "websiteStatus": "broken",
-      "websiteIssueEn": "Current website link fails to open",
-      "websiteIssueRu": "Текущий сайт не открывается",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/all-state-paving-llc",
-      "zonusRuUrl": "https://zonus.co/all-state-paving-llc/ru",
-      "servicesEn": [
-        "Asphalt Sealcoating",
-        "Asphalt Driveway Paving & Resurfacing",
-        "Hot Crack Cleaning & Sealing",
-        "Asphalt Patching & Pothole Repair"
-      ],
-      "servicesRu": [
-        "Силкоатинг (защитная герметизация асфальта)",
-        "Асфальтирование и обновление подъездных путей",
-        "Очистка и герметизация трещин",
-        "Ямочный ремонт и восстановление участков"
-      ],
-      "topReviewAuthor": "Vladimir Besser",
-      "topReviewText": "I had ALL State Paving LLC complete my driveway at both my home and my workplace, and I highly recommend them. From the beginning, Adam was professional and easy to work with. He came out, provided a clear quote, and too…",
-      "spokenName": "All State Paving"
-    },
-    {
-      "num": 12,
-      "slug": "maryland-asphalt-llc",
-      "company": "Maryland Asphalt LLC",
-      "owner": "Nick",
-      "phone": "+1 (240) 745-2344",
-      "phoneE164": "+12407452344",
-      "city": "Frederick",
-      "state": "MD",
-      "address": "Frederick, MD",
-      "rating": 4.8,
-      "reviewCount": 32,
-      "mapsUrl": "https://www.google.com/maps/place/Maryland+Asphalt+LLC/data=!4m7!3m6!1s0x89b62a9c1b017529:0x6885d1257da43cb6!8m2!3d38.8056726!4d-77.2824805!16s%2Fg%2F11f3n4lrnn!19sChIJKXUBG5wqtokRtjykfSXRhWg?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "https://marylandasphaltllc.com/",
-      "websiteStatus": "broken",
-      "websiteIssueEn": "Current website link fails to open",
-      "websiteIssueRu": "Текущий сайт не открывается",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/maryland-asphalt-llc",
-      "zonusRuUrl": "https://zonus.co/maryland-asphalt-llc/ru",
-      "servicesEn": [
-        "Asphalt Sealcoating",
-        "Asphalt Driveway Paving & Resurfacing",
-        "Hot Crack Cleaning & Sealing",
-        "Asphalt Patching & Pothole Repair"
-      ],
-      "servicesRu": [
-        "Силкоатинг (защитная герметизация асфальта)",
-        "Асфальтирование и обновление подъездных путей",
-        "Очистка и герметизация трещин",
-        "Ямочный ремонт и восстановление участков"
-      ],
-      "topReviewAuthor": "Rob L",
-      "topReviewText": "Nick was awesome to work with from start to finish. He and his crew arrived on time, were professional, and did exactly what they said they would. During our consultation, Nick clearly explained the project, answered all…",
-      "spokenName": "Maryland Asphalt"
-    },
-    {
-      "num": 13,
-      "slug": "racine-sealcoating-llc",
-      "company": "Racine Sealcoating LLC",
-      "owner": "Brian",
-      "phone": "+1 (717) 965-2522",
-      "phoneE164": "+17179652522",
-      "city": "Germantown",
-      "state": "MD",
-      "address": "Germantown, MD",
-      "rating": 5.0,
-      "reviewCount": 31,
-      "mapsUrl": "https://www.google.com/maps/place/Racine+Sealcoating+LLC/data=!4m7!3m6!1s0x8b259acc2bd083ad:0x86b6d89837f73d7!8m2!3d40.0003034!4d-77.0400966!16s%2Fg%2F11tcv76zld!19sChIJrYPQK8yaJYsR13N_g4ltawg?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "https://racinesealcoatingllc.com/",
-      "websiteStatus": "broken",
-      "websiteIssueEn": "Current website link fails to open",
-      "websiteIssueRu": "Текущий сайт не открывается",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/racine-sealcoating-llc",
-      "zonusRuUrl": "https://zonus.co/racine-sealcoating-llc/ru",
-      "servicesEn": [
-        "Asphalt Sealcoating",
-        "Asphalt Driveway Paving & Resurfacing"
-      ],
-      "servicesRu": [
-        "Силкоатинг (защитная герметизация асфальта)",
-        "Асфальтирование и обновление подъездных путей"
-      ],
-      "topReviewAuthor": "Wanda Cover",
-      "topReviewText": "Great experience with Racine Sealcoating! I got a quick response to my inquiry and a reasonable estimate. The job was scheduled, and there was great communication. Best of all, the results are excellent! Photos show it s…",
-      "spokenName": "Racine Sealcoating"
-    },
-    {
-      "num": 14,
-      "slug": "broadturn-sealcoating",
-      "company": "Broadturn Sealcoating",
-      "owner": "",
-      "phone": "+1 (207) 210-7908",
-      "phoneE164": "+12072107908",
-      "city": "Auburn",
-      "state": "ME",
-      "address": "16 Squire Libby Rd, Buxton, ME 04093, United States",
-      "rating": 4.7,
-      "reviewCount": 27,
-      "mapsUrl": "https://www.google.com/maps/place/Broadturn+Sealcoating/data=!4m7!3m6!1s0x4cb298c9ecd48e7d:0xfb00c1a6e9572fd1!8m2!3d43.5994435!4d-70.521862!16s%2Fg%2F1xn_m_4s!19sChIJfY7U7MmYskwR0S9X6abBAPs?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "",
-      "websiteStatus": "no_website",
-      "websiteIssueEn": "No website listed on Google Maps",
-      "websiteIssueRu": "Нет сайта в Google Maps",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/broadturn-sealcoating",
-      "zonusRuUrl": "https://zonus.co/broadturn-sealcoating/ru",
-      "servicesEn": [
-        "Asphalt Sealcoating",
-        "Hot Crack Cleaning & Sealing",
-        "Commercial & HOA Parking Lot Work",
-        "Asphalt Patching & Pothole Repair"
-      ],
-      "servicesRu": [
-        "Силкоатинг (защитная герметизация асфальта)",
-        "Очистка и герметизация трещин",
-        "Обслуживание коммерческих и жилых парковок",
-        "Ямочный ремонт и восстановление участков"
-      ],
-      "topReviewAuthor": "Ed York",
-      "topReviewText": "We had our cracks filled, driveway and parking areas seal coated, and lines re-striped by Jaydee and crew. The work and end result was absolutely fabulous. Owners from the condo association were calling me to say how gre…",
-      "spokenName": "Broadturn Sealcoating"
-    },
-    {
-      "num": 15,
-      "slug": "state-striping-llc",
-      "company": "State Striping LLC",
-      "owner": "Josh",
-      "phone": "+1 (989) 413-8132",
-      "phoneE164": "+19894138132",
-      "city": "Flint",
-      "state": "MI",
-      "address": "Flint, MI",
-      "rating": 5.0,
-      "reviewCount": 23,
-      "mapsUrl": "https://www.google.com/maps/place/State+Striping+LLC/data=!4m7!3m6!1s0x81ec2658f0d0337b:0x7a8a9624afc7b048!8m2!3d42.9119655!4d-83.675769!16s%2Fg%2F11swxl498c!19sChIJezPQ8Fgm7IERSLDHrySWino?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "http://www.statestripingllc.com/",
-      "websiteStatus": "broken",
-      "websiteIssueEn": "Current website link fails to open",
-      "websiteIssueRu": "Текущий сайт не открывается",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/state-striping-llc",
-      "zonusRuUrl": "https://zonus.co/state-striping-llc/ru",
-      "servicesEn": [
-        "Commercial & HOA Parking Lot Work",
-        "Parking Lot Line Striping & Markings"
-      ],
-      "servicesRu": [
-        "Обслуживание коммерческих и жилых парковок",
-        "Разметка парковок и дорожные знаки"
-      ],
-      "topReviewAuthor": "Elizabeth Landgraf",
-      "topReviewText": "We could not be happier with our experience working with State Striping llc. Josh and his crew were great to work with! Our parking lot looks beautiful!! They made it easy and as stress free as possible. I highly recomme…",
-      "spokenName": "State Striping"
-    },
-    {
-      "num": 16,
-      "slug": "gutierrez-asphalt",
-      "company": "Gutierrez Asphalt",
-      "owner": "Alvino",
-      "phone": "+1 (919) 796-3047",
-      "phoneE164": "+19197963047",
-      "city": "Raleigh",
-      "state": "NC",
-      "address": "Derry Down Ln, Apex, NC 27539, United States",
-      "rating": 4.8,
-      "reviewCount": 23,
-      "mapsUrl": "https://www.google.com/maps/place/Gutierrez+Asphalt/data=!4m7!3m6!1s0x89ac8dacf46e34eb:0x2be15ee5d28dbc99!8m2!3d35.6904051!4d-78.8070142!16s%2Fg%2F11gy4_r47_!19sChIJ6zRu9KyNrIkRmbyN0uVe4Ss?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "",
-      "websiteStatus": "no_website",
-      "websiteIssueEn": "No website listed on Google Maps",
-      "websiteIssueRu": "Нет сайта в Google Maps",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/gutierrez-asphalt",
-      "zonusRuUrl": "https://zonus.co/gutierrez-asphalt/ru",
-      "servicesEn": [
-        "Asphalt Sealcoating",
-        "Asphalt Driveway Paving & Resurfacing",
-        "Commercial & HOA Parking Lot Work",
-        "Asphalt Patching & Pothole Repair"
-      ],
-      "servicesRu": [
-        "Силкоатинг (защитная герметизация асфальта)",
-        "Асфальтирование и обновление подъездных путей",
-        "Обслуживание коммерческих и жилых парковок",
-        "Ямочный ремонт и восстановление участков"
-      ],
-      "topReviewAuthor": "Kaj Kitisrivorapan",
-      "topReviewText": "Gutierrez Asphalt put in a driveway for me. I am very happy with the result. Their many years of work experiences shows . My new driveway was properly slopes and installed. It was a treat to watch each stages of preparat…",
-      "spokenName": "Gutierrez Asphalt"
-    },
-    {
-      "num": 17,
-      "slug": "east-coast-sealcoating-and-paving",
-      "company": "East Coast Sealcoating & Paving",
-      "owner": "Ricky",
-      "phone": "+1 (585) 404-0084",
-      "phoneE164": "+15854040084",
-      "city": "Rochester",
-      "state": "NH",
-      "address": "39 Deep Rock Rd Ste 2, Rochester, NY 14624, United States",
-      "rating": 4.6,
-      "reviewCount": 57,
-      "mapsUrl": "https://www.google.com/maps/place/East+Coast+Sealcoating+%26+Paving/data=!4m7!3m6!1s0x89d6b347921ec5ab:0x8319cf5777677acd!8m2!3d43.1271503!4d-77.6804273!16s%2Fg%2F11rssg1gj8!19sChIJq8Uekkez1okRzXpnd1fPGYM?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "",
-      "websiteStatus": "no_website",
-      "websiteIssueEn": "No website listed on Google Maps",
-      "websiteIssueRu": "Нет сайта в Google Maps",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/east-coast-sealcoating-and-paving",
-      "zonusRuUrl": "https://zonus.co/east-coast-sealcoating-and-paving/ru",
-      "servicesEn": [
-        "Asphalt Sealcoating",
-        "Asphalt Driveway Paving & Resurfacing",
-        "Commercial & HOA Parking Lot Work",
-        "Asphalt Patching & Pothole Repair"
-      ],
-      "servicesRu": [
-        "Силкоатинг (защитная герметизация асфальта)",
-        "Асфальтирование и обновление подъездных путей",
-        "Обслуживание коммерческих и жилых парковок",
-        "Ямочный ремонт и восстановление участков"
-      ],
-      "topReviewAuthor": "Lilac Area Properties LLC",
-      "topReviewText": "We hired Ricky to help clean up the landscaping around our property. This was a difficult project, and Ricky did an amazing job. He handled all of the complex permitting issues with the city, and the final product includ…",
-      "spokenName": "East Coast Sealcoating"
-    },
-    {
-      "num": 18,
-      "slug": "howards-paving",
-      "company": "HOWARDS PAVING",
-      "owner": "Howie",
-      "phone": "+1 (603) 854-0249",
-      "phoneE164": "+16038540249",
-      "city": "Concord",
-      "state": "NH",
-      "address": "Concord, NH",
-      "rating": 4.8,
-      "reviewCount": 79,
-      "mapsUrl": "https://www.google.com/maps/place/HOWARDS+PAVING/data=!4m7!3m6!1s0x89e2137048e6bba9:0x6abe665225cd8360!8m2!3d43.158447!4d-71.5876416!16s%2Fg%2F11c37_kt07!19sChIJqbvmSHAT4okRYIPNJVJmvmo?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "",
-      "websiteStatus": "no_website",
-      "websiteIssueEn": "No website listed on Google Maps",
-      "websiteIssueRu": "Нет сайта в Google Maps",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/howards-paving",
-      "zonusRuUrl": "https://zonus.co/howards-paving/ru",
-      "servicesEn": [
-        "Asphalt Driveway Paving & Resurfacing"
-      ],
-      "servicesRu": [
-        "Асфальтирование и обновление подъездных путей"
-      ],
-      "topReviewAuthor": "Scott Haskell",
-      "topReviewText": "I was recommended to Howie from a coworker and I could not be more satisfied. Howie is a straight forward, honest guy that does honest work. He came out for a free quote, our interactions were professional but also with …",
-      "spokenName": "HOWARDS PAVING"
-    },
-    {
-      "num": 19,
-      "slug": "prime-sealcoating-llc",
-      "company": "Prime Sealcoating LLC",
-      "owner": "",
-      "phone": "+1 (603) 581-5140",
-      "phoneE164": "+16035815140",
-      "city": "Manchester",
-      "state": "NH",
-      "address": "Kings Highway, New Durham, NH 03855, United States",
-      "rating": 5.0,
-      "reviewCount": 32,
-      "mapsUrl": "https://www.google.com/maps/place/Prime+Sealcoating+LLC/data=!4m7!3m6!1s0x452baf3c4611425:0x337596e4e60c326f!8m2!3d43.5605296!4d-71.1744976!16s%2Fg%2F11sycctcwh!19sChIJJRRhxPO6UgQRbzIM5uSWdTM?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "https://www.primesealcoatingllc.com/",
-      "websiteStatus": "broken",
-      "websiteIssueEn": "Current website link fails to open",
-      "websiteIssueRu": "Текущий сайт не открывается",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/prime-sealcoating-llc",
-      "zonusRuUrl": "https://zonus.co/prime-sealcoating-llc/ru",
-      "servicesEn": [
-        "Asphalt Sealcoating"
-      ],
-      "servicesRu": [
-        "Силкоатинг (защитная герметизация асфальта)"
-      ],
-      "topReviewAuthor": "Diana Dubay",
-      "topReviewText": "I needed to find a reliable company to seal coat my driveway. I definitely found the right one . Top notch quality work driveway looks amazing . Very professional crew a pleasure to work with.Couldn’t be anymore happier …",
-      "spokenName": "Prime Sealcoating"
-    },
-    {
-      "num": 20,
-      "slug": "garden-state-paving",
-      "company": "Garden State Paving",
-      "owner": "Drew",
-      "phone": "+1 (856) 429-3002",
-      "phoneE164": "+18564293002",
-      "city": "Cherry Hill",
-      "state": "NJ",
-      "address": "23 Hunt Ave, Stratford, NJ 08084, United States",
-      "rating": 4.8,
-      "reviewCount": 170,
-      "mapsUrl": "https://www.google.com/maps/place/Garden+State+Paving/data=!4m7!3m6!1s0x89c6cd061cc125a5:0xa50511d45c905403!8m2!3d39.829156!4d-74.99938!16s%2Fg%2F1w2yvvp5!19sChIJpSXBHAbNxokRA1SQXNQRBaU?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "http://gardenstatepaving.com/?utm_source=googlebusinessprofile&utm_medium=gbpinfo&utm_campaign=GMBG",
-      "websiteStatus": "broken",
-      "websiteIssueEn": "Current website link fails to open",
-      "websiteIssueRu": "Текущий сайт не открывается",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/garden-state-paving",
-      "zonusRuUrl": "https://zonus.co/garden-state-paving/ru",
-      "servicesEn": [
-        "Asphalt Driveway Paving & Resurfacing",
-        "Asphalt Patching & Pothole Repair"
-      ],
-      "servicesRu": [
-        "Асфальтирование и обновление подъездных путей",
-        "Ямочный ремонт и восстановление участков"
-      ],
-      "topReviewAuthor": "Jason Stein",
-      "topReviewText": "Garden State did a beautiful job resurfacing our driveway. I messaged them on Facebook, and the owners son dropped by giving me a quote within an hour. The price was much more affordable than I was expecting the project …",
-      "spokenName": "Garden State Paving"
-    },
-    {
-      "num": 21,
-      "slug": "harddrives-paving-llc",
-      "company": "Harddrives Paving LLC",
-      "owner": "Him",
-      "phone": "+1 (973) 876-7136",
-      "phoneE164": "+19738767136",
-      "city": "Paterson",
-      "state": "NJ",
-      "address": "4 Ambassador Dr, Wayne, NJ 07470, United States",
-      "rating": 4.9,
-      "reviewCount": 205,
-      "mapsUrl": "https://www.google.com/maps/place/Harddrives+Paving+LLC/data=!4m7!3m6!1s0x89c30175b1918b75:0x36d7180feeb0fd5b!8m2!3d40.8969066!4d-74.2675042!16s%2Fg%2F11c5sns_6x!19sChIJdYuRsXUBw4kRW_2w7g8Y1zY?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "http://harddrivespaving.com/",
-      "websiteStatus": "broken",
-      "websiteIssueEn": "Current website link fails to open",
-      "websiteIssueRu": "Текущий сайт не открывается",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/harddrives-paving-llc",
-      "zonusRuUrl": "https://zonus.co/harddrives-paving-llc/ru",
-      "servicesEn": [
-        "Asphalt Driveway Paving & Resurfacing",
-        "Asphalt Patching & Pothole Repair",
-        "Grading, Slope & Base Preparation"
-      ],
-      "servicesRu": [
-        "Асфальтирование и обновление подъездных путей",
-        "Ямочный ремонт и восстановление участков",
-        "Планировка уклонов, дренаж и подготовка основания"
-      ],
-      "topReviewAuthor": "Ryan Devine",
-      "topReviewText": "I had an excellent experience from start to finish. The crew was professional, hardworking, and clearly took pride in their work. They took the time to explain the process, answered all of my questions, and never made me…",
-      "spokenName": "Harddrives Paving"
-    },
-    {
-      "num": 22,
-      "slug": "anthony-s-paving-co",
-      "company": "Anthony’s Paving Co",
-      "owner": "",
-      "phone": "+1 (518) 918-9392",
-      "phoneE164": "+15189189392",
-      "city": "Albany",
-      "state": "NY",
-      "address": "Albany, NY",
-      "rating": 5.0,
-      "reviewCount": 75,
-      "mapsUrl": "https://www.google.com/maps/place/Anthony%E2%80%99s+Paving+Co/data=!4m7!3m6!1s0x490dc3148831caad:0x32d6d37fef4abbfd!8m2!3d41.8141934!4d-73.9195819!16s%2Fg%2F11xtfd803v!19sChIJrcoxiBTDDUkR_btK73_T1jI?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "http://anthonyspavingco.com/",
-      "websiteStatus": "broken",
-      "websiteIssueEn": "Current website link fails to open",
-      "websiteIssueRu": "Текущий сайт не открывается",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/anthony-s-paving-co",
-      "zonusRuUrl": "https://zonus.co/anthony-s-paving-co/ru",
-      "servicesEn": [
-        "Asphalt Driveway Paving & Resurfacing",
-        "Commercial & HOA Parking Lot Work"
-      ],
-      "servicesRu": [
-        "Асфальтирование и обновление подъездных путей",
-        "Обслуживание коммерческих и жилых парковок"
-      ],
-      "topReviewAuthor": "Bigyan shrestha",
-      "topReviewText": "Anthony came out, gave me a fair price, and got me on the schedule pretty quick. The crew showed up when they said they would, cleaned up the edges, and the driveway came out really nice. You can tell they take pride in …",
-      "spokenName": "Anthony’s Paving"
-    },
-    {
-      "num": 23,
-      "slug": "my-peruvian-friend-sealcoating",
-      "company": "My Peruvian friend Sealcoating",
-      "owner": "Luis",
-      "phone": "+1 (631) 339-4102",
-      "phoneE164": "+16313394102",
-      "city": "Long Island",
-      "state": "NY",
-      "address": "Long Island, NY",
-      "rating": 4.9,
-      "reviewCount": 102,
-      "mapsUrl": "https://www.google.com/maps/place/My+Peruvian+friend+Sealcoating/data=!4m7!3m6!1s0x89e82d30d4029815:0xcdad77bab2af2831!8m2!3d40.915446!4d-72.7788421!16s%2Fg%2F11pwsgy2s_!19sChIJFZgC1DAt6IkRMSivsrp3rc0?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "https://mpfsealcaoting.my.canva.site/myperuvianfriendsealcaoting-gmail-com",
-      "websiteStatus": "aggregator",
-      "websiteIssueEn": "Listed on directory instead of own site",
-      "websiteIssueRu": "Только каталог вместо своего сайта",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/my-peruvian-friend-sealcoating",
-      "zonusRuUrl": "https://zonus.co/my-peruvian-friend-sealcoating/ru",
-      "servicesEn": [
-        "Asphalt Sealcoating",
-        "Commercial & HOA Parking Lot Work"
-      ],
-      "servicesRu": [
-        "Силкоатинг (защитная герметизация асфальта)",
-        "Обслуживание коммерческих и жилых парковок"
-      ],
-      "topReviewAuthor": "Marius Mironescu",
-      "topReviewText": "It was a great experience dealing with Luis and his crew! They were punctual, informative and did a great job cleaning my driveway before applying the sealcoating. The job came out absolutely amazing. It looks even bette…",
-      "spokenName": "My Peruvian friend Sealcoating"
-    },
-    {
-      "num": 24,
-      "slug": "averie-asphalt-sealcoating-llc",
-      "company": "Averie Asphalt Sealcoating LLC",
-      "owner": "",
-      "phone": "+1 (614) 634-2607",
-      "phoneE164": "+16146342607",
-      "city": "Columbus",
-      "state": "OH",
-      "address": "Columbus, OH",
-      "rating": 5.0,
-      "reviewCount": 36,
-      "mapsUrl": "https://www.google.com/maps/place/Averie+Asphalt+Sealcoating+LLC/data=!4m7!3m6!1s0x88388d3e11fa64fb:0xada720cd6327725!8m2!3d39.9830215!4d-82.990816!16s%2Fg%2F11f54sy6zl!19sChIJ-2T6ET6NOIgRJXcy1gxy2go?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "",
-      "websiteStatus": "no_website",
-      "websiteIssueEn": "No website listed on Google Maps",
-      "websiteIssueRu": "Нет сайта в Google Maps",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/averie-asphalt-sealcoating-llc",
-      "zonusRuUrl": "https://zonus.co/averie-asphalt-sealcoating-llc/ru",
-      "servicesEn": [
-        "Asphalt Sealcoating",
-        "Asphalt Driveway Paving & Resurfacing",
-        "Hot Crack Cleaning & Sealing",
-        "Commercial & HOA Parking Lot Work"
-      ],
-      "servicesRu": [
-        "Силкоатинг (защитная герметизация асфальта)",
-        "Асфальтирование и обновление подъездных путей",
-        "Очистка и герметизация трещин",
-        "Обслуживание коммерческих и жилых парковок"
-      ],
-      "topReviewAuthor": "Maresa Fanelli",
-      "topReviewText": "The best driveway sealing! Earletta and Brian are the hardest working people I have ever met! They take great pride in their work and do a fantastic job. Their prep work was phenomenal. We had extensive cleanup of vegeta…",
-      "spokenName": "Averie Asphalt Sealcoating"
-    },
-    {
-      "num": 25,
-      "slug": "cincinnati-asphalt",
-      "company": "Cincinnati Asphalt",
-      "owner": "Jeff",
-      "phone": "+1 (513) 597-0673",
-      "phoneE164": "+15135970673",
-      "city": "Cincinnati",
-      "state": "OH",
-      "address": "6000 Madden Wy, Harrison, OH 45030, United States",
-      "rating": 4.7,
-      "reviewCount": 40,
-      "mapsUrl": "https://www.google.com/maps/place/Cincinnati+Asphalt/data=!4m7!3m6!1s0x8841b1cee54f5d57:0xa037889dc32f5bde!8m2!3d39.2473605!4d-84.7747468!16s%2Fg%2F11j1zg833c!19sChIJV11P5c6xQYgR3lsvw52IN6A?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "https://cincyasphalt.com/?utm_source=GMB&utm_medium=local",
-      "websiteStatus": "broken",
-      "websiteIssueEn": "Current website link fails to open",
-      "websiteIssueRu": "Текущий сайт не открывается",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/cincinnati-asphalt",
-      "zonusRuUrl": "https://zonus.co/cincinnati-asphalt/ru",
-      "servicesEn": [
-        "Asphalt Sealcoating",
-        "Commercial & HOA Parking Lot Work",
-        "Asphalt Patching & Pothole Repair",
-        "Parking Lot Line Striping & Markings"
-      ],
-      "servicesRu": [
-        "Силкоатинг (защитная герметизация асфальта)",
-        "Обслуживание коммерческих и жилых парковок",
-        "Ямочный ремонт и восстановление участков",
-        "Разметка парковок и дорожные знаки"
-      ],
-      "topReviewAuthor": "Leland Williams",
-      "topReviewText": "First used CA three years ago on a project in Cincinnati. As with every first time with a contractor, I was a bit apprehensive because they had a very competitive price. Five or six projects later, I don't even bother ca…",
-      "spokenName": "Cincinnati Asphalt"
-    },
-    {
-      "num": 26,
-      "slug": "bucks-county-sealcoating-llc",
-      "company": "Bucks County Sealcoating, LLC",
-      "owner": "Barber",
-      "phone": "+1 (267) 304-4483",
-      "phoneE164": "+12673044483",
-      "city": "Philadelphia",
-      "state": "PA",
-      "address": "Philadelphia, PA",
-      "rating": 4.9,
-      "reviewCount": 64,
-      "mapsUrl": "https://www.google.com/maps/place/Bucks+County+Sealcoating,+LLC/data=!4m7!3m6!1s0x89c1523fd0feaaab:0x6c57772c960cf880!8m2!3d40.237792!4d-75.1026884!16s%2Fg%2F11ggbmyqpt!19sChIJq6r-0D9SwYkRgPgMlix3V2w?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "",
-      "websiteStatus": "no_website",
-      "websiteIssueEn": "No website listed on Google Maps",
-      "websiteIssueRu": "Нет сайта в Google Maps",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/bucks-county-sealcoating-llc",
-      "zonusRuUrl": "https://zonus.co/bucks-county-sealcoating-llc/ru",
-      "servicesEn": [
-        "Asphalt Sealcoating",
-        "Commercial & HOA Parking Lot Work"
-      ],
-      "servicesRu": [
-        "Силкоатинг (защитная герметизация асфальта)",
-        "Обслуживание коммерческих и жилых парковок"
-      ],
-      "topReviewAuthor": "Alexa Walsh",
-      "topReviewText": "We needed our driveway sealed so I called and he let me know that today (this was Wednesday) was the last day cause of the weather (temps dropping). He said he could stop by today and give me a price, texted me the price…",
-      "spokenName": "Bucks County Sealcoating"
-    },
-    {
-      "num": 27,
-      "slug": "hackman-paving-inc",
-      "company": "Hackman Paving, Inc.",
-      "owner": "",
-      "phone": "+1 (717) 949-2133",
-      "phoneE164": "+17179492133",
-      "city": "Lancaster",
-      "state": "PA",
-      "address": "240 Michters Rd, Newmanstown, PA 17073, United States",
-      "rating": 4.7,
-      "reviewCount": 51,
-      "mapsUrl": "https://www.google.com/maps/place/Hackman+Paving,+Inc./data=!4m7!3m6!1s0x89c61b03ae080f8d:0x8f2b58e9d4f18ac!8m2!3d40.2717558!4d-76.3206616!16s%2Fg%2F1vc6fbng!19sChIJjQ8IrgMbxokRrBhPnY618gg?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "http://hackmanpaving.com/",
-      "websiteStatus": "broken",
-      "websiteIssueEn": "Current website link fails to open",
-      "websiteIssueRu": "Текущий сайт не открывается",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/hackman-paving-inc",
-      "zonusRuUrl": "https://zonus.co/hackman-paving-inc/ru",
-      "servicesEn": [
-        "Asphalt Driveway Paving & Resurfacing",
-        "Commercial & HOA Parking Lot Work",
-        "Grading, Slope & Base Preparation"
-      ],
-      "servicesRu": [
-        "Асфальтирование и обновление подъездных путей",
-        "Обслуживание коммерческих и жилых парковок",
-        "Планировка уклонов, дренаж и подготовка основания"
-      ],
-      "topReviewAuthor": "Myerstown Sheds & Fencing",
-      "topReviewText": "Hackman Paving recently repaved our lot, and the results are great. They fixed the low spots, re-graded, and made sure the water drains properly. From prep work to the paving, everything was handled smoothly. Line Pro wa…",
-      "spokenName": "Hackman Paving"
-    },
-    {
-      "num": 28,
-      "slug": "hot-mix-paving-llc",
-      "company": "Hot Mix Paving LLC",
-      "owner": "Henry",
-      "phone": "+1 (223) 374-3374",
-      "phoneE164": "+12233743374",
-      "city": "Lancaster",
-      "state": "PA",
-      "address": "1058 Olde Hickory Rd, Lancaster, PA 17601, United States",
-      "rating": 4.8,
-      "reviewCount": 118,
-      "mapsUrl": "https://www.google.com/maps/place/Hot+Mix+Paving+LLC/data=!4m7!3m6!1s0x89c623c2246decaf:0xdf291fa6bdd310b9!8m2!3d40.0870257!4d-76.278634!16s%2Fg%2F11r9w0pb58!19sChIJr-xtJMIjxokRuRDTvaYfKd8?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "http://hotmixpavingpa.com/",
-      "websiteStatus": "broken",
-      "websiteIssueEn": "Current website link fails to open",
-      "websiteIssueRu": "Текущий сайт не открывается",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/hot-mix-paving-llc",
-      "zonusRuUrl": "https://zonus.co/hot-mix-paving-llc/ru",
-      "servicesEn": [
-        "Asphalt Driveway Paving & Resurfacing",
-        "Asphalt Patching & Pothole Repair"
-      ],
-      "servicesRu": [
-        "Асфальтирование и обновление подъездных путей",
-        "Ямочный ремонт и восстановление участков"
-      ],
-      "topReviewAuthor": "Marilyn Dowling",
-      "topReviewText": "I would proudly recommend Hot Mix Paving any day!! They were prompt, professional and the work was excellent. My husband is a lawyer and almost impossible to impress, this company really impressed him! They do their best…",
-      "spokenName": "Hot Mix Paving"
-    },
-    {
-      "num": 29,
-      "slug": "midway-sealcoating",
-      "company": "Midway Sealcoating",
-      "owner": "Tommy",
-      "phone": "+1 (717) 600-5593",
-      "phoneE164": "+17176005593",
-      "city": "Lancaster",
-      "state": "PA",
-      "address": "25 Kern Rd, York, PA 17406, United States",
-      "rating": 4.8,
-      "reviewCount": 28,
-      "mapsUrl": "https://www.google.com/maps/place/Midway+Sealcoating/data=!4m7!3m6!1s0x4cdf40f16c7d1b45:0x11a144d5f0cc3fa0!8m2!3d40.0844721!4d-76.7699971!16s%2Fg%2F11nxrq9pxy!19sChIJRRt9bPFA30wRoD_M8NVEoRE?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "",
-      "websiteStatus": "no_website",
-      "websiteIssueEn": "No website listed on Google Maps",
-      "websiteIssueRu": "Нет сайта в Google Maps",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/midway-sealcoating",
-      "zonusRuUrl": "https://zonus.co/midway-sealcoating/ru",
-      "servicesEn": [
-        "Asphalt Sealcoating",
-        "Hot Crack Cleaning & Sealing"
-      ],
-      "servicesRu": [
-        "Силкоатинг (защитная герметизация асфальта)",
-        "Очистка и герметизация трещин"
-      ],
-      "topReviewAuthor": "Mike Thompson",
-      "topReviewText": "What a job! Excellent coverage, no spills or marks on surrounding areas. Even, clean, and above all Extremely professional. I’ve become a customer for life. Thanks again, Mike Thompson",
-      "spokenName": "Midway Sealcoating"
-    },
-    {
-      "num": 30,
-      "slug": "south-hills-sealcoat",
-      "company": "South Hills Sealcoat",
-      "owner": "",
-      "phone": "+1 (724) 880-5610",
-      "phoneE164": "+17248805610",
-      "city": "Pittsburgh",
-      "state": "PA",
-      "address": "Pittsburgh, PA",
-      "rating": 5.0,
-      "reviewCount": 20,
-      "mapsUrl": "https://www.google.com/maps/place/South+Hills+Sealcoat/data=!4m7!3m6!1s0x409e92113ea9d94d:0x73832c339cd5dfd9!8m2!3d40.415592!4d-79.7465469!16s%2Fg%2F11ytf1b2ys!19sChIJTdmpPhGSnkAR2d_VnDMsg3M?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "https://southhillssealcoat.com/",
-      "websiteStatus": "broken",
-      "websiteIssueEn": "Current website link fails to open",
-      "websiteIssueRu": "Текущий сайт не открывается",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/south-hills-sealcoat",
-      "zonusRuUrl": "https://zonus.co/south-hills-sealcoat/ru",
-      "servicesEn": [
-        "Asphalt Sealcoating",
-        "Commercial & HOA Parking Lot Work"
-      ],
-      "servicesRu": [
-        "Силкоатинг (защитная герметизация асфальта)",
-        "Обслуживание коммерческих и жилых парковок"
-      ],
-      "topReviewAuthor": "Zachary DiBeradin",
-      "topReviewText": "I was recommended to South Hills Sealcoat through a Facebook community group. They got me in within 3 days and did a fantastic job on my residential driveway. Super nice fellas and the driveway looks good. I appreciate t…",
-      "spokenName": "South Hills Sealcoat"
-    },
-    {
-      "num": 31,
-      "slug": "done-rite-sealcoating-llc",
-      "company": "Done Rite Sealcoating LLC",
-      "owner": "Josh",
-      "phone": "+1 (401) 264-0104",
-      "phoneE164": "+14012640104",
-      "city": "Providence",
-      "state": "RI",
-      "address": "342 Weaver Hill Rd, West Greenwich, RI 02817, United States",
-      "rating": 5.0,
-      "reviewCount": 17,
-      "mapsUrl": "https://www.google.com/maps/place/Done+Rite+Sealcoating+LLC/data=!4m7!3m6!1s0x21a96ffcc050ab49:0x8bd1a42803506487!8m2!3d41.6494877!4d-71.6461311!16s%2Fg%2F11z74q_h7l!19sChIJSatQwPxvqSERh2RQAyik0Ys?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "",
-      "websiteStatus": "no_website",
-      "websiteIssueEn": "No website listed on Google Maps",
-      "websiteIssueRu": "Нет сайта в Google Maps",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/done-rite-sealcoating-llc",
-      "zonusRuUrl": "https://zonus.co/done-rite-sealcoating-llc/ru",
-      "servicesEn": [
-        "Asphalt Sealcoating"
-      ],
-      "servicesRu": [
-        "Силкоатинг (защитная герметизация асфальта)"
-      ],
-      "topReviewAuthor": "mike glassey",
-      "topReviewText": "Wow, did a fantastic job. Even pre covered up all my stains, driveway and walkway come out fantastic. Absolutely.No message afterwards, everything was cleaned up perfect.Would definitely recommend thank you",
-      "spokenName": "Done Rite Sealcoating"
-    },
-    {
-      "num": 32,
-      "slug": "frontier-asphalt-services",
-      "company": "Frontier Asphalt Services",
-      "owner": "Luke",
-      "phone": "+1 (540) 322-6509",
-      "phoneE164": "+15403226509",
-      "city": "Arlington",
-      "state": "VA",
-      "address": "19861 Belmont Ridge Rd, Ashburn, VA 20147, United States",
-      "rating": 4.6,
-      "reviewCount": 50,
-      "mapsUrl": "https://www.google.com/maps/place/Frontier+Asphalt+Services/data=!4m7!3m6!1s0x89b63d871d60fd0d:0x74028bb2ee29752c!8m2!3d39.06794!4d-77.5083915!16s%2Fg%2F11dz56g5dx!19sChIJDf1gHYc9tokRLHUp7rKLAnQ?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "https://www.frontierasphaltservices.com/",
-      "websiteStatus": "broken",
-      "websiteIssueEn": "Current website link fails to open",
-      "websiteIssueRu": "Текущий сайт не открывается",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/frontier-asphalt-services",
-      "zonusRuUrl": "https://zonus.co/frontier-asphalt-services/ru",
-      "servicesEn": [
-        "Asphalt Sealcoating",
-        "Asphalt Driveway Paving & Resurfacing",
-        "Hot Crack Cleaning & Sealing",
-        "Commercial & HOA Parking Lot Work"
-      ],
-      "servicesRu": [
-        "Силкоатинг (защитная герметизация асфальта)",
-        "Асфальтирование и обновление подъездных путей",
-        "Очистка и герметизация трещин",
-        "Обслуживание коммерческих и жилых парковок"
-      ],
-      "topReviewAuthor": "Thant Aung",
-      "topReviewText": "You get it when I say it's crucial to pick the right company for your projects. I've done my homework and Frontier Asphalt Services was my pick for repaving my driveway. They didn't send me the cheapest quote. However, b…",
-      "spokenName": "Frontier Asphalt Services"
-    },
-    {
-      "num": 33,
-      "slug": "tejada-s-paving-llc",
-      "company": "Tejada's Paving LLC",
-      "owner": "",
-      "phone": "+1 (571) 589-9752",
-      "phoneE164": "+15715899752",
-      "city": "Alexandria",
-      "state": "VA",
-      "address": "14512 Chelsey Pl, Centreville, VA 20121, United States",
-      "rating": 5.0,
-      "reviewCount": 140,
-      "mapsUrl": "https://www.google.com/maps/place/Tejada%27s+Paving+LLC/data=!4m7!3m6!1s0x89b645fbbb9dd241:0x1c7a376ae40f9ab2!8m2!3d38.81441!4d-77.448615!16s%2Fg%2F11q1v_6dxn!19sChIJQdKdu_tFtokRspoP5Go3ehw?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "https://tejadaspavingllc.com/",
-      "websiteStatus": "broken",
-      "websiteIssueEn": "Current website link fails to open",
-      "websiteIssueRu": "Текущий сайт не открывается",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/tejada-s-paving-llc",
-      "zonusRuUrl": "https://zonus.co/tejada-s-paving-llc/ru",
-      "servicesEn": [
-        "Asphalt Driveway Paving & Resurfacing",
-        "Hot Crack Cleaning & Sealing",
-        "Commercial & HOA Parking Lot Work",
-        "Parking Lot Line Striping & Markings"
-      ],
-      "servicesRu": [
-        "Асфальтирование и обновление подъездных путей",
-        "Очистка и герметизация трещин",
-        "Обслуживание коммерческих и жилых парковок",
-        "Разметка парковок и дорожные знаки"
-      ],
-      "topReviewAuthor": "Seth Van De Ven",
-      "topReviewText": "Great experience overall repaving and extending my driveway. Ask for Kelvin, and he'll give you an honest, no pressure assessment, along with insightful suggestions without adding additional cost. Crew was great. They we…",
-      "spokenName": "Tejada's Paving"
-    },
-    {
-      "num": 34,
-      "slug": "wilson-s-power-washing-and-sealing",
-      "company": "Wilson's Power Washing & Sealing",
-      "owner": "",
-      "phone": "+1 (571) 969-7761",
-      "phoneE164": "+15719697761",
-      "city": "Arlington",
-      "state": "VA",
-      "address": "3300 John Marshall Dr, Arlington, VA 22207, United States",
-      "rating": 4.9,
-      "reviewCount": 133,
-      "mapsUrl": "https://www.google.com/maps/place/Wilson%27s+Power+Washing+%26+Sealing/data=!4m7!3m6!1s0x89b7b50726dd9d81:0xbb0d1e12312e3f5c!8m2!3d38.90465!4d-77.15108!16s%2Fg%2F1ptvx65hw!19sChIJgZ3dJge1t4kRXD8uMRIeDbs?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "https://prowasher.com/?utm_source=local&utm_medium=organic&utm_campaign=gbp_home",
-      "websiteStatus": "broken",
-      "websiteIssueEn": "Current website link fails to open",
-      "websiteIssueRu": "Текущий сайт не открывается",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/wilson-s-power-washing-and-sealing",
-      "zonusRuUrl": "https://zonus.co/wilson-s-power-washing-and-sealing/ru",
-      "servicesEn": [
-        "Asphalt Sealcoating",
-        "Commercial & HOA Parking Lot Work"
-      ],
-      "servicesRu": [
-        "Силкоатинг (защитная герметизация асфальта)",
-        "Обслуживание коммерческих и жилых парковок"
-      ],
-      "topReviewAuthor": "Sheharyar Ali",
-      "topReviewText": "I wanted to take a moment to recognize the outstanding job Wilson's Power Washing did in our community. Their three-man crew worked hard for three straight days, and it truly shows. The difference before and after the pr…",
-      "spokenName": "Wilson's Power Washing & Sealing"
-    },
-    {
-      "num": 35,
-      "slug": "buroff-paving-sealcoating",
-      "company": "Buroff Paving/Sealcoating",
-      "owner": "Jacob",
-      "phone": "+1 (630) 962-1802",
-      "phoneE164": "+16309621802",
-      "city": "Chicago",
-      "state": "IL",
-      "address": "9S412 S Frontage Rd, Willowbrook, IL 60527, United States",
-      "rating": 5.0,
-      "reviewCount": 207,
-      "mapsUrl": "https://www.google.com/maps/place/Buroff+Paving%2FSealcoating/data=!4m7!3m6!1s0x880e23a80334b47b:0x870335b360d40cd2!8m2!3d41.7374702!4d-87.9533263!16s%2Fg%2F11q2y1s30q!19sChIJe7Q0A6gjDogR0gzUYLM1A4c?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "http://www.buroffoutdoorservices.com/",
-      "websiteStatus": "broken",
-      "websiteIssueEn": "Current website link fails to open",
-      "websiteIssueRu": "Текущий сайт не открывается",
-      "timezone": "CT",
-      "tzIana": "America/Chicago",
-      "tzOffset": "UTC-6",
-      "zonusUrl": "https://zonus.co/buroff-paving-sealcoating",
-      "zonusRuUrl": "https://zonus.co/buroff-paving-sealcoating/ru",
-      "servicesEn": [
-        "Asphalt Sealcoating",
-        "Asphalt Driveway Paving & Resurfacing",
-        "Grading, Slope & Base Preparation"
-      ],
-      "servicesRu": [
-        "Силкоатинг (защитная герметизация асфальта)",
-        "Асфальтирование и обновление подъездных путей",
-        "Планировка уклонов, дренаж и подготовка основания"
-      ],
-      "topReviewAuthor": "Laura Galto",
-      "topReviewText": "Jacob and crew were great. Our driveway isn't exactly the average driveway; the work they did was above and beyond. Rene and Daniel finished up last night. These guys are pleasant, customer service oriented and care abou…",
-      "spokenName": "Buroff Paving/Sealcoating"
-    },
-    {
-      "num": 36,
-      "slug": "pineda-s-sealcoating-and-asphalt",
-      "company": "Pineda’s Sealcoating and Asphalt",
-      "owner": "",
-      "phone": "+1 (815) 616-6261",
-      "phoneE164": "+18156166261",
-      "city": "Joliet",
-      "state": "IL",
-      "address": "317 Algonquin St, Joliet, IL 60432, United States",
-      "rating": 5.0,
-      "reviewCount": 24,
-      "mapsUrl": "https://www.google.com/maps/place/Pineda%E2%80%99s+Sealcoating+and+Asphalt/data=!4m7!3m6!1s0x880e67cbf007e65f:0x66119702985e07b2!8m2!3d41.5319474!4d-88.0424344!16s%2Fg%2F11ntk9bstd!19sChIJX-YH8MtnDogRsgdemAKXEWY?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "",
-      "websiteStatus": "no_website",
-      "websiteIssueEn": "No website listed on Google Maps",
-      "websiteIssueRu": "Нет сайта в Google Maps",
-      "timezone": "CT",
-      "tzIana": "America/Chicago",
-      "tzOffset": "UTC-6",
-      "zonusUrl": "https://zonus.co/pineda-s-sealcoating-and-asphalt",
-      "zonusRuUrl": "https://zonus.co/pineda-s-sealcoating-and-asphalt/ru",
-      "servicesEn": [
-        "Asphalt Sealcoating",
-        "Asphalt Driveway Paving & Resurfacing",
-        "Commercial & HOA Parking Lot Work"
-      ],
-      "servicesRu": [
-        "Силкоатинг (защитная герметизация асфальта)",
-        "Асфальтирование и обновление подъездных путей",
-        "Обслуживание коммерческих и жилых парковок"
-      ],
-      "topReviewAuthor": "Zambrano Family",
-      "topReviewText": "We highly recommend Pineda’s Seal Coating for anyone looking to have their driveway restored to looking brand new again. They were able to fit us in within the next day of contacting them and they did an outstanding job!…",
-      "spokenName": "Pineda’s Sealcoating"
-    },
-    {
-      "num": 37,
-      "slug": "anoka-asphalt",
-      "company": "Anoka Asphalt",
-      "owner": "",
-      "phone": "+1 (612) 524-9771",
-      "phoneE164": "+16125249771",
-      "city": "Minneapolis",
-      "state": "MN",
-      "address": "16762 7th St NE, Ham Lake, MN 55304, United States",
-      "rating": 5.0,
-      "reviewCount": 102,
-      "mapsUrl": "https://www.google.com/maps/place/Anoka+Asphalt/data=!4m7!3m6!1s0xa1687f20f10dd521:0x436f3d0808e0a14a!8m2!3d45.2747868!4d-93.261811!16s%2Fg%2F11n99llcxb!19sChIJIdUN8SB_aKERSqHgCAg9b0M?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "https://anokaasphalt.com/",
-      "websiteStatus": "broken",
-      "websiteIssueEn": "Current website link fails to open",
-      "websiteIssueRu": "Текущий сайт не открывается",
-      "timezone": "CT",
-      "tzIana": "America/Chicago",
-      "tzOffset": "UTC-6",
-      "zonusUrl": "https://zonus.co/anoka-asphalt",
-      "zonusRuUrl": "https://zonus.co/anoka-asphalt/ru",
-      "servicesEn": [
-        "Asphalt Sealcoating",
-        "Asphalt Driveway Paving & Resurfacing"
-      ],
-      "servicesRu": [
-        "Силкоатинг (защитная герметизация асфальта)",
-        "Асфальтирование и обновление подъездных путей"
-      ],
-      "topReviewAuthor": "Mike Sorenson",
-      "topReviewText": "We had an excellent experience with Anoka Asphalt. Communication was easy and efficient. They arrived right on time and finished the job quickly and neatly. And, the guys were very nice and polite. Would highly recommend…",
-      "spokenName": "Anoka Asphalt"
-    },
-    {
-      "num": 38,
-      "slug": "plehal-blacktopping-llc",
-      "company": "Plehal Blacktopping LLC",
-      "owner": "",
-      "phone": "+1 (952) 445-7676",
-      "phoneE164": "+19524457676",
-      "city": "Minneapolis",
-      "state": "MN",
-      "address": "12414 Hwy. 41 Frontage Rd, Shakopee, MN 55379, United States",
-      "rating": 4.8,
-      "reviewCount": 208,
-      "mapsUrl": "https://www.google.com/maps/place/Plehal+Blacktopping+LLC/data=!4m7!3m6!1s0x87f60fd43834754f:0xf424b27e4a65733f!8m2!3d44.7701851!4d-93.5828053!16s%2Fg%2F1vnrr4yn!19sChIJT3U0ONQP9ocRP3NlSn6yJPQ?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "https://www.plehal.com/",
-      "websiteStatus": "broken",
-      "websiteIssueEn": "Current website link fails to open",
-      "websiteIssueRu": "Текущий сайт не открывается",
-      "timezone": "CT",
-      "tzIana": "America/Chicago",
-      "tzOffset": "UTC-6",
-      "zonusUrl": "https://zonus.co/plehal-blacktopping-llc",
-      "zonusRuUrl": "https://zonus.co/plehal-blacktopping-llc/ru",
-      "servicesEn": [
-        "Asphalt Driveway Paving & Resurfacing",
-        "Commercial & HOA Parking Lot Work",
-        "Grading, Slope & Base Preparation"
-      ],
-      "servicesRu": [
-        "Асфальтирование и обновление подъездных путей",
-        "Обслуживание коммерческих и жилых парковок",
-        "Планировка уклонов, дренаж и подготовка основания"
-      ],
-      "topReviewAuthor": "Mike Friedrich",
-      "topReviewText": "We got 3 prices for our driveway replacement. Plehal was not the cheapest but we went with them because they seemed like a very professional orginization. And we were not dissappointed. The removal of the existing drivew…",
-      "spokenName": "Plehal Blacktopping"
-    },
-    {
-      "num": 39,
-      "slug": "asphalt-services-llc",
-      "company": "Asphalt Services LLC",
-      "owner": "",
-      "phone": "+1 (314) 228-2637",
-      "phoneE164": "+13142282637",
-      "city": "St. Louis",
-      "state": "MO",
-      "address": "2133 Creve Coeur Mill Rd, Maryland Heights, MO 63043, United States",
-      "rating": 5.0,
-      "reviewCount": 97,
-      "mapsUrl": "https://www.google.com/maps/place/Asphalt+Services+LLC/data=!4m7!3m6!1s0x87df2f91b0ed9e11:0x7cc3ac9da58d7bd6!8m2!3d38.73591!4d-90.4711042!16s%2Fg%2F11lh6grjjw!19sChIJEZ7tsJEv34cR1nuNpZ2sw3w?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "https://www.asphalt-services.com/?utm_source=GoogleBusinessProfile&utm_medium=organic",
-      "websiteStatus": "broken",
-      "websiteIssueEn": "Current website link fails to open",
-      "websiteIssueRu": "Текущий сайт не открывается",
-      "timezone": "CT",
-      "tzIana": "America/Chicago",
-      "tzOffset": "UTC-6",
-      "zonusUrl": "https://zonus.co/asphalt-services-llc",
-      "zonusRuUrl": "https://zonus.co/asphalt-services-llc/ru",
-      "servicesEn": [
-        "Asphalt Sealcoating",
-        "Asphalt Driveway Paving & Resurfacing",
-        "Commercial & HOA Parking Lot Work",
-        "Asphalt Patching & Pothole Repair"
-      ],
-      "servicesRu": [
-        "Силкоатинг (защитная герметизация асфальта)",
-        "Асфальтирование и обновление подъездных путей",
-        "Обслуживание коммерческих и жилых парковок",
-        "Ямочный ремонт и восстановление участков"
-      ],
-      "topReviewAuthor": "Erin Wells",
-      "topReviewText": "I recently had my driveway paved by Asphalt Services LLC, and I couldn’t be happier with the results. From start to finish, their team was professional, efficient, and easy to work with. They showed up on time, communica…",
-      "spokenName": "Asphalt Services"
-    },
-    {
-      "num": 40,
-      "slug": "apms-asphalt-paving-maintenance-and-sealcoating",
-      "company": "APMS – Asphalt Paving Maintenance & Sealcoating",
-      "owner": "Ken",
-      "phone": "+1 (402) 610-1606",
-      "phoneE164": "+14026101606",
-      "city": "Lincoln",
-      "state": "NE",
-      "address": "Lincoln, NE",
-      "rating": 5.0,
-      "reviewCount": 60,
-      "mapsUrl": "https://www.google.com/maps/place/APMS+%E2%80%93+Asphalt+Paving+Maintenance+%26+Sealcoating/data=!4m7!3m6!1s0x475dc749a7caef25:0x51307ebce8cec6cd!8m2!3d40.727115!4d-96.671624!16s%2Fg%2F11tj_8rg2k!19sChIJJe_Kp0nHXUcRzcbO6Lx-MFE?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "http://apms-lincoln.com/",
-      "websiteStatus": "broken",
-      "websiteIssueEn": "Current website link fails to open",
-      "websiteIssueRu": "Текущий сайт не открывается",
-      "timezone": "CT",
-      "tzIana": "America/Chicago",
-      "tzOffset": "UTC-6",
-      "zonusUrl": "https://zonus.co/apms-asphalt-paving-maintenance-and-sealcoating",
-      "zonusRuUrl": "https://zonus.co/apms-asphalt-paving-maintenance-and-sealcoating/ru",
-      "servicesEn": [
-        "Asphalt Sealcoating",
-        "Asphalt Driveway Paving & Resurfacing"
-      ],
-      "servicesRu": [
-        "Силкоатинг (защитная герметизация асфальта)",
-        "Асфальтирование и обновление подъездных путей"
-      ],
-      "topReviewAuthor": "Lori Snyder-Sloan",
-      "topReviewText": "Strongly recommend this company!! Among so many vendors and contractors who don't show up on time, do.mubicatw to heir progress, or check the quality of their work, it's fantastic to find an outfit like APMS. Ken and his…",
-      "spokenName": "APMS"
-    },
-    {
-      "num": 41,
-      "slug": "hobbs-and-trail-asphalt-solutions-llc",
-      "company": "Hobbs & Trail Asphalt Solutions LLC",
-      "owner": "",
-      "phone": "+1 (615) 717-8131",
-      "phoneE164": "+16157178131",
-      "city": "Nashville",
-      "state": "TN",
-      "address": "1400 Ashfield Pl, Lebanon, TN 37087, United States",
-      "rating": 5.0,
-      "reviewCount": 47,
-      "mapsUrl": "https://www.google.com/maps/place/Hobbs+%26+Trail+Asphalt+Solutions+LLC/data=!4m7!3m6!1s0x6aef798ff127214b:0xaa747d135653ddb7!8m2!3d36.236067!4d-86.2811102!16s%2Fg%2F11vx208270!19sChIJSyEn8Y9572oRt91TVhN9dKo?authuser=0&hl=en&g_ep=EgoyMDI2MTExNS4wIJJjKgBIAVAD&rclk=1",
-      "website": "https://hobbsandtrailasphalt.com/",
-      "websiteStatus": "broken",
-      "websiteIssueEn": "Current website link fails to open",
-      "websiteIssueRu": "Текущий сайт не открывается",
-      "timezone": "CT",
-      "tzIana": "America/Chicago",
-      "tzOffset": "UTC-6",
-      "zonusUrl": "https://zonus.co/hobbs-and-trail-asphalt-solutions-llc",
-      "zonusRuUrl": "https://zonus.co/hobbs-and-trail-asphalt-solutions-llc/ru",
-      "servicesEn": [
-        "Asphalt Driveway Paving & Resurfacing",
-        "Commercial & HOA Parking Lot Work",
-        "Asphalt Patching & Pothole Repair",
-        "Parking Lot Line Striping & Markings"
-      ],
-      "servicesRu": [
-        "Асфальтирование и обновление подъездных путей",
-        "Обслуживание коммерческих и жилых парковок",
-        "Ямочный ремонт и восстановление участков",
-        "Разметка парковок и дорожные знаки"
-      ],
-      "topReviewAuthor": "April Loy",
-      "topReviewText": "We couldn’t be happier with our new asphalt driveway and basketball court! From start to finish, the entire process was professional, efficient, and exceeded our expectations. The workmanship is excellent, everything loo…",
-      "spokenName": "Hobbs & Trail Asphalt Solutions"
-    },
-    {
-      "num": 42,
-      "slug": "affordable-asphalt-paving",
-      "company": "Affordable Asphalt Paving",
-      "owner": "",
-      "phone": "+1 (512) 364-5615",
-      "phoneE164": "+15123645615",
-      "city": "Austin",
-      "state": "TX",
-      "address": "604 Bonita Verde Dr, Leander, TX 78641, United States",
-      "rating": 5.0,
-      "reviewCount": 25,
-      "mapsUrl": "https://www.google.com/maps/place/Affordable+Asphalt+Paving/data=!4m7!3m6!1s0x865b2d8c64899e81:0x7df41388a33df4bb!8m2!3d30.5564446!4d-97.8524252!16s%2Fg%2F11yfqbtlj1!19sChIJgZ6JZIwtW4YRu_Q9o4gT9H0?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "",
-      "websiteStatus": "no_website",
-      "websiteIssueEn": "No website listed on Google Maps",
-      "websiteIssueRu": "Нет сайта в Google Maps",
-      "timezone": "CT",
-      "tzIana": "America/Chicago",
-      "tzOffset": "UTC-6",
-      "zonusUrl": "https://zonus.co/affordable-asphalt-paving",
-      "zonusRuUrl": "https://zonus.co/affordable-asphalt-paving/ru",
-      "servicesEn": [
-        "Asphalt Sealcoating",
-        "Asphalt Driveway Paving & Resurfacing",
-        "Hot Crack Cleaning & Sealing",
-        "Commercial & HOA Parking Lot Work"
-      ],
-      "servicesRu": [
-        "Силкоатинг (защитная герметизация асфальта)",
-        "Асфальтирование и обновление подъездных путей",
-        "Очистка и герметизация трещин",
-        "Обслуживание коммерческих и жилых парковок"
-      ],
-      "topReviewAuthor": "MKCS Roofing",
-      "topReviewText": "Affordable Asphalt (Jimmy Josh) has been taking care of us for about 10 years now. Before I met him I would buy caliche and spread it myself and then have to do it again in a couple of years. They save me money because i…",
-      "spokenName": "Affordable Asphalt Paving"
-    },
-    {
-      "num": 43,
-      "slug": "sa-sealcoating-and-asphalt-repair",
-      "company": "SA Sealcoating & Asphalt Repair",
-      "owner": "Scorpio",
-      "phone": "+1 (210) 382-2170",
-      "phoneE164": "+12103822170",
-      "city": "San Antonio",
-      "state": "TX",
-      "address": "415 Pr 7822, Natalia, TX 78059, United States",
-      "rating": 4.9,
-      "reviewCount": 46,
-      "mapsUrl": "https://www.google.com/maps/place/SA+Sealcoating+%26+Asphalt+Repair/data=!4m7!3m6!1s0x865c4bd974e494e9:0x3d7f43338f6a4574!8m2!3d29.155562!4d-98.824377!16s%2Fg%2F11gjrlqtty!19sChIJ6ZTkdNlLXIYRdEVqjzNDfz0?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "",
-      "websiteStatus": "no_website",
-      "websiteIssueEn": "No website listed on Google Maps",
-      "websiteIssueRu": "Нет сайта в Google Maps",
-      "timezone": "CT",
-      "tzIana": "America/Chicago",
-      "tzOffset": "UTC-6",
-      "zonusUrl": "https://zonus.co/sa-sealcoating-and-asphalt-repair",
-      "zonusRuUrl": "https://zonus.co/sa-sealcoating-and-asphalt-repair/ru",
-      "servicesEn": [
-        "Asphalt Sealcoating",
-        "Asphalt Driveway Paving & Resurfacing",
-        "Commercial & HOA Parking Lot Work",
-        "Asphalt Patching & Pothole Repair"
-      ],
-      "servicesRu": [
-        "Силкоатинг (защитная герметизация асфальта)",
-        "Асфальтирование и обновление подъездных путей",
-        "Обслуживание коммерческих и жилых парковок",
-        "Ямочный ремонт и восстановление участков"
-      ],
-      "topReviewAuthor": "James Klug",
-      "topReviewText": "Scorpio and the SA seal coat team are the only choice for your next paving project. Scorpio is very knowledgeable and professional as is his team. They just finished our driveway and my wife and I are ecstatic, the finis…",
-      "spokenName": "SA Sealcoating"
-    },
-    {
-      "num": 44,
-      "slug": "bissen-asphalt-llc",
-      "company": "Bissen Asphalt LLC",
-      "owner": "",
-      "phone": "+1 (920) 746-8850",
-      "phoneE164": "+19207468850",
-      "city": "Green Bay",
-      "state": "WI",
-      "address": "934 Shiloh Rd, Sturgeon Bay, WI 54235, United States",
-      "rating": 4.9,
-      "reviewCount": 26,
-      "mapsUrl": "https://www.google.com/maps/place/Bissen+Asphalt+LLC/data=!4m7!3m6!1s0x881d45539aad62b7:0x5308f32f4b39d4b4!8m2!3d44.8177056!4d-87.3766653!16s%2Fg%2F1tcy4y6s!19sChIJt2KtmlNFHYgRtNQ5Sy_zCFM?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "http://bissenasphalt.com/",
-      "websiteStatus": "broken",
-      "websiteIssueEn": "Current website link fails to open",
-      "websiteIssueRu": "Текущий сайт не открывается",
-      "timezone": "CT",
-      "tzIana": "America/Chicago",
-      "tzOffset": "UTC-6",
-      "zonusUrl": "https://zonus.co/bissen-asphalt-llc",
-      "zonusRuUrl": "https://zonus.co/bissen-asphalt-llc/ru",
-      "servicesEn": [
-        "Asphalt Driveway Paving & Resurfacing",
-        "Commercial & HOA Parking Lot Work"
-      ],
-      "servicesRu": [
-        "Асфальтирование и обновление подъездных путей",
-        "Обслуживание коммерческих и жилых парковок"
-      ],
-      "topReviewAuthor": "Jeff Nicholson PhD, PA-C",
-      "topReviewText": "Bissen just completed a long driveway redo and added a section to it in addition to paving over my sidewalk. The entire crew was extremely friendly and courteous and concerned about my satisfaction. I'm extremely pleased…",
-      "spokenName": "Bissen Asphalt"
-    },
-    {
-      "num": 45,
-      "slug": "danis-asphalt-and-concrete-llc",
-      "company": "Danis Asphalt & Concrete LLC",
-      "owner": "Greg",
-      "phone": "+1 (719) 578-1210",
-      "phoneE164": "+17195781210",
-      "city": "Colorado Springs",
-      "state": "CO",
-      "address": "230 E Polk St, Colorado Springs, CO 80907, United States",
-      "rating": 4.8,
-      "reviewCount": 18,
-      "mapsUrl": "https://www.google.com/maps/place/Danis+Asphalt+%26+Concrete+LLC/data=!4m7!3m6!1s0xaea40999ec3425c7:0x508b667d5d56e3f1!8m2!3d38.8720461!4d-104.81833!16s%2Fg%2F11zcd015zx!19sChIJxyU07JkJpK4R8eNWXX1mi1A?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "",
-      "websiteStatus": "no_website",
-      "websiteIssueEn": "No website listed on Google Maps",
-      "websiteIssueRu": "Нет сайта в Google Maps",
-      "timezone": "MT",
-      "tzIana": "America/Denver",
-      "tzOffset": "UTC-7",
-      "zonusUrl": "https://zonus.co/danis-asphalt-and-concrete-llc",
-      "zonusRuUrl": "https://zonus.co/danis-asphalt-and-concrete-llc/ru",
-      "servicesEn": [
-        "Asphalt Sealcoating",
-        "Asphalt Driveway Paving & Resurfacing",
-        "Hot Crack Cleaning & Sealing",
-        "Commercial & HOA Parking Lot Work"
-      ],
-      "servicesRu": [
-        "Силкоатинг (защитная герметизация асфальта)",
-        "Асфальтирование и обновление подъездных путей",
-        "Очистка и герметизация трещин",
-        "Обслуживание коммерческих и жилых парковок"
-      ],
-      "topReviewAuthor": "Joe Turner",
-      "topReviewText": "They are attempting to fix our parking lot for the second time. Our HOA gets the cheapest company they can find and they are CHEAP. Hopefully this time they don't leave a broke down piece of equipment in one of our parki…",
-      "spokenName": "Danis Asphalt"
-    },
-    {
-      "num": 46,
-      "slug": "on-q-asphalt-maintenance-llc",
-      "company": "On Q Asphalt Maintenance LLC",
-      "owner": "",
-      "phone": "+1 (505) 900-6295",
-      "phoneE164": "+15059006295",
-      "city": "Albuquerque",
-      "state": "NM",
-      "address": "1380 Rio Rancho Blvd SE, Rio Rancho, NM 87124, United States",
-      "rating": 4.8,
-      "reviewCount": 21,
-      "mapsUrl": "https://www.google.com/maps/place/On+Q+Asphalt+Maintenance+LLC/data=!4m7!3m6!1s0xa4895dd174d51b1b:0x9060cdc0b0269340!8m2!3d35.2388919!4d-106.6550439!16s%2Fg%2F11rnc35lfg!19sChIJGxvVdNFdiaQRQJMmsMDNYJA?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "",
-      "websiteStatus": "no_website",
-      "websiteIssueEn": "No website listed on Google Maps",
-      "websiteIssueRu": "Нет сайта в Google Maps",
-      "timezone": "MT",
-      "tzIana": "America/Denver",
-      "tzOffset": "UTC-7",
-      "zonusUrl": "https://zonus.co/on-q-asphalt-maintenance-llc",
-      "zonusRuUrl": "https://zonus.co/on-q-asphalt-maintenance-llc/ru",
-      "servicesEn": [
-        "Commercial & HOA Parking Lot Work",
-        "Asphalt Patching & Pothole Repair"
-      ],
-      "servicesRu": [
-        "Обслуживание коммерческих и жилых парковок",
-        "Ямочный ремонт и восстановление участков"
-      ],
-      "topReviewAuthor": "Michael Hogue",
-      "topReviewText": "These guys did a great job resurrecting our parking lot. We had let it go way too long and this job cost us more than it would have if we had gotten the work done sooner. In spite of that, Vincent still gave us a fair pr…",
-      "spokenName": "On Q Asphalt Maintenance"
-    },
-    {
-      "num": 47,
-      "slug": "geo-paving-and-sealcoating",
-      "company": "Geo Paving & Sealcoating",
-      "owner": "Kal",
-      "phone": "+1 (909) 294-5041",
-      "phoneE164": "+19092945041",
-      "city": "Long Beach",
-      "state": "CA",
-      "address": "9650 Business Center Dr Ste. 122, Rancho Cucamonga, CA 91730, United States",
-      "rating": 5.0,
-      "reviewCount": 31,
-      "mapsUrl": "https://www.google.com/maps/place/Geo+Paving+%26+Sealcoating/data=!4m7!3m6!1s0x80c3373ad9bb4e65:0x52bd7e59108f5e36!8m2!3d34.0984044!4d-117.5946023!16s%2Fg%2F11gkb4s1qy!19sChIJZU672To3w4ARNl6PEFl-vVI?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "http://www.geopaving.com/",
-      "websiteStatus": "broken",
-      "websiteIssueEn": "Current website link fails to open",
-      "websiteIssueRu": "Текущий сайт не открывается",
-      "timezone": "PT",
-      "tzIana": "America/Los_Angeles",
-      "tzOffset": "UTC-8",
-      "zonusUrl": "https://zonus.co/geo-paving-and-sealcoating",
-      "zonusRuUrl": "https://zonus.co/geo-paving-and-sealcoating/ru",
-      "servicesEn": [
-        "Asphalt Sealcoating",
-        "Asphalt Driveway Paving & Resurfacing",
-        "Commercial & HOA Parking Lot Work"
-      ],
-      "servicesRu": [
-        "Силкоатинг (защитная герметизация асфальта)",
-        "Асфальтирование и обновление подъездных путей",
-        "Обслуживание коммерческих и жилых парковок"
-      ],
-      "topReviewAuthor": "R H",
-      "topReviewText": "Kal and his team were the most professional, trustworthy, accommodating, and hard working group I have had the pleasure of working with. From the beginning Kal was on time, respectful, responsive and HONEST HONEST HONEST…",
-      "spokenName": "Geo Paving"
-    },
-    {
-      "num": 48,
-      "slug": "robert-bishop-asphalt-and-sealcoating",
-      "company": "Robert Bishop Asphalt & Sealcoating",
-      "owner": "",
-      "phone": "+1 (775) 745-3306",
-      "phoneE164": "+17757453306",
-      "city": "Reno",
-      "state": "NV",
-      "address": "59 Damonte Ranch Pkwy, Reno, NV 89521, United States",
-      "rating": 4.9,
-      "reviewCount": 72,
-      "mapsUrl": "https://www.google.com/maps/place/Robert+Bishop+Asphalt+%26+Sealcoating/data=!4m7!3m6!1s0x809940cac0000001:0xdaa1a79d4ac961a0!8m2!3d39.4203305!4d-119.7569565!16s%2Fg%2F1tlc89qc!19sChIJAQAAwMpAmYARoGHJSp2nodo?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "",
-      "websiteStatus": "no_website",
-      "websiteIssueEn": "No website listed on Google Maps",
-      "websiteIssueRu": "Нет сайта в Google Maps",
-      "timezone": "PT",
-      "tzIana": "America/Los_Angeles",
-      "tzOffset": "UTC-8",
-      "zonusUrl": "https://zonus.co/robert-bishop-asphalt-and-sealcoating",
-      "zonusRuUrl": "https://zonus.co/robert-bishop-asphalt-and-sealcoating/ru",
-      "servicesEn": [
-        "Asphalt Sealcoating",
-        "Asphalt Driveway Paving & Resurfacing"
-      ],
-      "servicesRu": [
-        "Силкоатинг (защитная герметизация асфальта)",
-        "Асфальтирование и обновление подъездных путей"
-      ],
-      "topReviewAuthor": "Barry Sethman",
-      "topReviewText": "I'd give Robert Bishop Asphalt and his team 10 + stars if it were possible! In all my years dealing with contractors, I've never experienced such perfection. Roberts integrity, punctuality, knowledge and professionalism …",
-      "spokenName": "Robert Bishop Asphalt"
-    },
-    {
-      "num": 49,
-      "slug": "evershield-pavement-maintenance-llc",
-      "company": "EverShield Pavement Maintenance LLC",
-      "owner": "John",
-      "phone": "+1 (509) 207-2220",
-      "phoneE164": "+15092072220",
-      "city": "Spokane",
-      "state": "WA",
-      "address": "100 N Howard St Ste R, Spokane, WA 99201, United States",
-      "rating": 5.0,
-      "reviewCount": 40,
-      "mapsUrl": "https://www.google.com/maps/place/EverShield+Pavement+Maintenance+LLC/data=!4m7!3m6!1s0x549e19051f521531:0x993db16168450d71!8m2!3d47.6582799!4d-117.4206021!16s%2Fg%2F11zblw1wv0!19sChIJMRVSHwUZnlQRcQ1FaGGxPZk?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "https://washingtonsealcoat.com/",
-      "websiteStatus": "broken",
-      "websiteIssueEn": "Current website link fails to open",
-      "websiteIssueRu": "Текущий сайт не открывается",
-      "timezone": "PT",
-      "tzIana": "America/Los_Angeles",
-      "tzOffset": "UTC-8",
-      "zonusUrl": "https://zonus.co/evershield-pavement-maintenance-llc",
-      "zonusRuUrl": "https://zonus.co/evershield-pavement-maintenance-llc/ru",
-      "servicesEn": [
-        "Asphalt Sealcoating",
-        "Asphalt Driveway Paving & Resurfacing",
-        "Hot Crack Cleaning & Sealing",
-        "Asphalt Patching & Pothole Repair"
-      ],
-      "servicesRu": [
-        "Силкоатинг (защитная герметизация асфальта)",
-        "Асфальтирование и обновление подъездных путей",
-        "Очистка и герметизация трещин",
-        "Ямочный ремонт и восстановление участков"
-      ],
-      "topReviewAuthor": "Knute Hernas",
-      "topReviewText": "The owner, John, is very helpful and enjoyable to work with. My job is a small one albeit, but look at how it turned out! His crew is efficient, courteous, and meticulous in their attention to detail. They worked their s…",
-      "spokenName": "EverShield Pavement Maintenance"
-    },
-    {
-      "num": 50,
-      "slug": "trademark-asphalt-services-llc-serving",
-      "company": "Trademark Asphalt Services LLC serving Vancouver WA",
-      "owner": "Conway",
-      "phone": "+1 (360) 907-6758",
-      "phoneE164": "+13609076758",
-      "city": "Vancouver",
-      "state": "WA",
-      "address": "Vancouver, WA",
-      "rating": 4.8,
-      "reviewCount": 71,
-      "mapsUrl": "https://www.google.com/maps/place/Trademark+Asphalt+Services+LLC+serving+Vancouver+WA/data=!4m7!3m6!1s0x54959969c3b443a3:0xe7aa8bca8521e51c!8m2!3d46.5563479!4d-122.5403396!16s%2Fg%2F11fwbnl6kf!19sChIJo0O0w2mZlVQRHOUhhcqLquc?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "http://trademarkpaving.com/",
-      "websiteStatus": "broken",
-      "websiteIssueEn": "Current website link fails to open",
-      "websiteIssueRu": "Текущий сайт не открывается",
-      "timezone": "PT",
-      "tzIana": "America/Los_Angeles",
-      "tzOffset": "UTC-8",
-      "zonusUrl": "https://zonus.co/trademark-asphalt-services-llc-serving",
-      "zonusRuUrl": "https://zonus.co/trademark-asphalt-services-llc-serving/ru",
-      "servicesEn": [
-        "Asphalt Driveway Paving & Resurfacing",
-        "Commercial & HOA Parking Lot Work",
-        "Grading, Slope & Base Preparation"
-      ],
-      "servicesRu": [
-        "Асфальтирование и обновление подъездных путей",
-        "Обслуживание коммерческих и жилых парковок",
-        "Планировка уклонов, дренаж и подготовка основания"
-      ],
-      "topReviewAuthor": "Leo Kosovan",
-      "topReviewText": "I couldn’t be happier with the work this asphalt company did on my driveway. From start to finish, they were professional, reliable, and paid great attention to detail. The crew did an excellent job with the preparation,…",
-      "spokenName": "Trademark Asphalt Services"
-    }
-  ],
-  "natalia": [
-    {
-      "num": 1,
-      "slug": "h-wells-paving-and-sealcoating",
-      "company": "H Wells Paving & Sealcoating",
-      "owner": "",
-      "phone": "+1 (302) 857-9243",
-      "phoneE164": "+13028579243",
-      "city": "Newark",
-      "state": "DE",
-      "address": "Newark, DE",
-      "rating": 4.6,
-      "reviewCount": 34,
-      "mapsUrl": "https://www.google.com/maps/place/H+Wells+Paving+%26+Sealcoating/data=!4m7!3m6!1s0x89c706b9dfe06177:0x7d9f03c186c685ec!8m2!3d39.6709904!4d-75.5693284!16s%2Fg%2F11b66j298z!19sChIJd2Hg37kGx4kR7IXGhsEDn30?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "https://www.hwellspavingandsealcoating.com/",
-      "websiteStatus": "broken",
-      "websiteIssueEn": "Current website link fails to open",
-      "websiteIssueRu": "Текущий сайт не открывается",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/h-wells-paving-and-sealcoating",
-      "zonusRuUrl": "https://zonus.co/h-wells-paving-and-sealcoating/ru",
-      "servicesEn": [
-        "Asphalt Sealcoating",
-        "Asphalt Driveway Paving & Resurfacing",
-        "Hot Crack Cleaning & Sealing",
-        "Commercial & HOA Parking Lot Work"
-      ],
-      "servicesRu": [
-        "Силкоатинг (защитная герметизация асфальта)",
-        "Асфальтирование и обновление подъездных путей",
-        "Очистка и герметизация трещин",
-        "Обслуживание коммерческих и жилых парковок"
-      ],
-      "topReviewAuthor": "Peggy Bundek",
-      "topReviewText": "We just had our driveway done and am extremely satisfied with the price and the quality of work done. The workers are very professional and courteous. They also clean up afterwards and make sure we are extremely satisfie…",
-      "spokenName": "H Wells Paving"
-    },
+  "ruslan": [
     {
       "num": 2,
       "slug": "jnj-asphalt-paving",
@@ -3346,7 +1944,49 @@
       ],
       "topReviewAuthor": "0712751",
       "topReviewText": "Jeff and his team JNJ Asphalt Paving, Lewisville, PA just finished our driveway and did a beautiful job. He was very knowledgeable, started the job the next day and we were pleased with the work. We needed a repaving and…",
-      "spokenName": "JNJ Asphalt Paving"
+      "spokenName": "JNJ Asphalt Paving",
+      "manager": "ruslan",
+      "index": 1
+    },
+    {
+      "num": 1,
+      "slug": "h-wells-paving-and-sealcoating",
+      "company": "H Wells Paving & Sealcoating",
+      "owner": "",
+      "phone": "+1 (302) 857-9243",
+      "phoneE164": "+13028579243",
+      "city": "Newark",
+      "state": "DE",
+      "address": "Newark, DE",
+      "rating": 4.6,
+      "reviewCount": 34,
+      "mapsUrl": "https://www.google.com/maps/place/H+Wells+Paving+%26+Sealcoating/data=!4m7!3m6!1s0x89c706b9dfe06177:0x7d9f03c186c685ec!8m2!3d39.6709904!4d-75.5693284!16s%2Fg%2F11b66j298z!19sChIJd2Hg37kGx4kR7IXGhsEDn30?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
+      "website": "https://www.hwellspavingandsealcoating.com/",
+      "websiteStatus": "broken",
+      "websiteIssueEn": "Current website link fails to open",
+      "websiteIssueRu": "Текущий сайт не открывается",
+      "timezone": "ET",
+      "tzIana": "America/New_York",
+      "tzOffset": "UTC-5",
+      "zonusUrl": "https://zonus.co/h-wells-paving-and-sealcoating",
+      "zonusRuUrl": "https://zonus.co/h-wells-paving-and-sealcoating/ru",
+      "servicesEn": [
+        "Asphalt Sealcoating",
+        "Asphalt Driveway Paving & Resurfacing",
+        "Hot Crack Cleaning & Sealing",
+        "Commercial & HOA Parking Lot Work"
+      ],
+      "servicesRu": [
+        "Силкоатинг (защитная герметизация асфальта)",
+        "Асфальтирование и обновление подъездных путей",
+        "Очистка и герметизация трещин",
+        "Обслуживание коммерческих и жилых парковок"
+      ],
+      "topReviewAuthor": "Peggy Bundek",
+      "topReviewText": "We just had our driveway done and am extremely satisfied with the price and the quality of work done. The workers are very professional and courteous. They also clean up afterwards and make sure we are extremely satisfie…",
+      "spokenName": "H Wells Paving",
+      "manager": "ruslan",
+      "index": 2
     },
     {
       "num": 3,
@@ -3378,7 +2018,9 @@
       ],
       "topReviewAuthor": "Melinda Nielson",
       "topReviewText": "I can’t say enough good things about Austin and Prime Paver Sealing. Austin worked with us on the scheduled date as we were in and out of town and in between guests, which was so appreciated. Our driveway, walkway and la…",
-      "spokenName": "Prime Paver Sealing"
+      "spokenName": "Prime Paver Sealing",
+      "manager": "ruslan",
+      "index": 3
     },
     {
       "num": 4,
@@ -3414,7 +2056,9 @@
       ],
       "topReviewAuthor": "Kristopher Chavez",
       "topReviewText": "I’m very satisfied with the work PKS Paving & Concrete Construction completed for us on our commercial project in Covington. We hired them for a partial asphalt parking lot installation/asphalt repair, and this was not a…",
-      "spokenName": "PKS Paving"
+      "spokenName": "PKS Paving",
+      "manager": "ruslan",
+      "index": 4
     },
     {
       "num": 5,
@@ -3450,7 +2094,9 @@
       ],
       "topReviewAuthor": "Megan Karl",
       "topReviewText": "My driveway looks great. I'm very happy they were in my neighborhood",
-      "spokenName": "Nick's sealcoating"
+      "spokenName": "Nick's sealcoating",
+      "manager": "ruslan",
+      "index": 5
     },
     {
       "num": 6,
@@ -3488,43 +2134,9 @@
       ],
       "topReviewAuthor": "Sonya Van Buskirk",
       "topReviewText": "Brian and his crew just finished sealing my driveway and repairing the cracks. They were here in 2022 and did a great job that time as well. Brian was excellent at communicating with me over the phone and through text me…",
-      "spokenName": "Whitehouse seal coating"
-    },
-    {
-      "num": 7,
-      "slug": "new-look-paving-sealcoating-and-landscaping",
-      "company": "New Look Paving, Sealcoating & Landscaping",
-      "owner": "Bob",
-      "phone": "+1 (774) 239-7693",
-      "phoneE164": "+17742397693",
-      "city": "Worcester",
-      "state": "MA",
-      "address": "1 Kelley Sq, Worcester, MA 01610, United States",
-      "rating": 4.9,
-      "reviewCount": 128,
-      "mapsUrl": "https://www.google.com/maps/place/New+Look+Paving,+Sealcoating+%26+Landscaping/data=!4m7!3m6!1s0x89e40755b91fda79:0x1135d1b08b166cac!8m2!3d42.2548169!4d-71.7972178!16s%2Fg%2F11txzxkk7_!19sChIJedofuVUH5IkRrGwWi7DRNRE?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "http://pavingnewlook.wixsite.com/new-look-paving",
-      "websiteStatus": "aggregator",
-      "websiteIssueEn": "Listed on directory instead of own site",
-      "websiteIssueRu": "Только каталог вместо своего сайта",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/new-look-paving-sealcoating-and-landscaping",
-      "zonusRuUrl": "https://zonus.co/new-look-paving-sealcoating-and-landscaping/ru",
-      "servicesEn": [
-        "Asphalt Sealcoating",
-        "Asphalt Driveway Paving & Resurfacing",
-        "Commercial & HOA Parking Lot Work"
-      ],
-      "servicesRu": [
-        "Силкоатинг (защитная герметизация асфальта)",
-        "Асфальтирование и обновление подъездных путей",
-        "Обслуживание коммерческих и жилых парковок"
-      ],
-      "topReviewAuthor": "Andrea Bonoldi",
-      "topReviewText": "We just had our old driveway repaved by New Look. We worked with Bob and his sons and found them to be a nice experienced family business. A fair price and all went smoothly as scheduled. We were given a 4 year Warranty,…",
-      "spokenName": "New Look Paving"
+      "spokenName": "Whitehouse seal coating",
+      "manager": "ruslan",
+      "index": 6
     },
     {
       "num": 8,
@@ -3562,7 +2174,9 @@
       ],
       "topReviewAuthor": "Steven ciano",
       "topReviewText": "Al and his crew excavated my pre existing driveway and laid down a new one for me. The entire process was pretty easy, Al came over and quoted me the best price “I got 3 quotes” and walked me through the process. A few w…",
-      "spokenName": "US Asphalt"
+      "spokenName": "US Asphalt",
+      "manager": "ruslan",
+      "index": 7
     },
     {
       "num": 9,
@@ -3598,7 +2212,47 @@
       ],
       "topReviewAuthor": "Jason Haskell",
       "topReviewText": "We were seeking to repair our neighborhood's potholed private alleyway. As a result, we had about fifty interested neighbors with fifty different questions, and Al from US Asphalt answered them all. He took the time, wal…",
-      "spokenName": "US Asphalt"
+      "spokenName": "US Asphalt",
+      "manager": "ruslan",
+      "index": 8
+    },
+    {
+      "num": 7,
+      "slug": "new-look-paving-sealcoating-and-landscaping",
+      "company": "New Look Paving, Sealcoating & Landscaping",
+      "owner": "Bob",
+      "phone": "+1 (774) 239-7693",
+      "phoneE164": "+17742397693",
+      "city": "Worcester",
+      "state": "MA",
+      "address": "1 Kelley Sq, Worcester, MA 01610, United States",
+      "rating": 4.9,
+      "reviewCount": 128,
+      "mapsUrl": "https://www.google.com/maps/place/New+Look+Paving,+Sealcoating+%26+Landscaping/data=!4m7!3m6!1s0x89e40755b91fda79:0x1135d1b08b166cac!8m2!3d42.2548169!4d-71.7972178!16s%2Fg%2F11txzxkk7_!19sChIJedofuVUH5IkRrGwWi7DRNRE?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
+      "website": "http://pavingnewlook.wixsite.com/new-look-paving",
+      "websiteStatus": "aggregator",
+      "websiteIssueEn": "Listed on directory instead of own site",
+      "websiteIssueRu": "Только каталог вместо своего сайта",
+      "timezone": "ET",
+      "tzIana": "America/New_York",
+      "tzOffset": "UTC-5",
+      "zonusUrl": "https://zonus.co/new-look-paving-sealcoating-and-landscaping",
+      "zonusRuUrl": "https://zonus.co/new-look-paving-sealcoating-and-landscaping/ru",
+      "servicesEn": [
+        "Asphalt Sealcoating",
+        "Asphalt Driveway Paving & Resurfacing",
+        "Commercial & HOA Parking Lot Work"
+      ],
+      "servicesRu": [
+        "Силкоатинг (защитная герметизация асфальта)",
+        "Асфальтирование и обновление подъездных путей",
+        "Обслуживание коммерческих и жилых парковок"
+      ],
+      "topReviewAuthor": "Andrea Bonoldi",
+      "topReviewText": "We just had our old driveway repaved by New Look. We worked with Bob and his sons and found them to be a nice experienced family business. A fair price and all went smoothly as scheduled. We were given a 4 year Warranty,…",
+      "spokenName": "New Look Paving",
+      "manager": "ruslan",
+      "index": 9
     },
     {
       "num": 10,
@@ -3634,7 +2288,9 @@
       ],
       "topReviewAuthor": "Geoff Gessner",
       "topReviewText": "George and his team were in the neighborhood working around the corner. As these things often happen with quality vendors word gets around and next thing you know they are working a few more houses in the neighborhood. G…",
-      "spokenName": "George Branton Paving"
+      "spokenName": "George Branton Paving",
+      "manager": "ruslan",
+      "index": 10
     },
     {
       "num": 11,
@@ -3668,7 +2324,9 @@
       ],
       "topReviewAuthor": "Drew E",
       "topReviewText": "Got Paving did a fantastic job for us. Aaron and his son, Alex, were great to work with. They came out and gave us a quote the day of, scheduled for installation a short time later and knocked it out in a day. Aaron had …",
-      "spokenName": "Got Paving"
+      "spokenName": "Got Paving",
+      "manager": "ruslan",
+      "index": 11
     },
     {
       "num": 12,
@@ -3700,7 +2358,9 @@
       ],
       "topReviewAuthor": "Sabra",
       "topReviewText": "J Stanley Asphalt did a fantastic job on our driveway culvert! Mike and the crew are professional, hardworking, and paid great attention to detail. Everything turned out beautifully! We couldn't be happier with the resul…",
-      "spokenName": "J Stanley Asphalt"
+      "spokenName": "J Stanley Asphalt",
+      "manager": "ruslan",
+      "index": 12
     },
     {
       "num": 13,
@@ -3738,7 +2398,9 @@
       ],
       "topReviewAuthor": "Robert Brissie",
       "topReviewText": "After checking several companies, we finally [correctly] had Andrew come out to take a look at our space. We went from knowing we wanted a basic driveway to getting a beautiful 2 car pad, plus concrete apron, plus decora…",
-      "spokenName": "Pristine Pavement"
+      "spokenName": "Pristine Pavement",
+      "manager": "ruslan",
+      "index": 13
     },
     {
       "num": 14,
@@ -3776,7 +2438,9 @@
       ],
       "topReviewAuthor": "Brian Hoisington",
       "topReviewText": "Andrew and his crew did an amazing job seal coating my driveway. Very good attention to detail, on time, great communication, friendly and cordial yet professional. A very reasonable price with quality materials. So nice…",
-      "spokenName": "Lower Peninsula Sealcoating"
+      "spokenName": "Lower Peninsula Sealcoating",
+      "manager": "ruslan",
+      "index": 14
     },
     {
       "num": 15,
@@ -3814,7 +2478,43 @@
       ],
       "topReviewAuthor": "David Dockham",
       "topReviewText": "Parker's Asphalt did an awesome job on my business parking lot! They were amazingly quick to get the job done after the quote was presented and accepted. Pricing was in the middle of the range and very professional perso…",
-      "spokenName": "Parker’s Asphalt"
+      "spokenName": "Parker’s Asphalt",
+      "manager": "ruslan",
+      "index": 15
+    },
+    {
+      "num": 17,
+      "slug": "harrison-s-paving-llc",
+      "company": "Harrison's Paving LLC",
+      "owner": "",
+      "phone": "+1 (603) 512-8601",
+      "phoneE164": "+16035128601",
+      "city": "Concord",
+      "state": "NH",
+      "address": "Concord, NH",
+      "rating": 4.9,
+      "reviewCount": 71,
+      "mapsUrl": "https://www.google.com/maps/place/Harrison%27s+Paving+LLC/data=!4m7!3m6!1s0x89e21312d4c4d1f1:0xa18ea980713964f4!8m2!3d43.3102545!4d-71.6630785!16s%2Fg%2F11f400s661!19sChIJ8dHE1BIT4okR9GQ5cYCpjqE?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
+      "website": "",
+      "websiteStatus": "no_website",
+      "websiteIssueEn": "No website listed on Google Maps",
+      "websiteIssueRu": "Нет сайта в Google Maps",
+      "timezone": "ET",
+      "tzIana": "America/New_York",
+      "tzOffset": "UTC-5",
+      "zonusUrl": "https://zonus.co/harrison-s-paving-llc",
+      "zonusRuUrl": "https://zonus.co/harrison-s-paving-llc/ru",
+      "servicesEn": [
+        "Asphalt Driveway Paving & Resurfacing"
+      ],
+      "servicesRu": [
+        "Асфальтирование и обновление подъездных путей"
+      ],
+      "topReviewAuthor": "Btrain",
+      "topReviewText": "Good afternoon.\nToday a great team from Harrison's Paving arrived to replace and extend my driveway. Like initially, Rick was on point when he contact me the 1st time and quoted me a descent price for the project. They a…",
+      "spokenName": "Harrison's Paving",
+      "manager": "ruslan",
+      "index": 16
     },
     {
       "num": 16,
@@ -3852,39 +2552,9 @@
       ],
       "topReviewAuthor": "Joe Cortese",
       "topReviewText": "We've had numerous asphalt companies work for us over time. Affordable Asphalt is by far the finest company I have ever dealt with. Outstanding professionalism, highly skilled bent over backwards to far exceed our expect…",
-      "spokenName": "Affordable Asphalt"
-    },
-    {
-      "num": 17,
-      "slug": "harrison-s-paving-llc",
-      "company": "Harrison's Paving LLC",
-      "owner": "",
-      "phone": "+1 (603) 512-8601",
-      "phoneE164": "+16035128601",
-      "city": "Concord",
-      "state": "NH",
-      "address": "Concord, NH",
-      "rating": 4.9,
-      "reviewCount": 71,
-      "mapsUrl": "https://www.google.com/maps/place/Harrison%27s+Paving+LLC/data=!4m7!3m6!1s0x89e21312d4c4d1f1:0xa18ea980713964f4!8m2!3d43.3102545!4d-71.6630785!16s%2Fg%2F11f400s661!19sChIJ8dHE1BIT4okR9GQ5cYCpjqE?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "",
-      "websiteStatus": "no_website",
-      "websiteIssueEn": "No website listed on Google Maps",
-      "websiteIssueRu": "Нет сайта в Google Maps",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/harrison-s-paving-llc",
-      "zonusRuUrl": "https://zonus.co/harrison-s-paving-llc/ru",
-      "servicesEn": [
-        "Asphalt Driveway Paving & Resurfacing"
-      ],
-      "servicesRu": [
-        "Асфальтирование и обновление подъездных путей"
-      ],
-      "topReviewAuthor": "Btrain",
-      "topReviewText": "Good afternoon.\nToday a great team from Harrison's Paving arrived to replace and extend my driveway. Like initially, Rick was on point when he contact me the 1st time and quoted me a descent price for the project. They a…",
-      "spokenName": "Harrison's Paving"
+      "spokenName": "Affordable Asphalt",
+      "manager": "ruslan",
+      "index": 17
     },
     {
       "num": 18,
@@ -3920,7 +2590,9 @@
       ],
       "topReviewAuthor": "Galina Cisneros",
       "topReviewText": "Highly recommend Ray for any paving needs! I used him for the city's 50/50 sidewalk program, and he made the entire process incredibly seamless. Out of three contractors I reached out to, Ray was the only one who followe…",
-      "spokenName": "Rey's Paving"
+      "spokenName": "Rey's Paving",
+      "manager": "ruslan",
+      "index": 18
     },
     {
       "num": 19,
@@ -3952,7 +2624,9 @@
       ],
       "topReviewAuthor": "ryan derer",
       "topReviewText": "These guys were awesome. Gave me a great quote the same day I called them. When I decided on them for the job they were out within a couple days! Finish quickly even with some crappy weather that strolled through. Would …",
-      "spokenName": "Asphalt Specialist"
+      "spokenName": "Asphalt Specialist",
+      "manager": "ruslan",
+      "index": 19
     },
     {
       "num": 20,
@@ -3984,7 +2658,9 @@
       ],
       "topReviewAuthor": "Kenneth Giovanelli",
       "topReviewText": "Exit 7 seal coating was recommended for power washing my house and concrete patio and driveway and brick sidewalk, I called Tom and he came out the next day, I explained what I was looking for, he said no problem we can …",
-      "spokenName": "Exit 7 Sealcoating"
+      "spokenName": "Exit 7 Sealcoating",
+      "manager": "ruslan",
+      "index": 20
     },
     {
       "num": 21,
@@ -4020,45 +2696,9 @@
       ],
       "topReviewAuthor": "Michael Valdez",
       "topReviewText": "Strictly Sealcoating sealed my drive way and I am extremely satisfied with their completed job. My drive way is glistening it looks perfect especially when the sun is glaring on it. Rachael was easy to speak with and the…",
-      "spokenName": "Strictly Sealcoating"
-    },
-    {
-      "num": 22,
-      "slug": "all-pro-paving-and-masonry",
-      "company": "All Pro Paving and Masonry",
-      "owner": "John",
-      "phone": "+1 (631) 833-0384",
-      "phoneE164": "+16318330384",
-      "city": "Long Island",
-      "state": "NY",
-      "address": "Long Island, NY",
-      "rating": 4.9,
-      "reviewCount": 69,
-      "mapsUrl": "https://www.google.com/maps/place/All+Pro+Paving+and+Masonry/data=!4m7!3m6!1s0x6d47d17492e2cf97:0xbd3adbf5cc9b6884!8m2!3d40.8521095!4d-72.9490754!16s%2Fg%2F11tfcyglr4!19sChIJl8_iknTRR20RhGibzPXbOr0?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "https://allpropavinglongisland.com/",
-      "websiteStatus": "broken",
-      "websiteIssueEn": "Current website link fails to open",
-      "websiteIssueRu": "Текущий сайт не открывается",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/all-pro-paving-and-masonry",
-      "zonusRuUrl": "https://zonus.co/all-pro-paving-and-masonry/ru",
-      "servicesEn": [
-        "Asphalt Driveway Paving & Resurfacing",
-        "Hot Crack Cleaning & Sealing",
-        "Commercial & HOA Parking Lot Work",
-        "Asphalt Patching & Pothole Repair"
-      ],
-      "servicesRu": [
-        "Асфальтирование и обновление подъездных путей",
-        "Очистка и герметизация трещин",
-        "Обслуживание коммерческих и жилых парковок",
-        "Ямочный ремонт и восстановление участков"
-      ],
-      "topReviewAuthor": "Joseph Barile",
-      "topReviewText": "I have very good understanding of what is involved with masonry work having a brother-in-law who was a masonry business owner. I hired All Pro Masonry based on John's confidence and years of experience in the business. I…",
-      "spokenName": "All Pro Paving"
+      "spokenName": "Strictly Sealcoating",
+      "manager": "ruslan",
+      "index": 21
     },
     {
       "num": 23,
@@ -4096,7 +2736,49 @@
       ],
       "topReviewAuthor": "Uh-huh",
       "topReviewText": "Called a couple of days ahead to confirm as I requested. Came this morning ontime. Did a good job cleaning the driveway and patching a few holes. Picture is from a couple hours after sealcoating was done. I would hire th…",
-      "spokenName": "Asphalt and Sealcoating"
+      "spokenName": "Asphalt and Sealcoating",
+      "manager": "ruslan",
+      "index": 22
+    },
+    {
+      "num": 22,
+      "slug": "all-pro-paving-and-masonry",
+      "company": "All Pro Paving and Masonry",
+      "owner": "John",
+      "phone": "+1 (631) 833-0384",
+      "phoneE164": "+16318330384",
+      "city": "Long Island",
+      "state": "NY",
+      "address": "Long Island, NY",
+      "rating": 4.9,
+      "reviewCount": 69,
+      "mapsUrl": "https://www.google.com/maps/place/All+Pro+Paving+and+Masonry/data=!4m7!3m6!1s0x6d47d17492e2cf97:0xbd3adbf5cc9b6884!8m2!3d40.8521095!4d-72.9490754!16s%2Fg%2F11tfcyglr4!19sChIJl8_iknTRR20RhGibzPXbOr0?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
+      "website": "https://allpropavinglongisland.com/",
+      "websiteStatus": "broken",
+      "websiteIssueEn": "Current website link fails to open",
+      "websiteIssueRu": "Текущий сайт не открывается",
+      "timezone": "ET",
+      "tzIana": "America/New_York",
+      "tzOffset": "UTC-5",
+      "zonusUrl": "https://zonus.co/all-pro-paving-and-masonry",
+      "zonusRuUrl": "https://zonus.co/all-pro-paving-and-masonry/ru",
+      "servicesEn": [
+        "Asphalt Driveway Paving & Resurfacing",
+        "Hot Crack Cleaning & Sealing",
+        "Commercial & HOA Parking Lot Work",
+        "Asphalt Patching & Pothole Repair"
+      ],
+      "servicesRu": [
+        "Асфальтирование и обновление подъездных путей",
+        "Очистка и герметизация трещин",
+        "Обслуживание коммерческих и жилых парковок",
+        "Ямочный ремонт и восстановление участков"
+      ],
+      "topReviewAuthor": "Joseph Barile",
+      "topReviewText": "I have very good understanding of what is involved with masonry work having a brother-in-law who was a masonry business owner. I hired All Pro Masonry based on John's confidence and years of experience in the business. I…",
+      "spokenName": "All Pro Paving",
+      "manager": "ruslan",
+      "index": 23
     },
     {
       "num": 24,
@@ -4130,7 +2812,9 @@
       ],
       "topReviewAuthor": "Tisha Lee",
       "topReviewText": "Will Asphalt Seal did an awesome job! They were professional, diligent, and paid attention to the details. The price was very reasonable, and you can tell they take pride in their work. I honestly couldn’t believe how mu…",
-      "spokenName": "Will's Asphalt Seal"
+      "spokenName": "Will's Asphalt Seal",
+      "manager": "ruslan",
+      "index": 24
     },
     {
       "num": 25,
@@ -4168,77 +2852,9 @@
       ],
       "topReviewAuthor": "Dr. Eric Floyd",
       "topReviewText": "Bruce came to my home and provided a very fair assessment of needs. He provided a great proposal which was cost effective compared to other companies in the area.\n5 Star provided seal coating on my driveway. They were so…",
-      "spokenName": "5 Star Sealcoating PA"
-    },
-    {
-      "num": 26,
-      "slug": "black-rock-and-sons-paving",
-      "company": "Black Rock And Sons Paving",
-      "owner": "Rick",
-      "phone": "+1 (570) 253-1234",
-      "phoneE164": "+15702531234",
-      "city": "Scranton",
-      "state": "PA",
-      "address": "Scranton, PA",
-      "rating": 5.0,
-      "reviewCount": 139,
-      "mapsUrl": "https://www.google.com/maps/place/Black+Rock+And+Sons+Paving/data=!4m7!3m6!1s0x89c4b3b2f669440d:0x73873f68917034ac!8m2!3d41.575254!4d-75.252829!16s%2Fg%2F11h5vfx1fy!19sChIJDURp9rKzxIkRrDRwkWg_h3M?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "http://blackrockandsonpaving.com/",
-      "websiteStatus": "broken",
-      "websiteIssueEn": "Current website link fails to open",
-      "websiteIssueRu": "Текущий сайт не открывается",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/black-rock-and-sons-paving",
-      "zonusRuUrl": "https://zonus.co/black-rock-and-sons-paving/ru",
-      "servicesEn": [
-        "Asphalt Driveway Paving & Resurfacing",
-        "Grading, Slope & Base Preparation"
-      ],
-      "servicesRu": [
-        "Асфальтирование и обновление подъездных путей",
-        "Планировка уклонов, дренаж и подготовка основания"
-      ],
-      "topReviewAuthor": "June Winnicki",
-      "topReviewText": "My Mother in Law JUST had her driveway done!\nAMAZING WORK!!! She is beyond thrilled & happy. Wonderful to work with, extremely professional. She had over 10 quotes from other companies. For the work that had to be done t…",
-      "spokenName": "Black Rock And Sons Paving"
-    },
-    {
-      "num": 27,
-      "slug": "fast-seal-sealcoating",
-      "company": "Fast Seal Sealcoating",
-      "owner": "Paul",
-      "phone": "+1 (607) 759-9201",
-      "phoneE164": "+16077599201",
-      "city": "Scranton",
-      "state": "PA",
-      "address": "106 E Valley St, Endicott, NY 13760, United States",
-      "rating": 4.9,
-      "reviewCount": 61,
-      "mapsUrl": "https://www.google.com/maps/place/Fast+Seal+Sealcoating/data=!4m7!3m6!1s0x89daee4e5e9ce73f:0x49c7d104cf1ef525!8m2!3d42.0917799!4d-76.0644445!16s%2Fg%2F11fyx8sdpv!19sChIJP-ecXk7u2okRJfUezwTRx0k?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "https://www.facebook.com/fastsealsealcoating",
-      "websiteStatus": "facebook",
-      "websiteIssueEn": "Uses Facebook page instead of website",
-      "websiteIssueRu": "Только Facebook вместо сайта",
-      "timezone": "ET",
-      "tzIana": "America/New_York",
-      "tzOffset": "UTC-5",
-      "zonusUrl": "https://zonus.co/fast-seal-sealcoating",
-      "zonusRuUrl": "https://zonus.co/fast-seal-sealcoating/ru",
-      "servicesEn": [
-        "Asphalt Sealcoating",
-        "Hot Crack Cleaning & Sealing",
-        "Commercial & HOA Parking Lot Work"
-      ],
-      "servicesRu": [
-        "Силкоатинг (защитная герметизация асфальта)",
-        "Очистка и герметизация трещин",
-        "Обслуживание коммерческих и жилых парковок"
-      ],
-      "topReviewAuthor": "Tiffany Peden",
-      "topReviewText": "I called on a Sunday, expecting to leave a voicemail and get called back in a few days. Instead, Paul called me back - on a SUNDAY! - and came over later that day to check out my driveway, give me a reasonable estimate, …",
-      "spokenName": "Fast Seal Sealcoating"
+      "spokenName": "5 Star Sealcoating PA",
+      "manager": "ruslan",
+      "index": 25
     },
     {
       "num": 28,
@@ -4276,7 +2892,83 @@
       ],
       "topReviewAuthor": "Rodger Perry",
       "topReviewText": "We wanted to repave our 25-year-old driveway. Instead of just asphalt, I wanted some stonework to add a little panache. After calling a few other paving companies - who either didn't do stonework AND asphalt projects - o…",
-      "spokenName": "Kellys Paving"
+      "spokenName": "Kellys Paving",
+      "manager": "ruslan",
+      "index": 26
+    },
+    {
+      "num": 26,
+      "slug": "black-rock-and-sons-paving",
+      "company": "Black Rock And Sons Paving",
+      "owner": "Rick",
+      "phone": "+1 (570) 253-1234",
+      "phoneE164": "+15702531234",
+      "city": "Scranton",
+      "state": "PA",
+      "address": "Scranton, PA",
+      "rating": 5.0,
+      "reviewCount": 139,
+      "mapsUrl": "https://www.google.com/maps/place/Black+Rock+And+Sons+Paving/data=!4m7!3m6!1s0x89c4b3b2f669440d:0x73873f68917034ac!8m2!3d41.575254!4d-75.252829!16s%2Fg%2F11h5vfx1fy!19sChIJDURp9rKzxIkRrDRwkWg_h3M?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
+      "website": "http://blackrockandsonpaving.com/",
+      "websiteStatus": "broken",
+      "websiteIssueEn": "Current website link fails to open",
+      "websiteIssueRu": "Текущий сайт не открывается",
+      "timezone": "ET",
+      "tzIana": "America/New_York",
+      "tzOffset": "UTC-5",
+      "zonusUrl": "https://zonus.co/black-rock-and-sons-paving",
+      "zonusRuUrl": "https://zonus.co/black-rock-and-sons-paving/ru",
+      "servicesEn": [
+        "Asphalt Driveway Paving & Resurfacing",
+        "Grading, Slope & Base Preparation"
+      ],
+      "servicesRu": [
+        "Асфальтирование и обновление подъездных путей",
+        "Планировка уклонов, дренаж и подготовка основания"
+      ],
+      "topReviewAuthor": "June Winnicki",
+      "topReviewText": "My Mother in Law JUST had her driveway done!\nAMAZING WORK!!! She is beyond thrilled & happy. Wonderful to work with, extremely professional. She had over 10 quotes from other companies. For the work that had to be done t…",
+      "spokenName": "Black Rock And Sons Paving",
+      "manager": "ruslan",
+      "index": 27
+    },
+    {
+      "num": 27,
+      "slug": "fast-seal-sealcoating",
+      "company": "Fast Seal Sealcoating",
+      "owner": "Paul",
+      "phone": "+1 (607) 759-9201",
+      "phoneE164": "+16077599201",
+      "city": "Scranton",
+      "state": "PA",
+      "address": "106 E Valley St, Endicott, NY 13760, United States",
+      "rating": 4.9,
+      "reviewCount": 61,
+      "mapsUrl": "https://www.google.com/maps/place/Fast+Seal+Sealcoating/data=!4m7!3m6!1s0x89daee4e5e9ce73f:0x49c7d104cf1ef525!8m2!3d42.0917799!4d-76.0644445!16s%2Fg%2F11fyx8sdpv!19sChIJP-ecXk7u2okRJfUezwTRx0k?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
+      "website": "https://www.facebook.com/fastsealsealcoating",
+      "websiteStatus": "facebook",
+      "websiteIssueEn": "Uses Facebook page instead of website",
+      "websiteIssueRu": "Только Facebook вместо сайта",
+      "timezone": "ET",
+      "tzIana": "America/New_York",
+      "tzOffset": "UTC-5",
+      "zonusUrl": "https://zonus.co/fast-seal-sealcoating",
+      "zonusRuUrl": "https://zonus.co/fast-seal-sealcoating/ru",
+      "servicesEn": [
+        "Asphalt Sealcoating",
+        "Hot Crack Cleaning & Sealing",
+        "Commercial & HOA Parking Lot Work"
+      ],
+      "servicesRu": [
+        "Силкоатинг (защитная герметизация асфальта)",
+        "Очистка и герметизация трещин",
+        "Обслуживание коммерческих и жилых парковок"
+      ],
+      "topReviewAuthor": "Tiffany Peden",
+      "topReviewText": "I called on a Sunday, expecting to leave a voicemail and get called back in a few days. Instead, Paul called me back - on a SUNDAY! - and came over later that day to check out my driveway, give me a reasonable estimate, …",
+      "spokenName": "Fast Seal Sealcoating",
+      "manager": "ruslan",
+      "index": 28
     },
     {
       "num": 29,
@@ -4312,7 +3004,9 @@
       ],
       "topReviewAuthor": "Frank Edwards",
       "topReviewText": "First off let me state how wonderful my blacktop drive-way looks! I’m extremely pleased not only was the quality of their work amazing but also the customer service was great the owner explained the options and once I ma…",
-      "spokenName": "Mountain Top Asphalt Paving"
+      "spokenName": "Mountain Top Asphalt Paving",
+      "manager": "ruslan",
+      "index": 29
     },
     {
       "num": 30,
@@ -4350,7 +3044,9 @@
       ],
       "topReviewAuthor": "Honest Reviewer",
       "topReviewText": "Wow. We had several cracks in our driveway after the harsh winter and after previous work that had been done on the driveway left cut-in areas that needed to be filled. Caprio's Seal Coating did a phenomenal job and Anth…",
-      "spokenName": "Caprio's Seal Coating"
+      "spokenName": "Caprio's Seal Coating",
+      "manager": "ruslan",
+      "index": 30
     },
     {
       "num": 31,
@@ -4388,7 +3084,9 @@
       ],
       "topReviewAuthor": "Jason Dillon",
       "topReviewText": "I highly recommend Quality Paving. They did an excellent job repaving my circular driveway and resolving the water pooling problem by improving the slope and adding underground drainage from the gutter. They were profess…",
-      "spokenName": "Quality Paving"
+      "spokenName": "Quality Paving",
+      "manager": "ruslan",
+      "index": 31
     },
     {
       "num": 32,
@@ -4422,7 +3120,9 @@
       ],
       "topReviewAuthor": "Michelle Clements",
       "topReviewText": "I couldn’t be happier with the seal coating job that was completed on my driveway. From the initial estimate to the final cleanup, the team was professional, knowledgeable, and attentive to detail. Warren took the time t…",
-      "spokenName": "Lewis Sealcoating"
+      "spokenName": "Lewis Sealcoating",
+      "manager": "ruslan",
+      "index": 32
     },
     {
       "num": 33,
@@ -4456,7 +3156,9 @@
       ],
       "topReviewAuthor": "Me",
       "topReviewText": "Joe worked with me last year to get a job done after another company kept giving me run around. Very quick to reply with questions and getting the job done for a great price. After nearly a year passed it's held up great…",
-      "spokenName": "Richard E. Asphalt Paving"
+      "spokenName": "Richard E. Asphalt Paving",
+      "manager": "ruslan",
+      "index": 33
     },
     {
       "num": 34,
@@ -4488,7 +3190,9 @@
       ],
       "topReviewAuthor": "Janie Thomas",
       "topReviewText": "Well they finally came back and fixed the driveway looks very nice\nDon’t know how to get these pictures off\nBut it looks really nice this time\nThank you so much",
-      "spokenName": "T&C Asphalt Paving"
+      "spokenName": "T&C Asphalt Paving",
+      "manager": "ruslan",
+      "index": 34
     },
     {
       "num": 35,
@@ -4522,7 +3226,9 @@
       ],
       "topReviewAuthor": "joe breeden",
       "topReviewText": "I couldn’t be more impressed with the job James and his crew did on my driveway. Every crack was filled and didn’t matter on the size either. No other company has done what he did to my driveway. Great price and customer…",
-      "spokenName": "Flawless Finishing Sealcoating"
+      "spokenName": "Flawless Finishing Sealcoating",
+      "manager": "ruslan",
+      "index": 35
     },
     {
       "num": 36,
@@ -4556,7 +3262,9 @@
       ],
       "topReviewAuthor": "Jackie Shaw",
       "topReviewText": "The receptionist right off the bat was very friendly and got back to me right away on everything that was going on. The crew came and did the work when I was at work and came home to such a nicer driveway. I’m no expert …",
-      "spokenName": "S&J Seal Coating"
+      "spokenName": "S&J Seal Coating",
+      "manager": "ruslan",
+      "index": 36
     },
     {
       "num": 37,
@@ -4594,7 +3302,9 @@
       ],
       "topReviewAuthor": "Alyssa Burtt",
       "topReviewText": "We have a new driveway!!! We recently moved to the area and immediately knew the driveway needed help… honestly, it was a nightmare. The driveway was made up of sand, lose dirt, and pea gravel. During the MN winters, we …",
-      "spokenName": "RyGuy Asphalt"
+      "spokenName": "RyGuy Asphalt",
+      "manager": "ruslan",
+      "index": 37
     },
     {
       "num": 38,
@@ -4626,7 +3336,9 @@
       ],
       "topReviewAuthor": "Debra Podlasek",
       "topReviewText": "Sam was great to work with. Always answered my questions with a quick response. Price was lower than 4 previous places I contacted. Received Compliments from neighbors! I’m very satisfied and they completed the new drive…",
-      "spokenName": "Twin Cities Paving"
+      "spokenName": "Twin Cities Paving",
+      "manager": "ruslan",
+      "index": 38
     },
     {
       "num": 39,
@@ -4664,7 +3376,9 @@
       ],
       "topReviewAuthor": "Jerome Bloom",
       "topReviewText": "Update: Got in contact with Rickey and he came out to see the current condition of the driveway. He offered to fill all spots with rubber and informed me it needed to be sealed after as well. He was very polite and profe…",
-      "spokenName": "Rickey's Asphalt"
+      "spokenName": "Rickey's Asphalt",
+      "manager": "ruslan",
+      "index": 39
     },
     {
       "num": 40,
@@ -4696,7 +3410,9 @@
       ],
       "topReviewAuthor": "Tim Smith",
       "topReviewText": "100% Great Company. Honest, punctual, great communication, EXCEPTIONAL work and a Reasonable Price. Highly Recommended!!!!",
-      "spokenName": "Oklahoma Asphalt"
+      "spokenName": "Oklahoma Asphalt",
+      "manager": "ruslan",
+      "index": 40
     },
     {
       "num": 41,
@@ -4734,7 +3450,9 @@
       ],
       "topReviewAuthor": "William Stroud",
       "topReviewText": "I hired this company to asphalt both of my driveways and they done an excellent job the owner Athony, and his project manager Cameron, was very good to work with they were 100% hands on to make sure the job was done righ…",
-      "spokenName": "AG Elite Professional Paving"
+      "spokenName": "AG Elite Professional Paving",
+      "manager": "ruslan",
+      "index": 41
     },
     {
       "num": 42,
@@ -4772,7 +3490,9 @@
       ],
       "topReviewAuthor": "Debra Freeman",
       "topReviewText": "It was a pleasure doing business with Harry Gallagher with Elite Asphalt Company. He was professional and personable. He was able to offer us a wonderful price on the paving of our 1/4 mile driveway. His crew was efficie…",
-      "spokenName": "Elite Asphalt"
+      "spokenName": "Elite Asphalt",
+      "manager": "ruslan",
+      "index": 42
     },
     {
       "num": 43,
@@ -4806,41 +3526,9 @@
       ],
       "topReviewAuthor": "GT International",
       "topReviewText": "RDC Paving recently completed a repaving of my entire property. Ryan and his team completed the job in a day, and it turned out great. The most impressive part about the experience was dealing with Ryan himself. He is ve…",
-      "spokenName": "RDC Paving"
-    },
-    {
-      "num": 44,
-      "slug": "county-asphalt",
-      "company": "County Asphalt",
-      "owner": "",
-      "phone": "+1 (806) 421-4447",
-      "phoneE164": "+18064214447",
-      "city": "Thornton",
-      "state": "CO",
-      "address": "360 Terra Vista St, Brighton, CO 80601, United States",
-      "rating": 5.0,
-      "reviewCount": 18,
-      "mapsUrl": "https://www.google.com/maps/place/County+Asphalt/data=!4m7!3m6!1s0x876c6d901b5c7293:0xa36791ccc9acec6f!8m2!3d39.980658!4d-104.7795992!16s%2Fg%2F11y_l1ywvf!19sChIJk3JcG5BtbIcRb-ysycyRZ6M?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "",
-      "websiteStatus": "no_website",
-      "websiteIssueEn": "No website listed on Google Maps",
-      "websiteIssueRu": "Нет сайта в Google Maps",
-      "timezone": "MT",
-      "tzIana": "America/Denver",
-      "tzOffset": "UTC-7",
-      "zonusUrl": "https://zonus.co/county-asphalt",
-      "zonusRuUrl": "https://zonus.co/county-asphalt/ru",
-      "servicesEn": [
-        "Asphalt Driveway Paving & Resurfacing",
-        "Commercial & HOA Parking Lot Work"
-      ],
-      "servicesRu": [
-        "Асфальтирование и обновление подъездных путей",
-        "Обслуживание коммерческих и жилых парковок"
-      ],
-      "topReviewAuthor": "ROBERT KING",
-      "topReviewText": "Hired them for a full commercial parking lot project. The team stayed organized, kept the site tidy, and delivered a professional-looking surface. Recommend them!",
-      "spokenName": "County Asphalt"
+      "spokenName": "RDC Paving",
+      "manager": "ruslan",
+      "index": 43
     },
     {
       "num": 45,
@@ -4874,7 +3562,45 @@
       ],
       "topReviewAuthor": "Ben Hassinger",
       "topReviewText": "Rocky Mountain Asphalt Service was fantastic from start to finish. The crew arrived exactly on time, worked efficiently, and delivered high-quality results. It’s clear they take pride in their work. The pricing was very …",
-      "spokenName": "Rocky Mountain Asphalt Service"
+      "spokenName": "Rocky Mountain Asphalt Service",
+      "manager": "ruslan",
+      "index": 44
+    },
+    {
+      "num": 44,
+      "slug": "county-asphalt",
+      "company": "County Asphalt",
+      "owner": "",
+      "phone": "+1 (806) 421-4447",
+      "phoneE164": "+18064214447",
+      "city": "Thornton",
+      "state": "CO",
+      "address": "360 Terra Vista St, Brighton, CO 80601, United States",
+      "rating": 5.0,
+      "reviewCount": 18,
+      "mapsUrl": "https://www.google.com/maps/place/County+Asphalt/data=!4m7!3m6!1s0x876c6d901b5c7293:0xa36791ccc9acec6f!8m2!3d39.980658!4d-104.7795992!16s%2Fg%2F11y_l1ywvf!19sChIJk3JcG5BtbIcRb-ysycyRZ6M?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
+      "website": "",
+      "websiteStatus": "no_website",
+      "websiteIssueEn": "No website listed on Google Maps",
+      "websiteIssueRu": "Нет сайта в Google Maps",
+      "timezone": "MT",
+      "tzIana": "America/Denver",
+      "tzOffset": "UTC-7",
+      "zonusUrl": "https://zonus.co/county-asphalt",
+      "zonusRuUrl": "https://zonus.co/county-asphalt/ru",
+      "servicesEn": [
+        "Asphalt Driveway Paving & Resurfacing",
+        "Commercial & HOA Parking Lot Work"
+      ],
+      "servicesRu": [
+        "Асфальтирование и обновление подъездных путей",
+        "Обслуживание коммерческих и жилых парковок"
+      ],
+      "topReviewAuthor": "ROBERT KING",
+      "topReviewText": "Hired them for a full commercial parking lot project. The team stayed organized, kept the site tidy, and delivered a professional-looking surface. Recommend them!",
+      "spokenName": "County Asphalt",
+      "manager": "ruslan",
+      "index": 45
     },
     {
       "num": 46,
@@ -4912,7 +3638,9 @@
       ],
       "topReviewAuthor": "Zach Harris",
       "topReviewText": "Couldn’t recommend them more! Great communication. Showed up on time and ensured the project was done as communicated. Their quote and quality was the strongest I had seen as well. Happy to recommend to anyone.I plan to …",
-      "spokenName": "Jackson Asphalt"
+      "spokenName": "Jackson Asphalt",
+      "manager": "ruslan",
+      "index": 46
     },
     {
       "num": 47,
@@ -4950,7 +3678,9 @@
       ],
       "topReviewAuthor": "Amelia Kane",
       "topReviewText": "I found O'neill Masonry and Asphalt while looking for a paving contractor to redo my backyard in Torrance, and I am very happy with the whole experience. John did a great job helping with the design and layout, listened …",
-      "spokenName": "O'Neill Masonry"
+      "spokenName": "O'Neill Masonry",
+      "manager": "ruslan",
+      "index": 47
     },
     {
       "num": 48,
@@ -4986,45 +3716,9 @@
       ],
       "topReviewAuthor": "Eileen Licitra",
       "topReviewText": "Among the very best contractors we've worked with for our home. Black Diamond provided extensive detail of their seal coating process and what to expect during the proposal process. There were no surprises! Their team an…",
-      "spokenName": "Black Diamond Sealcoating"
-    },
-    {
-      "num": 49,
-      "slug": "accurate-striping",
-      "company": "Accurate Striping",
-      "owner": "",
-      "phone": "+1 (509) 904-6119",
-      "phoneE164": "+15099046119",
-      "city": "Spokane",
-      "state": "WA",
-      "address": "5910 N Freya St, Spokane, WA 99217, United States",
-      "rating": 4.7,
-      "reviewCount": 19,
-      "mapsUrl": "https://www.google.com/maps/place/Accurate+Striping/data=!4m7!3m6!1s0x549e190ed9cf91e9:0xe9879825bf16adf6!8m2!3d47.7114859!4d-117.3569286!16s%2Fg%2F1tkp4pt5!19sChIJ6ZHP2Q4ZnlQR9q0WvyWYh-k?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
-      "website": "",
-      "websiteStatus": "no_website",
-      "websiteIssueEn": "No website listed on Google Maps",
-      "websiteIssueRu": "Нет сайта в Google Maps",
-      "timezone": "PT",
-      "tzIana": "America/Los_Angeles",
-      "tzOffset": "UTC-8",
-      "zonusUrl": "https://zonus.co/accurate-striping",
-      "zonusRuUrl": "https://zonus.co/accurate-striping/ru",
-      "servicesEn": [
-        "Asphalt Sealcoating",
-        "Asphalt Driveway Paving & Resurfacing",
-        "Hot Crack Cleaning & Sealing",
-        "Commercial & HOA Parking Lot Work"
-      ],
-      "servicesRu": [
-        "Силкоатинг (защитная герметизация асфальта)",
-        "Асфальтирование и обновление подъездных путей",
-        "Очистка и герметизация трещин",
-        "Обслуживание коммерческих и жилых парковок"
-      ],
-      "topReviewAuthor": "Crazy Coyote",
-      "topReviewText": "We got these fantastic signs made for our business in Newport Washington..very friendly prompt service definitely will b referring anyone we know to them for any and all signage needs!",
-      "spokenName": "Accurate Striping"
+      "spokenName": "Black Diamond Sealcoating",
+      "manager": "ruslan",
+      "index": 48
     },
     {
       "num": 50,
@@ -5062,7 +3756,49 @@
       ],
       "topReviewAuthor": "Jacqueline Kaye",
       "topReviewText": "Glacier Peak Striping did an outstanding job on our driveway crack fill and seal coating. From start to finish they were professional, courteous, responsive, and incredibly easy to work with. What really stood out was th…",
-      "spokenName": "Glacier Peak Striping"
+      "spokenName": "Glacier Peak Striping",
+      "manager": "ruslan",
+      "index": 49
+    },
+    {
+      "num": 49,
+      "slug": "accurate-striping",
+      "company": "Accurate Striping",
+      "owner": "",
+      "phone": "+1 (509) 904-6119",
+      "phoneE164": "+15099046119",
+      "city": "Spokane",
+      "state": "WA",
+      "address": "5910 N Freya St, Spokane, WA 99217, United States",
+      "rating": 4.7,
+      "reviewCount": 19,
+      "mapsUrl": "https://www.google.com/maps/place/Accurate+Striping/data=!4m7!3m6!1s0x549e190ed9cf91e9:0xe9879825bf16adf6!8m2!3d47.7114859!4d-117.3569286!16s%2Fg%2F1tkp4pt5!19sChIJ6ZHP2Q4ZnlQR9q0WvyWYh-k?authuser=0&hl=en&g_ep=EgoyMDI2MTExMC4wIJJjKgBIAVAD&rclk=1",
+      "website": "",
+      "websiteStatus": "no_website",
+      "websiteIssueEn": "No website listed on Google Maps",
+      "websiteIssueRu": "Нет сайта в Google Maps",
+      "timezone": "PT",
+      "tzIana": "America/Los_Angeles",
+      "tzOffset": "UTC-8",
+      "zonusUrl": "https://zonus.co/accurate-striping",
+      "zonusRuUrl": "https://zonus.co/accurate-striping/ru",
+      "servicesEn": [
+        "Asphalt Sealcoating",
+        "Asphalt Driveway Paving & Resurfacing",
+        "Hot Crack Cleaning & Sealing",
+        "Commercial & HOA Parking Lot Work"
+      ],
+      "servicesRu": [
+        "Силкоатинг (защитная герметизация асфальта)",
+        "Асфальтирование и обновление подъездных путей",
+        "Очистка и герметизация трещин",
+        "Обслуживание коммерческих и жилых парковок"
+      ],
+      "topReviewAuthor": "Crazy Coyote",
+      "topReviewText": "We got these fantastic signs made for our business in Newport Washington..very friendly prompt service definitely will b referring anyone we know to them for any and all signage needs!",
+      "spokenName": "Accurate Striping",
+      "manager": "ruslan",
+      "index": 50
     }
   ]
 }

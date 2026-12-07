@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """
 Generates standalone bilingual (EN/RU) Zadarma Cold-Calling Dialers for:
-  - Daria   (50 leads) -> site_data/dialers/daria.html
-  - Askar   (41 leads) -> site_data/dialers/askar.html
-  - Natalia (50 leads) -> site_data/dialers/natalia.html
+  - Daria   (50 leads, ET->CT->MT->PT) -> site_data/dialers/daria.html
+  - Ruslan  (50 leads, ET->CT->MT->PT) -> site_data/dialers/ruslan.html
   - Index              -> site_data/dialers/index.html
 
 Features:
@@ -40,25 +39,14 @@ MANAGERS = [
         "tzLabelEn": "Moscow Time (MSK)",
     },
     {
-        "id": "askar",
-        "nameEn": "Askar",
-        "nameRu": "Аскар",
+        "id": "ruslan",
+        "nameEn": "Ruslan",
+        "nameRu": "Руслан",
         "icon": "👨‍💼",
-        "tzIana": "auto",
-        "tzFlag": "🇺🇸",
-        "tzLabelRu": "По вашему времени (США)",
-        "tzLabelEn": "Your Local Time (US)",
-        "use12h": True,
-    },
-    {
-        "id": "natalia",
-        "nameEn": "Natalia",
-        "nameRu": "Наталья",
-        "icon": "👩‍💼",
-        "tzIana": "Europe/Moscow",
-        "tzFlag": "🇷🇺",
-        "tzLabelRu": "По Москве (MSK)",
-        "tzLabelEn": "Moscow Time (MSK)",
+        "tzIana": "Asia/Almaty",
+        "tzFlag": "🇰🇿",
+        "tzLabelRu": "По Казахстану (UTC+5)",
+        "tzLabelEn": "Kazakhstan Time (UTC+5)",
     },
 ]
 
@@ -2097,7 +2085,7 @@ def render_dialer_index(data: dict) -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zonus Asphalt Dialers — Дарья, Аскар, Наталья</title>
+  <title>Zonus Asphalt Dialers — Дарья и Руслан</title>
   <style>
     *, *::before, *::after {{ box-sizing: border-box; }}
     body {{ margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; background: #090d16; color: #e2e8f0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }}
@@ -2132,7 +2120,7 @@ def main():
         out_file = OUT_DIR / f"{mgr['id']}.html"
         out_file.write_text(render_dialer_html(mgr, leads), encoding="utf-8")
     (OUT_DIR / "index.html").write_text(render_dialer_index(data), encoding="utf-8")
-    print(f"SUCCESS: Rendered bilingual dialers for Daria, Askar, Natalia in {OUT_DIR}")
+    print(f"SUCCESS: Rendered bilingual dialers for Daria and Ruslan in {OUT_DIR}")
 
 
 if __name__ == "__main__":

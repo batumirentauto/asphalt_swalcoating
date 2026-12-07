@@ -66,14 +66,13 @@ OUTCOME_LABELS = {
 
 MANAGER_LABELS = {
     "daria": "Дарья (кандидат • 50 лидов)",
-    "askar": "Аскар (кандидат • 41 лид)",
-    "natalia": "Наталья (кандидат • 50 лидов)",
+    "ruslan": "Руслан (кандидат • 50 лидов)",
+    "askar": "Аскар (завершил • 41 лид)",
 }
 
 CANDIDATE_ASSIGNED_COUNTS = {
     "daria": 50,
-    "askar": 41,
-    "natalia": 50,
+    "ruslan": 50,
 }
 
 SAFE_SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9\-]{0,80}$")
@@ -820,9 +819,9 @@ async def handle_dialer_manager(request: web.Request) -> web.Response:
     mgr = (request.match_info.get("manager") or "").strip().lower()
     if mgr == "anna":
         raise web.HTTPFound("/daria")
-    if mgr == "ainura":
-        raise web.HTTPFound("/askar")
-    if mgr not in ("daria", "askar", "natalia"):
+    if mgr in ("natalia",):
+        raise web.HTTPFound("/ruslan")
+    if mgr not in ("daria", "ruslan"):
         raise web.HTTPNotFound()
     target = SITE_DIALERS_DIR / f"{mgr}.html"
     if not target.is_file():
@@ -834,9 +833,9 @@ async def handle_contractor_page(request: web.Request) -> web.Response:
     slug = (request.match_info.get("slug") or "").strip().lower()
     if slug == "anna":
         raise web.HTTPFound("/daria")
-    if slug == "ainura":
-        raise web.HTTPFound("/askar")
-    if slug in ("daria", "askar", "natalia"):
+    if slug in ("natalia",):
+        raise web.HTTPFound("/ruslan")
+    if slug in ("daria", "ruslan"):
         target = SITE_DIALERS_DIR / f"{slug}.html"
         if target.is_file():
             return web.FileResponse(target, headers={"Cache-Control": "no-cache"})
