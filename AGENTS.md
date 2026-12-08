@@ -49,6 +49,14 @@
 - **Что собирает дополнительно:** официальную категорию, `Service Area`, полное расписание работы по 7 дням (`is_24_7`, `weekend_hours`), блок соцсетей `Profiles` (Facebook/Instagram/YouTube/Yelp/BBB), вкладку `About` (описание владельца, бейджи `Family-owned` / `Veteran-owned`, `Online estimates`, способы оплаты — с фильтрацией отрицательных `\ue033`), Q&A, посты владельца, **Review Topic Chips** (`mentioned in N reviews`), расширенные отзывы с точным парсингом звёзд (`1..5`, без фейкового `5.0`) и очищенные ответы владельца (`owner_response`).
 - **Выходной слой сигналов (`signals`):** формирует доказательные флаги (`property_protection`, `family_owned`, `veteran_owned`, `owner_voice`, `payment_transparency`, `warranty_licensing`, `emergency_fast`, `photo_online_estimates`, `commercial_hoa`, `insurance_help`) с точными цитатами-подтверждениями — для автоматического включения/выключения динамических блоков на сайтах без выдумки.
 
+## 8. Проверка работоспособности сайтов: `website_checker v5` и `Site1`
+- **Движок парсера (`v5`):** [website_checker.py](file:///Users/workpc/Documents/Asphalt%20Swalcoating%20&%20small%20paving/website_checker.py) (`CHECKER_VERSION = "v5"`). Работает по строгому правилу **Fail-Closed + Browser Verification**:
+  - **Ступень 1:** отбирает `no_website`, `facebook`, `aggregator` (Yelp/Angi/BBB/конструкторы), подтверждённый `DNS NXDOMAIN` (`broken`) и сразу отсекает живые `HTTP 200` сайты (`active_custom`).
+  - **Ступень 2 (Playwright Chromium):** любые сетевые ошибки (`ServerDisconnectedError`, `TimeoutError`, `SSL`, `HTTP 403/406/429` WAF/Cloudflare, пустые JS-SPA оболочки, подозрение на парковку) **обязательно перепроверяются реальным headless Chromium**. Сайты за Cloudflare/WAF или медленные сайты с таймаутом больше **никогда** не помечаются как `broken`.
+- **Отдельный пост-аудитор базы — `Site1` (`scripts/site1.py`):**
+  - Короткое техническое название для всех проектов: **`Site1`**.
+  - Принимает на вход любую уже собранную базу `.db` (SQLite `companies`) или `.json` (`leads_*.json`), прогоняет все записи через `website_checker v5` (HTTP + реальный Chromium), сохраняет подробный отчёт `--output`, умеет обновлять статусы в базе (`--apply`) и выгружать только 100% подтверждённых целевых клиентов без живого сайта (`--export-clean`).
+
 ## 8. Единый источник правды и межблочная согласованность (Single Source of Truth & Cross-Block Consistency)
 - **Запрет на рассинхрон между блоками сайта:** все секции (`Hero`, `#services`, `#equipment`, `#standards`, `#highlights`, `#calculator`, `#reviews`, `#contact`, якорные подписи в футере Hero и заголовки секций) обязаны строиться из **единого подтверждённого манифеста возможностей компании** (`services` / `capabilities`, `equipment`, `reviewPhotosCount`).
 - **Никаких захардкоженных опций калькулятора и «универсальных» формулировок:**
