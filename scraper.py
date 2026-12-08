@@ -22,7 +22,7 @@ from date_parser import is_within_months
 from nlp_analyzer import analyze_company_reviews
 from db import save_company, save_reviews, save_photos, company_exists
 from photo_downloader import download_all_company_photos
-from website_checker import evaluate_website_async
+from website_checker import CHECKER_VERSION, evaluate_website_async
 from playwright_stealth import Stealth
 from pathlib import Path
 from urllib.parse import quote
@@ -81,6 +81,9 @@ async def random_delay(min_s: float = None, max_s: float = None):
     await asyncio.sleep(random.uniform(min_val, max_val))
 
 
+SCRAPER_VERSION = "v5"
+
+
 class GoogleMapsScraper:
     def __init__(self, headless: bool = True):
         self.headless = headless
@@ -90,6 +93,7 @@ class GoogleMapsScraper:
         self.is_persistent = False
 
     async def start(self):
+        logger.info(f"Starting GoogleMapsScraper {SCRAPER_VERSION} (website_checker {CHECKER_VERSION}: Fail-Closed + Chromium verification)")
         self.playwright = await async_playwright().start()
 
         # If user signed in via native Chrome profile, use persistent context
@@ -305,12 +309,12 @@ class GoogleMapsScraper:
                 except Exception:
                     continue
 
-            # Fast website verification for candidates
+            # Fast website verification (v5: DNS + HTTP + Chromium fallback reusing self.context)
             candidate_places = []
             for cand in raw_candidates:
                 w_url = cand["card_web_url"]
                 if w_url:
-                    web_eval = await evaluate_website_async(w_url)
+                    web_eval = await evaluate_website_async(w_url, browser_context=self.context)
                     if filters.require_website_deficiency and not web_eval.passed_filter:
                         continue
                 candidate_places.append(cand)
@@ -447,9 +451,9 @@ class GoogleMapsScraper:
             # Rejection tracking
             rejection_reasons = []
 
-            # Criteria 10: Website deficiency (No website, broken website, Facebook, or aggregator)
+            # Criteria 10: Website deficiency (v5: Fail-Closed + Chromium fallback reusing self.context)
             # Evaluated early so active custom websites do not waste deep review scrolling time
-            web_eval = await evaluate_website_async(website)
+            web_eval = await evaluate_website_async(website, browser_context=self.context)
             if filters.require_website_deficiency and not web_eval.passed_filter:
                 rejection_reasons.append(f"Has active custom website ({web_eval.details})")
 
