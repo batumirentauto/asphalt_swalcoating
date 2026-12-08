@@ -65,12 +65,14 @@ OUTCOME_LABELS = {
 }
 
 MANAGER_LABELS = {
+    "umar": "Умар (Ташкент • 50 лидов)",
     "daria": "Дарья (кандидат • 50 лидов)",
     "ruslan": "Руслан (кандидат • 50 лидов)",
     "askar": "Аскар (завершил • 41 лид)",
 }
 
 CANDIDATE_ASSIGNED_COUNTS = {
+    "umar": 50,
     "daria": 50,
     "ruslan": 50,
 }
@@ -821,7 +823,7 @@ async def handle_dialer_manager(request: web.Request) -> web.Response:
         raise web.HTTPFound("/daria")
     if mgr in ("natalia",):
         raise web.HTTPFound("/ruslan")
-    if mgr not in ("daria", "ruslan"):
+    if mgr not in ("umar", "daria", "ruslan"):
         raise web.HTTPNotFound()
     target = SITE_DIALERS_DIR / f"{mgr}.html"
     if not target.is_file():
@@ -835,7 +837,7 @@ async def handle_contractor_page(request: web.Request) -> web.Response:
         raise web.HTTPFound("/daria")
     if slug in ("natalia",):
         raise web.HTTPFound("/ruslan")
-    if slug in ("daria", "ruslan"):
+    if slug in ("umar", "daria", "ruslan"):
         target = SITE_DIALERS_DIR / f"{slug}.html"
         if target.is_file():
             return web.FileResponse(target, headers={"Cache-Control": "no-cache"})

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
 Generates standalone bilingual (EN/RU) Zadarma Cold-Calling Dialers for:
+  - Umar    (50 leads: 34 new + 16 retry, Tashkent UTC+5, ET->CT->MT->PT) -> site_data/dialers/umar.html
   - Daria   (50 leads, ET->CT->MT->PT) -> site_data/dialers/daria.html
   - Ruslan  (50 leads, ET->CT->MT->PT) -> site_data/dialers/ruslan.html
   - Index              -> site_data/dialers/index.html
@@ -29,6 +30,18 @@ OUTGOING_PHONE_RAW = "+15854380111"
 
 MANAGERS = [
     {
+        "id": "umar",
+        "nameEn": "Umar",
+        "nameRu": "Умар",
+        "icon": "👨‍💼",
+        "tzIana": "Asia/Tashkent",
+        "tzFlag": "🇺🇿",
+        "tzLabelRu": "По Ташкенту (UZT, UTC+5)",
+        "tzLabelEn": "Tashkent Time (UZT, UTC+5)",
+        "tzShortRu": "Ташкент",
+        "tzShortEn": "Tashkent",
+    },
+    {
         "id": "daria",
         "nameEn": "Daria",
         "nameRu": "Дарья",
@@ -37,6 +50,8 @@ MANAGERS = [
         "tzFlag": "🇷🇺",
         "tzLabelRu": "По Москве (MSK)",
         "tzLabelEn": "Moscow Time (MSK)",
+        "tzShortRu": "Москва",
+        "tzShortEn": "Moscow",
     },
     {
         "id": "ruslan",
@@ -47,6 +62,8 @@ MANAGERS = [
         "tzFlag": "🇰🇿",
         "tzLabelRu": "По Казахстану (UTC+5)",
         "tzLabelEn": "Kazakhstan Time (UTC+5)",
+        "tzShortRu": "Казахстан",
+        "tzShortEn": "Kazakhstan",
     },
 ]
 
@@ -136,6 +153,97 @@ def render_dialer_html(mgr: dict, leads: list) -> str:
       font-weight: 800;
       color: #ffffff;
       font-size: 13px;
+    }}
+    .company-pill {{
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(96, 165, 250, 0.42);
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      color: #bfdbfe;
+      flex-wrap: wrap;
+    }}
+    .company-pill-name {{
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+    }}
+    .company-pill-spell {{
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: #93c5fd;
+    }}
+    .tz-nav-strip {{
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 8px;
+    }}
+    .tz-chip {{
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      text-align: left;
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 12px;
+      padding: 9px 11px;
+      color: #e2e8f0;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }}
+    .tz-chip:hover {{
+      border-color: rgba(245, 158, 11, 0.55);
+      background: #151f33;
+    }}
+    .tz-chip.active {{
+      border-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.1);
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35);
+    }}
+    .tz-chip-top {{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #fff;
+    }}
+    .tz-chip-cnt {{
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+    }}
+    .tz-chip-times {{
+      font-size: 11px;
+      color: #94a3b8;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }}
+    .tz-chip-win {{
+      font-size: 11px;
+      color: #7dd3fc;
+      font-weight: 700;
+    }}
+    .badge-new {{
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }}
+    .badge-retry {{
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
     }}
     .mini-copy-btn {{
       background: #065f46;
@@ -923,6 +1031,12 @@ def render_dialer_html(mgr: dict, leads: list) -> str:
           <span class="copy-status-bubble" role="status" style="min-height:auto;"></span>
           <span id="outboundPhoneRaw" class="sr-copy-src">{OUTGOING_PHONE_RAW}</span>
         </div>
+
+        <div class="company-pill" title="Если клиент спросит, из какой вы компании">
+          <span id="lblOurCompany">🏢 Наша компания:</span>
+          <strong class="company-pill-name">Zonus</strong>
+          <span class="company-pill-spell">(zonus.co · Z-O-N-U-S)</span>
+        </div>
       </div>
 
       <div class="topbar-right">
@@ -955,6 +1069,9 @@ def render_dialer_html(mgr: dict, leads: list) -> str:
       </div>
     </div>
 
+    <!-- TIMEZONE DISTRIBUTION BAR (ET -> CT -> MT -> PT) -->
+    <div id="tzNavStrip" class="tz-nav-strip" aria-label="US Timezones"></div>
+
     <!-- STRICT TABOO REMINDER (EXPLICITLY REQUESTED BY USER) -->
     <div class="taboo-banner" role="note">
       <div class="taboo-main" id="tabooMainText">
@@ -974,6 +1091,7 @@ def render_dialer_html(mgr: dict, leads: list) -> str:
             <span id="bState" class="badge">FL</span>
             <span id="bRating" class="badge badge-rating">★ 5.0 (20)</span>
             <span id="bOwner" class="badge badge-owner" style="display:none;">👤 Owner</span>
+            <span id="bLeadType" class="badge" style="display:none;">🆕 Новый</span>
             <span id="bWeb" class="badge badge-web">Broken site</span>
           </div>
 
@@ -1039,7 +1157,7 @@ def render_dialer_html(mgr: dict, leads: list) -> str:
             <button type="button" class="tab-btn active" data-tab="CALL1" id="tabCall1">⚡ Call #1</button>
             <button type="button" class="tab-btn" data-tab="SMS" id="tabSms">💬 SMS / Email</button>
             <button type="button" class="tab-btn" data-tab="CALL2" id="tabCall2">🎯 Call #2 ($2.5k)</button>
-            <button type="button" class="tab-btn" data-tab="OBJ" id="tabObj">🛡️ Objections (7)</button>
+            <button type="button" class="tab-btn" data-tab="OBJ" id="tabObj">🛡️ Objections (8)</button>
           </div>
           <div id="tabBody"></div>
         </section>
@@ -1507,6 +1625,12 @@ ${{OUTGOING_PRETTY}}`,
             en: `“Of course — what’s the best email to send it to? Or if you’re on a cell and texting is easier, let me know.”\n\n➜ [ПОСЛЕ ТОГО КАК ПРОДИКТУЕТ КОНТАКТ / AFTER GETTING CONTACT]:\n“Got it, sending it over now. I’ll give you guys a couple of days to look it over with your partner and check back in later this week to see what you think.”`,
             noteRu: "Спокойно берём email или сотовый и даём пару дней посмотреть вместе с партнёром."
           }},
+          {{
+            qRu: "8. «Из какой вы компании?» — “What company are you with?”",
+            qEn: "8. “What company are you with?”",
+            en: `“I’m with Zonus — spelled Z-O-N-U-S, zonus.co. We build custom websites for asphalt and sealcoating contractors across the US. I already put together a sample page for ${{biz}} — should I email the link over, or is this number good for texts?”`,
+            noteRu: "Уверенно называем нашу компанию: Zonus (zonus.co, по буквам Z-O-N-U-S) и мягко возвращаемся к отправке ссылки."
+          }},
         ]
       }};
     }}
@@ -1533,17 +1657,89 @@ ${{OUTGOING_PRETTY}}`,
       document.getElementById("progressBar").style.width = pct + "%";
     }}
 
+    const TZ_META = {{
+      ET: {{ iana: "America/New_York", nameRu: "Восточное (ET)", nameEn: "Eastern (ET)" }},
+      CT: {{ iana: "America/Chicago", nameRu: "Центральное (CT)", nameEn: "Central (CT)" }},
+      MT: {{ iana: "America/Denver", nameRu: "Горное (MT)", nameEn: "Mountain (MT)" }},
+      PT: {{ iana: "America/Los_Angeles", nameRu: "Тихоокеанское (PT)", nameEn: "Pacific (PT)" }},
+    }};
+
+    function renderTzNavStrip() {{
+      const strip = document.getElementById("tzNavStrip");
+      if (!strip) return;
+      const isEn = lang === "EN";
+      const curTz = LEADS[currentIdx] ? LEADS[currentIdx].timezone : "ET";
+      const groups = [];
+      for (const tz of ["ET", "CT", "MT", "PT"]) {{
+        const idxs = [];
+        LEADS.forEach((l, i) => {{ if (l.timezone === tz) idxs.push(i); }});
+        if (idxs.length > 0) groups.push({{ tz, idxs }});
+      }}
+      strip.innerHTML = groups.map((g) => {{
+        const meta = TZ_META[g.tz] || {{ iana: "America/New_York", nameRu: g.tz, nameEn: g.tz }};
+        const cw = getCallingWindow(meta.iana);
+        const dot = cw.state === "green" ? "🟢" : (cw.state === "yellow" ? "🟡" : "🔴");
+        const doneCnt = g.idxs.filter((i) => Boolean(loggedCalls[LEADS[i].phoneE164])).length;
+        const firstIdx = g.idxs[0];
+        const lastIdx = g.idxs[g.idxs.length - 1];
+        const rangeLbl = `#${{firstIdx + 1}}–${{lastIdx + 1}}`;
+        const mgrFlag = MANAGER.tzFlag || "🕒";
+        return `
+          <button type="button" class="tz-chip ${{g.tz === curTz ? "active" : ""}}" data-tz-jump="${{g.tz}}">
+            <div class="tz-chip-top">
+              <span>${{dot}} ${{isEn ? meta.nameEn : meta.nameRu}}</span>
+              <span class="tz-chip-cnt">${{doneCnt}}/${{g.idxs.length}} · ${{rangeLbl}}</span>
+            </div>
+            <div class="tz-chip-times">
+              <span>🇺🇸 ${{cw.timeStr}}</span>
+              <span class="tz-chip-win">${{mgrFlag}} ${{cw.mgrMorning}}</span>
+            </div>
+          </button>
+        `;
+      }}).join("");
+
+      strip.querySelectorAll("[data-tz-jump]").forEach((btn) => {{
+        btn.addEventListener("click", () => {{
+          const tz = btn.dataset.tzJump;
+          const firstUncalled = LEADS.findIndex((l) => l.timezone === tz && !loggedCalls[l.phoneE164]);
+          const firstAny = LEADS.findIndex((l) => l.timezone === tz);
+          const target = firstUncalled >= 0 ? firstUncalled : firstAny;
+          if (target >= 0) {{
+            currentIdx = target;
+            renderAll();
+          }}
+        }});
+      }});
+    }}
+
     function renderQuickSelect() {{
       const sel = document.getElementById("leadQuickSelect");
+      const isEn = lang === "EN";
       const icons = {{
         AGREED_SMS: "🟢", REQUESTED_EMAIL: "📧", CALLBACK: "📞",
         GATEKEEPER: "📋", VOICEMAIL: "🎙️", NO_ANSWER: "📵", DECLINED: "❌"
       }};
-      sel.innerHTML = LEADS.map((l, idx) => {{
-        const rec = loggedCalls[l.phoneE164];
-        const mark = rec ? (icons[rec.status] || "•") + " " : "";
-        return `<option value="${{idx}}" ${{idx === currentIdx ? "selected" : ""}}>${{mark}}#${{idx + 1}} ${{l.company}} (${{l.state}} · ${{l.timezone}})</option>`;
-      }}).join("");
+      const groups = {{ ET: [], CT: [], MT: [], PT: [], OTHER: [] }};
+      LEADS.forEach((l, idx) => {{
+        const key = groups[l.timezone] ? l.timezone : "OTHER";
+        groups[key].push({{ l, idx }});
+      }});
+      const htmlParts = [];
+      for (const tz of ["ET", "CT", "MT", "PT", "OTHER"]) {{
+        const arr = groups[tz];
+        if (!arr.length) continue;
+        const meta = TZ_META[tz];
+        const grpLabel = meta
+          ? `${{isEn ? meta.nameEn : meta.nameRu}} — ${{arr.length}}`
+          : `${{tz}} — ${{arr.length}}`;
+        const opts = arr.map(({{ l, idx }}) => {{
+          const rec = loggedCalls[l.phoneE164];
+          const mark = rec ? (icons[rec.status] || "•") + " " : (l.leadType === "retry" ? "🔁 " : "🆕 ");
+          return `<option value="${{idx}}" ${{idx === currentIdx ? "selected" : ""}}>${{mark}}#${{idx + 1}} ${{l.company}} (${{l.state}} · ${{l.timezone}})</option>`;
+        }}).join("");
+        htmlParts.push(`<optgroup label="${{grpLabel}}">${{opts}}</optgroup>`);
+      }}
+      sel.innerHTML = htmlParts.join("");
     }}
 
     function renderTabBody(lead) {{
@@ -1766,10 +1962,12 @@ ${{OUTGOING_PRETTY}}`,
       document.documentElement.lang = isEn ? "en" : "ru";
       document.getElementById("mgrDisplayName").textContent = (MANAGER.icon || "👤") + " " + (isEn ? MANAGER.nameEn : MANAGER.nameRu);
       document.getElementById("lblOutbound").textContent = isEn ? "Our Zadarma Number:" : "Исходящий Zadarma:";
+      document.getElementById("lblOurCompany").textContent = isEn ? "🏢 Our Company:" : "🏢 Наша компания:";
       document.getElementById("lblPdfGuide").textContent = isEn ? "PDF Guide" : "PDF-гайд";
       document.getElementById("lblHistoryBtn").textContent = isEn ? "Log" : "Журнал";
       document.getElementById("lblLocalTime").textContent = isEn ? "Company US Time:" : "Сейчас в США:";
-      document.getElementById("lblMgrNow").textContent = isEn ? "Your Time:" : "У вас:";
+      const mgrShort = isEn ? (MANAGER.tzShortEn || "Your Time") : (MANAGER.tzShortRu || "У вас");
+      document.getElementById("lblMgrNow").textContent = isEn ? `${{mgrShort}}:` : `${{mgrShort}}:`;
       document.getElementById("lblCopyZadarma").textContent = isEn ? "📋 Copy Number for Zadarma" : "📋 Скопировать номер для Zadarma";
       document.getElementById("lblOpenEn").textContent = isEn ? "Live Site EN (zonus.co)" : "Витрина EN (zonus.co)";
       document.getElementById("lblOpenRu").textContent = isEn ? "RU Version" : "Версия RU";
@@ -1815,6 +2013,7 @@ ${{OUTGOING_PRETTY}}`,
 
       renderLanguageChrome();
       updateStatsUI();
+      renderTzNavStrip();
       renderQuickSelect();
 
       document.getElementById("progressText").textContent = isEn
@@ -1835,6 +2034,23 @@ ${{OUTGOING_PRETTY}}`,
         ownerEl.textContent = "👤 " + lead.owner;
       }} else {{
         ownerEl.style.display = "none";
+      }}
+
+      const ltEl = document.getElementById("bLeadType");
+      if (ltEl && lead.leadType) {{
+        ltEl.style.display = "inline-flex";
+        if (lead.leadType === "retry") {{
+          ltEl.className = "badge badge-retry";
+          const prevLbl = lead.prevStatus === "NO_ANSWER"
+            ? (isEn ? "No Answer" : "Не дозвонились")
+            : (isEn ? "Voicemail" : "Автоответчик");
+          ltEl.textContent = (isEn ? "🔁 Retry · " : "🔁 Повтор · ") + prevLbl;
+        }} else {{
+          ltEl.className = "badge badge-new";
+          ltEl.textContent = isEn ? "🆕 Fresh Lead" : "🆕 Новый контакт";
+        }}
+      }} else if (ltEl) {{
+        ltEl.style.display = "none";
       }}
 
       document.getElementById("cName").textContent = lead.company;
@@ -2053,6 +2269,7 @@ ${{OUTGOING_PRETTY}}`,
         const cw = getCallingWindow(lead.tzIana);
         document.getElementById("cLocalTime").textContent = cw.timeStr + " (" + lead.timezone + ")";
         document.getElementById("mgrLocalTime").textContent = cw.mgrTimeStr;
+        renderTzNavStrip();
       }}
     }}, 30000);
 
@@ -2085,7 +2302,7 @@ def render_dialer_index(data: dict) -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zonus Asphalt Dialers — Дарья и Руслан</title>
+  <title>Zonus Asphalt Dialers — Умар, Дарья и Руслан</title>
   <style>
     *, *::before, *::after {{ box-sizing: border-box; }}
     body {{ margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; background: #090d16; color: #e2e8f0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }}
@@ -2120,7 +2337,7 @@ def main():
         out_file = OUT_DIR / f"{mgr['id']}.html"
         out_file.write_text(render_dialer_html(mgr, leads), encoding="utf-8")
     (OUT_DIR / "index.html").write_text(render_dialer_index(data), encoding="utf-8")
-    print(f"SUCCESS: Rendered bilingual dialers for Daria and Ruslan in {OUT_DIR}")
+    print(f"SUCCESS: Rendered bilingual dialers for Umar, Daria and Ruslan in {OUT_DIR}")
 
 
 if __name__ == "__main__":
