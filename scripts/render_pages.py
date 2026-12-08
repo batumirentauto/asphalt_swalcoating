@@ -1671,7 +1671,7 @@ SHARED_JS = r"""
 """.strip()
 
 
-def render_contractor_page(lead: Dict[str, Any], css_v: str, js_v: str, is_ru: bool = False) -> str:
+def render_contractor_page(lead: Dict[str, Any], css_v: str, js_v: str, is_ru: bool = False, total_leads: int = 211) -> str:
     pal = ACCENT_PALETTES.get(lead.get("palette", "amber"), ACCENT_PALETTES["amber"])
     loc_en = f"{lead['city']}, {lead['state']}" if lead["city"] else lead["state"]
     loc_ru = f"{lead['city']}, {lead['stateRu']}" if lead["city"] else lead["stateRu"]
@@ -1693,7 +1693,7 @@ def render_contractor_page(lead: Dict[str, Any], css_v: str, js_v: str, is_ru: b
         ru_bar_html = f"""
         <div class="ru-bar">
           <div class="wrap ru-bar-inner">
-            <a class="ru-back" href="/">← Все 150 компаний</a>
+            <a class="ru-back" href="/">← Все {total_leads} компаний</a>
             <div class="ru-lang-switch" aria-label="Переключатель языка">
               <a href="/{esc(lead['slug'])}">EN</a>
               <a href="/{esc(lead['slug'])}/ru" class="active">RU</a>
@@ -2470,14 +2470,16 @@ def render_contractor_page(lead: Dict[str, Any], css_v: str, js_v: str, is_ru: b
 
 def render_directory_page(leads: List[Dict[str, Any]]) -> str:
     rows_html = []
-    mgr_labels = {"daria": "Дарья", "ainura": "Айнура", "natalia": "Наталья"}
+    batch1_cnt = sum(1 for l in leads if l.get("batch", 1) == 1)
+    batch2_cnt = sum(1 for l in leads if l.get("batch", 1) == 2)
     for l in leads:
-        mgr = l.get("assignedManager", "")
+        bnum = str(l.get("batch", 1))
+        blabel = "Партия 2 (Новые)" if bnum == "2" else "Партия 1"
         rows_html.append(f"""
-        <article class="dir-card" data-search="{esc((l['name'] + ' ' + l['city'] + ' ' + l['state'] + ' ' + mgr).lower())}" data-mgr="{esc(mgr)}">
+        <article class="dir-card" data-search="{esc((l['name'] + ' ' + l['city'] + ' ' + l['state'] + ' batch' + bnum).lower())}" data-mgr="batch{bnum}">
           <div class="dir-top">
             <span class="dir-pill">{esc(l['state'])} · {esc(l['timezone'])}</span>
-            <span class="dir-mgr">{esc(mgr_labels.get(mgr, mgr))}</span>
+            <span class="dir-mgr">{blabel}</span>
             <span class="dir-rating">★ {l['rating']:.1f} ({l['reviewCount']})</span>
           </div>
           <h2 class="dir-name">{esc(l['name'])}</h2>
@@ -2495,7 +2497,7 @@ def render_directory_page(leads: List[Dict[str, Any]]) -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zonus Asphalt Showcase — 150 компаний и звонилки</title>
+  <title>Zonus Asphalt Showcase — {len(leads)} компаний и звонилки</title>
   <style>
     *, *::before, *::after {{ box-sizing: border-box; }}
     body {{ margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; background: #0c1017; color: #e2e8f0; padding: 24px 16px 48px; }}
@@ -2526,21 +2528,19 @@ def render_directory_page(leads: List[Dict[str, Any]]) -> str:
 </head>
 <body>
   <div class="wrap">
-    <h1>Zonus Asphalt Sealcoating &amp; Paving — 150 Витрин</h1>
-    <p class="sub">EN-версии без переключателя языков · RU-версии для проверки · 3 звонилки по 50 контактов (исходящий Zadarma: +1 585-438-0111)</p>
+    <h1>Zonus Asphalt Sealcoating &amp; Paving — {len(leads)} Витрин</h1>
+    <p class="sub">EN-версии без переключателя языков · RU-версии для проверки · Партия 1 ({batch1_cnt}) + Партия 2 ({batch2_cnt}) · исходящий Zadarma: +1 585-438-0111</p>
 
     <div class="dialers">
-      <a class="dialer-link" href="/daria"><span>👩‍💼 Звонилка: Дарья</span><span class="dialer-badge">50 лидов →</span></a>
-      <a class="dialer-link" href="/ainura"><span>👩‍💼 Звонилка: Айнура</span><span class="dialer-badge">50 лидов →</span></a>
-      <a class="dialer-link" href="/natalia"><span>👩‍💼 Звонилка: Наталья</span><span class="dialer-badge">50 лидов →</span></a>
+      <a class="dialer-link" href="/daria"><span>👩‍💼 Звонилка: Дарья (MSK)</span><span class="dialer-badge">50 лидов →</span></a>
+      <a class="dialer-link" href="/ruslan"><span>👨‍💼 Звонилка: Руслан (KZ)</span><span class="dialer-badge">50 лидов →</span></a>
     </div>
 
     <div class="controls">
       <input id="q" class="search-in" type="search" placeholder="Поиск по названию, городу, штату...">
-      <button type="button" class="filter-btn active" data-mgr="all">Все (150)</button>
-      <button type="button" class="filter-btn" data-mgr="daria">Дарья (50)</button>
-      <button type="button" class="filter-btn" data-mgr="ainura">Айнура (50)</button>
-      <button type="button" class="filter-btn" data-mgr="natalia">Наталья (50)</button>
+      <button type="button" class="filter-btn active" data-mgr="all">Все ({len(leads)})</button>
+      <button type="button" class="filter-btn" data-mgr="batch2">Новые — Партия 2 ({batch2_cnt})</button>
+      <button type="button" class="filter-btn" data-mgr="batch1">Партия 1 ({batch1_cnt})</button>
     </div>
 
     <div id="dirGrid" class="grid">
@@ -2590,15 +2590,15 @@ def main():
         slug_dir.mkdir(parents=True, exist_ok=True)
         ru_dir.mkdir(parents=True, exist_ok=True)
 
-        (slug_dir / "index.html").write_text(render_contractor_page(lead, css_v, js_v, is_ru=False), encoding="utf-8")
-        (ru_dir / "index.html").write_text(render_contractor_page(lead, css_v, js_v, is_ru=True), encoding="utf-8")
+        (slug_dir / "index.html").write_text(render_contractor_page(lead, css_v, js_v, is_ru=False, total_leads=len(leads)), encoding="utf-8")
+        (ru_dir / "index.html").write_text(render_contractor_page(lead, css_v, js_v, is_ru=True, total_leads=len(leads)), encoding="utf-8")
 
     # Sync /prototype & /prototype/ru to the exact same clean production template (M&K Sealcoating LLC)
     mk = next((l for l in leads if l["slug"] == "m-and-k-sealcoating-llc"), leads[0])
     proto_dir = OUT_PAGES / "prototype"
     (proto_dir / "ru").mkdir(parents=True, exist_ok=True)
-    (proto_dir / "index.html").write_text(render_contractor_page(mk, css_v, js_v, is_ru=False), encoding="utf-8")
-    (proto_dir / "ru" / "index.html").write_text(render_contractor_page(mk, css_v, js_v, is_ru=True), encoding="utf-8")
+    (proto_dir / "index.html").write_text(render_contractor_page(mk, css_v, js_v, is_ru=False, total_leads=len(leads)), encoding="utf-8")
+    (proto_dir / "ru" / "index.html").write_text(render_contractor_page(mk, css_v, js_v, is_ru=True, total_leads=len(leads)), encoding="utf-8")
 
     (OUT_PAGES / "index.html").write_text(render_directory_page(leads), encoding="utf-8")
     print(f"SUCCESS: Rendered all {len(leads)} EN + {len(leads)} RU pages + /prototype + directory (css v={css_v}, js v={js_v})")

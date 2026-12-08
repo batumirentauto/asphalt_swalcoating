@@ -34,6 +34,7 @@ NEGATIVE_PATTERNS = [
     re.compile(r"\b(buyer beware|do not hire|don't hire|zero stars|one star|1 star|not recommend|would not recommend|wouldn't recommend)\b", re.I),
     re.compile(r"\b(very disappointed|extremely dissatisfied|disappointed with the quality|fell well short|stiffed us|overpriced for the job|warn others to not trust|runs away from his problems)\b", re.I),
     re.compile(r"\b(avoid\.\s+cracks returned|never showed up|did not show up|waiting and waiting and waiting|cracks started appearing)\b", re.I),
+    re.compile(r"\b(complete garbage|con company|stay away|foul language|rude,\s*argumentative|did not seal the cracks that were part of my estimate)\b", re.I),
 ]
 
 
