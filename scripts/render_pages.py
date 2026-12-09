@@ -1890,6 +1890,23 @@ def render_contractor_page(lead: Dict[str, Any], css_v: str, js_v: str, is_ru: b
             ("large", "Большая (2 500–5 000 sq ft)" if is_ru else "Large (2,500–5,000 sq ft)"),
             ("comm", "Длинный заезд (5 000+ sq ft)" if is_ru else "Long Driveway (5,000+ sq ft)"),
         ]
+    _std_prices = {
+        "sealcoat": "$450 – $780",
+        "sealcoat_2coat": "$620 – $1,050",
+        "crackseal": "$620 – $1,050",
+        "crack_only": "$300 – $540",
+        "paving": "$4,500 – $8,200",
+        "patching": "$1,200 – $2,400",
+        "lot_paving": "$6,500 – $12,500",
+        "lot_seal": "$2,200 – $4,200",
+        "striping": "$850 – $1,650",
+        "striping_new": "$1,250 – $2,400",
+        "grading": "$2,500 – $4,900",
+        "road": "$8,800 – $16,500",
+        "lot": "$2,800 – $5,400",
+    }
+    _first_svc_val = calc_service_opts[0][0] if calc_service_opts else "sealcoat"
+    initial_calc_range = _std_prices.get(_first_svc_val, "$450 – $780")
     calc_area_btns_html = "\n".join(
         f'<button type="button" class="calc-btn {"active" if val == "std" else ""}" data-group="area" data-val="{esc(val)}">{esc(lbl)}</button>'
         for val, lbl in area_opts
@@ -2379,7 +2396,7 @@ def render_contractor_page(lead: Dict[str, Any], css_v: str, js_v: str, is_ru: b
           <div class="calc-receipt">
             <div>
               <div class="receipt-kicker">{'Ориентировочный расчёт' if is_ru else 'Estimated Project Range'}</div>
-              <div id="calcRangeVal" class="receipt-price">$450 – $780</div>
+              <div id="calcRangeVal" class="receipt-price">{initial_calc_range}</div>
               <div class="receipt-lines">
                 <div class="receipt-line"><span>{'Услуга' if is_ru else 'Scope'}</span><strong id="rcptSvc">—</strong></div>
                 <div class="receipt-line"><span>{'Площадь' if is_ru else 'Area'}</span><strong id="rcptArea">—</strong></div>
