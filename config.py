@@ -9,7 +9,13 @@ from pydantic import BaseModel
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 PHOTOS_DIR = DATA_DIR / "photos"
-DB_PATH = DATA_DIR / "asphalt_contractors.db"
+_vol_mount = (os.getenv("RAILWAY_VOLUME_MOUNT_PATH") or "").strip()
+if _vol_mount:
+    _vol_dir = Path(_vol_mount)
+    _vol_dir.mkdir(parents=True, exist_ok=True)
+    DB_PATH = _vol_dir / "asphalt_contractors.db"
+else:
+    DB_PATH = DATA_DIR / "asphalt_contractors.db"
 EXCEL_PATH = DATA_DIR / "asphalt_contractors.xlsx"
 JSON_PATH = DATA_DIR / "asphalt_contractors.json"
 
